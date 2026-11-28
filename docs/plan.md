@@ -3219,3 +3219,30 @@ names and asks only the first hop.
       the script: the twin logs and tables (they need the twin arms runs,
       `data/make_twins.py` then `run_qa --backend none`), the `_mac` and
       `replay` variants, `arms_foldsplit/`, everything 2wiki.
+      28 Nov, the `_mac` and `replay` memory tables into the memory stage.
+      The Mac's two arms traces against the linux ones, first hop: hotpot
+      270 of 1500 bm25 lists differ, 44 of them in their id set and the rest
+      in the order of equal scores; musique 58 of 2417, 19 in their id set.
+      Backfill here gives the same counts (hotpot 1230 of 1500 replay,
+      27 min; musique 2359 of 2417, 74 min), so the `_mac` tables can only
+      be rebuilt on the Mac: the stage lists them (backfill of each Mac
+      trace, `arms --dataset {hotpot,musique}_mac`, and the musique fold
+      split, fit on explore and scored on confirm, into `arms_foldsplit/`)
+      and runs them when `uname` is Darwin. On linux it runs the musique
+      replay of 14 Nov: the Mac trace with the 58 left out
+      (`--allow-mismatch`; its exit 1 is expected there), then `arms
+      --dense-neighbours`, the stream and the stream without qtype, all as
+      `musique_replay`. All 8 committed `musique_replay_*` files come out
+      byte-identical (written to a scratch dir and compared, then credited
+      as observed). The routed table needs `--dense-neighbours`: without it
+      the four `question_dense_knn` rows are missing, which is what 27 Nov
+      found on `hotpot_arms_routed.csv`, so the hotpot call in the stage
+      most likely wants the flag too (not rerun today). The stream
+      revisions files are written and, as before, not committed.
+      `manifest.py` now credits a command's files under its `--out-dir`
+      when that is below results/ (`test_manifest`). Manifest: the same 561
+      files, 262 rows observed, 362 by name (the 12 `_mac` and fold-split
+      tables among them), 51 written by no command (70 before). Still
+      outside: the twin logs and tables, the Mac's `bm25_arms_*_mac` runs
+      themselves, the 2wiki fold split, the serving sweep and corners,
+      `folds/hotpot_train_mem.txt`, the hand audit, everything 2wiki.

@@ -510,6 +510,11 @@ def test_manifest():
                      "--dense-neighbours --out-dir results",
                      {"results/hotpot_lookalike_dense_pairs.csv", "results/hotpot_lookalike_pairs.csv"}) \
         == ["results/hotpot_lookalike_dense_pairs.csv"]
+    assert m.by_name("python -m src.memory.arms --records r --dataset musique_mac "
+                     "--out-dir results/arms_foldsplit",
+                     {"results/arms_foldsplit/musique_mac_arms_routed.csv",
+                      "results/musique_mac_arms_routed.csv"}) \
+        == ["results/arms_foldsplit/musique_mac_arms_routed.csv"]
     assert m.by_name("python -m src.memory.stream --records r --dataset hotpot --no-qtype",
                      {"results/hotpot_stream_noqtype.csv", "results/hotpot_stream.csv"}) \
         == ["results/hotpot_stream_noqtype.csv"]

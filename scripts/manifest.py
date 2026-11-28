@@ -148,8 +148,11 @@ def observed_from_manifest(path):
 
 
 def by_name(cmd, committed):
-    """Committed files a command not run here is credited with by name."""
-    return [f"results/{f}" for f in outputs_by_name(cmd) if f"results/{f}" in committed]
+    """Committed files a command not run here is credited with by name, under
+    its --out-dir when that is a directory below results/ (arms_foldsplit/)."""
+    od = (arg(cmd, "--out-dir") or "results").rstrip("/")
+    base = od + "/" if od.startswith("results/") else "results/"
+    return [f"{base}{f}" for f in outputs_by_name(cmd) if f"{base}{f}" in committed]
 
 
 def build(dry, recorded, committed):

@@ -90,6 +90,9 @@ fi
 HAVE_2WIKI=0
 [ -f data/processed/2wiki_dev.jsonl ] && HAVE_2WIKI=1
 [ "$DRY" = 1 ] && HAVE_2WIKI=1   # list the 2wiki steps too
+ON_MAC=0
+[ "$(uname)" = Darwin ] && ON_MAC=1
+[ "$DRY" = 1 ] && ON_MAC=1       # and the Mac-only memory steps
 HOTPOT=data/processed/hotpotqa_dev.jsonl
 HOTPOT_TRAIN=data/processed/hotpotqa_train.jsonl
 MUSIQUE=data/processed/musique_dev.jsonl
@@ -441,6 +444,40 @@ if stage memory cpu; then
       --no-qtype --out-dir "$RES"
     $PY -m src.memory.drift --records-a $MEM/bm25_arms_hotpot_dev_experience.jsonl --dataset-a hotpot \
       --records-b $MEM/bm25_arms_musique_dev_experience.jsonl --dataset-b musique --out-dir "$RES"
+  fi
+  # The Mac's own arms logs (bm25_arms_{hotpot,musique}_mac, 4 Oct). Their bm25
+  # lists order some runs of equal scores otherwise than linux does (against the
+  # linux traces: hotpot 270 of 1500 lists, 44 of them another id set; musique 58
+  # and 19), so backfill reproduces them on the Mac only. On linux the musique
+  # one is replayed with those questions left out (--allow-mismatch, exit 1 when
+  # any are): the musique_replay tables (14 Nov, 2359 of 2417).
+  $PY -m src.memory.backfill --run bm25_arms_musique_mac --config "$(cfg bm25_arms_musique)" \
+    --data-file $MUSIQUE ${NSMOKE[@]+"${NSMOKE[@]}"} --allow-mismatch \
+    --out $MEM/bm25_arms_musique_replay_experience.jsonl || [ $? -eq 1 ]
+  if [ "$SMOKE" = 0 ]; then
+    rec=$MEM/bm25_arms_musique_replay_experience.jsonl
+    $PY -m src.memory.arms --records $rec --dataset musique_replay --dense-neighbours --out-dir "$RES"
+    $PY -m src.memory.stream --records $rec --dataset musique_replay --out-dir "$RES"
+    $PY -m src.memory.stream --records $rec --dataset musique_replay --no-qtype --out-dir "$RES"
+  fi
+  if [ "$ON_MAC" = 1 ]; then
+    for ds in hotpot musique; do
+      f=$HOTPOT; [ $ds = musique ] && f=$MUSIQUE
+      $PY -m src.memory.backfill --run bm25_arms_${ds}_mac --config "$(cfg bm25_arms_$ds)" \
+        --data-file $f ${NSMOKE[@]+"${NSMOKE[@]}"} --out $MEM/bm25_arms_${ds}_mac_experience.jsonl
+      if [ "$SMOKE" = 0 ]; then
+        $PY -m src.memory.arms --records $MEM/bm25_arms_${ds}_mac_experience.jsonl \
+          --dataset ${ds}_mac --out-dir "$RES"
+      fi
+    done
+    if [ "$SMOKE" = 0 ]; then
+      # fit on the exploration fold, score on the confirmation fold (one split)
+      $PY -m src.memory.arms --records $MEM/bm25_arms_musique_mac_experience.jsonl \
+        --dataset musique_mac --train-ids $F/musique_explore.txt --eval-ids $F/musique_confirm.txt \
+        --out-dir "$RES/arms_foldsplit"
+    fi
+  else
+    echo "memory: the _mac tables need the Mac (bm25 tie order), skipped"
   fi
 fi
 
