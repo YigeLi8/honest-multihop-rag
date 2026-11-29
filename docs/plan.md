@@ -3246,3 +3246,22 @@ names and asks only the first hop.
       outside: the twin logs and tables, the Mac's `bm25_arms_*_mac` runs
       themselves, the 2wiki fold split, the serving sweep and corners,
       `folds/hotpot_train_mem.txt`, the hand audit, everything 2wiki.
+      29 Nov, the hotpot `arms` call of the memory stage, which 28 Nov
+      thought wanted `--dense-neighbours`. The hotpot backfill replays the
+      committed arms trace again with no hop differing (1500 of 1500, bm25s
+      0.3.10, bge-small on cpu). From that log, `arms --dataset hotpot`
+      with the flag writes all five hotpot tables byte-identical to the
+      committed ones (ceiling, discordance, predictability, routed, rules;
+      under 2 min); without it the routed table lacks its four
+      `question_dense_knn` rows and the other four are identical. The stage
+      now passes the flag for hotpot only: musique's committed routed table
+      predates the dense rows and the interval columns, so no call
+      reproduces it and its call is left as it was. The manifest rows for
+      the five files are observed under the command as the script now runs
+      it, and `manifest.py --keep-observed` drops a kept observed row whose
+      command `run_all.sh` no longer runs (`test_manifest`), which is what
+      left the five old rows beside the new ones on the first try. Manifest:
+      the same 561 files, 262 rows observed, 362 by name, 51 written by no
+      command. Still open from 27 Nov: `musique_arms_routed.csv` and
+      `musique_failure_types.csv` stay as committed, not as the script
+      writes them.

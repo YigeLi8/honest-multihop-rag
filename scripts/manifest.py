@@ -134,17 +134,19 @@ def outputs_by_name(cmd):
     return []
 
 
-def observed_from_manifest(path):
+def observed_from_manifest(path, commands=None):
     """The observed rows of an earlier manifest.csv, as --record lines, so that
     a session which records one stage keeps what earlier sessions observed of
     the others (a later --record of the same file and command replaces nothing:
-    rows are keyed by (file, command))."""
+    rows are keyed by (file, command)). With `commands`, a row whose command is
+    not among them (run_all.sh no longer runs it as written) is dropped."""
     p = Path(path)
     if not p.exists():
         return []
     with open(p, newline="") as f:
         return [(r["stage"], r["kind"], r["command"], r["file"])
-                for r in csv.DictReader(f) if r["how"] == "observed"]
+                for r in csv.DictReader(f) if r["how"] == "observed"
+                and (commands is None or r["command"] in commands)]
 
 
 def by_name(cmd, committed):
@@ -205,7 +207,8 @@ def main():
 
     dry = parse_lines(subprocess.run(["bash", "scripts/run_all.sh", "--dry-run"], cwd=ROOT,
                                      check=True, capture_output=True, text=True).stdout.splitlines())
-    recorded = observed_from_manifest(ROOT / args.out) if args.keep_observed else []
+    recorded = (observed_from_manifest(ROOT / args.out, {c for _, _, c, _ in dry})
+                if args.keep_observed else [])
     for p in args.record:
         with open(p) as f:
             recorded += parse_lines(f)

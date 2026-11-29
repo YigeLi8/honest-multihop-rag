@@ -433,7 +433,11 @@ if stage memory cpu; then
   if [ "$SMOKE" = 0 ]; then
     for ds in hotpot musique; do
       rec=$MEM/bm25_arms_${ds}_dev_experience.jsonl
-      $PY -m src.memory.arms --records $rec --dataset $ds --out-dir "$RES"
+      # hotpot's routed table has the dense-neighbour rows (byte-identical with
+      # the flag, 29 Nov); musique's committed one predates them and the
+      # interval columns, so its call is left as it was
+      dn=(); [ $ds = hotpot ] && dn=(--dense-neighbours)
+      $PY -m src.memory.arms --records $rec --dataset $ds ${dn[@]+"${dn[@]}"} --out-dir "$RES"
       $PY -m src.memory.failures --records $rec --dataset $ds --out-dir "$RES"
       $PY -m src.memory.lookalike natural --records $rec --dataset $ds --out-dir "$RES"
       $PY -m src.memory.stream --records $rec --dataset $ds --out-dir "$RES"

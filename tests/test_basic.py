@@ -527,6 +527,8 @@ def test_manifest():
         kept = m.observed_from_manifest(old)
         assert kept == [("analyses", "cpu", "python -m a", "results/x_losses.csv")]
         assert m.observed_from_manifest(Path(tmp) / "missing.csv") == []
+        assert m.observed_from_manifest(old, {"python -m c"}) == []   # no longer run
+        assert m.observed_from_manifest(old, {"python -m a"}) == kept
         both = m.build(dry, kept + rec, committed)
         assert {r["command"] for r in both if r["file"] == "results/x_losses.csv"} \
             == {"python -m a", "python -m src.eval.agent_losses --results results --out x"}
