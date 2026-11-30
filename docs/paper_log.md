@@ -3,6 +3,59 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-11-30
+
+New and cross listings read (cs.IR 31, cs.CL 188, cs.AI 410 entries,
+replacements not read; 541 distinct ids, none already logged); every
+title screened, 25 abstracts read, four bodies.
+
+- 2026, A Single Pass Captures the Gain of Document Assessment in
+  Retrieval-Augmented Generation (arXiv 2611.37839). Holds questions,
+  pools, generator and context budget fixed and compares the first k
+  documents in pool order against one relevance judgment (0-5) per
+  document by the answering model itself, and against dearer recipes
+  (three averaged judgments, extra assessor roles, voting over three
+  sampled answers). Five open models, Qwen3-4B to Llama-3.1-70B; paired
+  bootstrap and exact McNemar. One pass carries the gain; repetition,
+  roles and voting add nothing reliable, and the gain is which documents
+  enter, not their order. It shrinks as the budget grows (CONFLICTS, k=3:
+  +7.6 for Mistral-7B, +1.3 when all ten fit). Held out on MuSiQue
+  (Mistral-7B, n 500, 5 documents kept): answer match 11.6 -> 24.0, +12.4
+  [+8.6, +16.4], 84 / 22 discordant; the repeated judgment 25.6, not
+  separable from one pass (38 / 30, p 0.40). Answer match is a lenient
+  substring test, and no gold-evidence recall is given. For this work: a
+  same-model single selection pass is where the selection gain sits, which
+  is the agent's keep step, and spending calls on repeating it is not
+  supported. Its budget result is the other side of the A2 control and of
+  B4 / B9: selection helps when the read is short, and when everything fits
+  it can only drop. It does not ask whether right answers arrive without
+  the gold evidence, so it leaves Part A's question open. Cite beside the
+  keep step and the conditional wide reads.
+- 2026, FINDER: Studying and Repairing What Test-Time Learning Changes in
+  Deep-Research Agents (arXiv 2611.35455). On BrowseComp-Plus (100
+  adaptation questions, 630 held out, fixed corpus and dense retriever),
+  two context-level experience methods (ACE, a prompt-based hierarchical
+  one) on frozen backbones mostly move failures between families rather
+  than remove them (ACE on GPT-OSS: search failures 245 -> 219, grounding
+  failures 122 -> 147), with small or negative accuracy changes (Qwen3.5-9B
+  40.48 -> 39.37 and 39.68). Their playbook of 11-19 lessons, filed under
+  find / verify / decide, learned only from questions whose rollouts were
+  mixed by contrasting a failure with the cheapest success, and with
+  search lessons checked against the deployed retriever, reaches 45.56
+  against 26.35 on Qwen3.6-35B (140 fixed, 19 regressed) and 44.13 against
+  40.48 on Qwen3.5-9B. One run per configuration, no tests beyond the
+  fixed / regressed counts, gold answers needed to adapt, failure labels
+  from one model annotator. For this work: the generic memories agree
+  with the five closed gates (lessons that shift errors rather than remove
+  them, as the global and flat memories did on the agent). The positive
+  case is the nearest one to what Stage 6 tried, and it differs in exactly
+  what the gates did not have: lessons only from mixed outcomes, tied to a
+  stage and checked against the retriever, on far larger models. Cite it
+  beside the gates as the nearest positive result, with those differences,
+  not as a contradiction. Its "decide" lessons (bare proper noun, strip
+  suffixes) are the answer-form losses the 17 and 22 Nov reads set aside
+  as forms EM does not credit.
+
 ## 2026-11-26
 
 New and cross listings read (cs.IR 14, cs.CL 116, cs.AI 248 entries,
