@@ -15,6 +15,15 @@ before the run. Ids are listed in evaluation order.
     musique_confirm  1000 ids stratified by composition shape, seed 13,
                      drawn from positions 500 onward
 
+    python -m data.folds --train-mem
+
+    hotpot_train_mem   1000 hotpotqa train questions, seed 13, sampled from
+                     every record of the processed train file in its order
+                     (itself shuffled with seed 13 at prep). The experience
+                     memory of Stage 6 (A5, A7) was built on it; drawn on 9
+                     Nov without a script, this is the draw that reproduces
+                     it id for id. Run before --train-hard, which leaves it out
+
     python -m data.folds --train-hard
 
     hotpot_train_hard  500 hotpotqa train questions of level hard (the dev
@@ -81,6 +90,21 @@ def main(seed=13):
             write(f"{label}_confirm", ids[500:1500])
 
 
+def train_ids():
+    """Every id of the processed train file, in file order, read from the head
+    of each record (the train file is 0.9 GB)."""
+    ids = []
+    with open(PROCESSED / "hotpotqa_train.jsonl") as f:
+        for line in f:
+            ids.append(re.search(r'"id": "([^"]+)"', line[:4000]).group(1))
+    return ids
+
+
+def train_mem(n=1000, seed=13, ids=None):
+    """The memory's train fold: a seeded sample of all train ids."""
+    return random.Random(seed).sample(ids if ids is not None else train_ids(), n)
+
+
 def train_hard(n=500, seed=17, skip=20000):
     """Ids of hard train questions outside the first `skip` records and the
     memory's train fold, in a seeded order. Reads only the head of each
@@ -99,7 +123,9 @@ def train_hard(n=500, seed=17, skip=20000):
 
 
 if __name__ == "__main__":
-    if "--train-hard" in sys.argv:
+    if "--train-mem" in sys.argv:
+        write("hotpot_train_mem", train_mem())
+    elif "--train-hard" in sys.argv:
         write("hotpot_train_hard", train_hard())
     else:
         main()

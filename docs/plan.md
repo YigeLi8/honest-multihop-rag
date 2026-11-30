@@ -3265,3 +3265,17 @@ names and asks only the first hop.
       command. Still open from 27 Nov: `musique_arms_routed.csv` and
       `musique_failure_types.csv` stay as committed, not as the script
       writes them.
+      30 Nov, two of the files written by no command. `folds/hotpot_train_
+      mem.txt` (the memory's train fold, drawn on 9 Nov without a script)
+      is `random.Random(13).sample` of every id of the processed train file
+      in its order, 1000 of 1000 ids in the committed order;
+      `python -m data.folds --train-mem` writes it, the data stage runs it
+      before `--train-hard` (which leaves it out), and both folds come out
+      byte-identical from a fresh download (`test_train_mem_fold`).
+      `hotpot_failure_audit.csv`, the 50-case hand-audit sample, is what
+      `src.memory.failures --audit 50` writes from the backfilled hotpot
+      log (1500 of 1500 hops replayed, none differing), byte-identical, with
+      `hotpot_failure_types.csv` unchanged beside it; the memory stage now
+      passes `--audit 50` for hotpot. Its audit columns are still empty, so
+      the hand audit itself stays open. Manifest: the same 561 files, 264
+      rows observed, 362 by name, 49 written by no command.

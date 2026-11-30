@@ -470,6 +470,18 @@ def test_intervention_contexts():
     assert set(by_bucket.bm25_bucket) == {"shortcut", "(wrong)"}
 
 
+def test_train_mem_fold():
+    """The memory's train fold is a seeded sample of every train id in file
+    order: no repeats, only given ids, and the same draw for the same seed."""
+    import random
+    from data.folds import train_mem
+    ids = [f"q{k}" for k in range(200)]
+    a = train_mem(n=50, seed=13, ids=ids)
+    assert a == random.Random(13).sample(ids, 50)
+    assert len(set(a)) == 50 and set(a) <= set(ids)
+    assert train_mem(n=50, seed=13, ids=ids) == a and train_mem(n=50, seed=14, ids=ids) != a
+
+
 def test_manifest():
     """run_all.sh --dry-run/--record lines -> one row per (file, command)."""
     import importlib.util
@@ -587,6 +599,7 @@ if __name__ == "__main__":
     test_paired_stats()
     test_illusion_buckets()
     test_intervention_contexts()
+    test_train_mem_fold()
     test_manifest()
     test_readme_draft()
     print("all good")

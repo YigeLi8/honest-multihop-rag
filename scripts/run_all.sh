@@ -153,6 +153,7 @@ if stage data cpu; then
   fi
   # the folds are committed; these rewrite them and must leave results/folds unchanged
   $PY -m data.folds
+  $PY -m data.folds --train-mem
   $PY -m data.folds --train-hard
   [ "$DRY" = 1 ] || git diff --exit-code --stat -- results/folds || { echo "folds differ from the committed ones" >&2; exit 1; }
 fi
@@ -438,7 +439,9 @@ if stage memory cpu; then
       # interval columns, so its call is left as it was
       dn=(); [ $ds = hotpot ] && dn=(--dense-neighbours)
       $PY -m src.memory.arms --records $rec --dataset $ds ${dn[@]+"${dn[@]}"} --out-dir "$RES"
-      $PY -m src.memory.failures --records $rec --dataset $ds --out-dir "$RES"
+      # hotpot's 50-case hand-audit sample comes with its failure table
+      au=(); [ $ds = hotpot ] && au=(--audit 50)
+      $PY -m src.memory.failures --records $rec --dataset $ds ${au[@]+"${au[@]}"} --out-dir "$RES"
       $PY -m src.memory.lookalike natural --records $rec --dataset $ds --out-dir "$RES"
       $PY -m src.memory.stream --records $rec --dataset $ds --out-dir "$RES"
       $PY -m src.memory.lookalike natural --records $rec --dataset $ds --dense-neighbours --out-dir "$RES"
