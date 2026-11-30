@@ -1,0 +1,18 @@
+# Stage 1b twins (data/make_twins.py): the arms run of bm25_arms_hotpot over
+# the twins of the first 500 hotpot dev questions (distractor_para and alias),
+# no generation. Its qa/trace and experience log go to results/memory/, which
+# is not committed; the twin tables are read from the log.
+#   python -m data.make_twins --dataset hotpotqa --n 500 --kinds distractor_para alias
+#   python -m src.eval.run_qa --config configs/bm25_arms_hotpot_twins.yaml --backend none
+run:
+  name: bm25_arms_hotpot_twins
+dataset:
+  name: hotpotqa_twins
+retrieval:
+  method: bm25
+  top_k: 10
+memory:
+  enabled: true
+  log_arms: [dense, hybrid]
+paths:
+  results_dir: results/memory

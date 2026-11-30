@@ -449,6 +449,13 @@ if stage memory cpu; then
     # the stream with qtype taken out (Stage 5, 13 Nov)
     $PY -m src.memory.stream --records $MEM/bm25_arms_hotpot_dev_experience.jsonl --dataset hotpot \
       --no-qtype --out-dir "$RES"
+    # the twins of the first 500 hotpot questions as the stream (Stage 5): the
+    # twin file, its arms run (no generation; qa, trace and log under
+    # results/memory/), then the stream over the exploration fold and its twins
+    $PY -m data.make_twins --dataset hotpotqa --n 500 --kinds distractor_para alias
+    $PY -m src.eval.run_qa --config "$(cfg bm25_arms_hotpot_twins)" --backend none
+    $PY -m src.memory.stream --records $MEM/bm25_arms_hotpot_dev_experience.jsonl --dataset hotpot \
+      --twin-records $MEM/bm25_arms_hotpot_twins_experience.jsonl --ids $F/hotpot_explore.txt --out-dir "$RES"
     $PY -m src.memory.drift --records-a $MEM/bm25_arms_hotpot_dev_experience.jsonl --dataset-a hotpot \
       --records-b $MEM/bm25_arms_musique_dev_experience.jsonl --dataset-b musique --out-dir "$RES"
   fi

@@ -3279,3 +3279,21 @@ names and asks only the first hop.
       passes `--audit 50` for hotpot. Its audit columns are still empty, so
       the hand audit itself stays open. Manifest: the same 561 files, 264
       rows observed, 362 by name, 49 written by no command.
+      The hotpot twin stream as well: `data.make_twins --dataset hotpotqa
+      --n 500 --kinds distractor_para alias` gives 364 distractor_para and
+      78 alias twins, the same file under PYTHONHASHSEED 0 and 7, as on 13
+      Nov; their arms run (`configs/bm25_arms_hotpot_twins.yaml`, no
+      generation, qa, trace and log under the uncommitted results/memory/;
+      run here from a copy with only the paths changed, about 70 minutes on
+      cpu) and `src.memory.stream --twin-records ... --ids
+      folds/hotpot_explore.txt` write `hotpot_twin_stream.csv` and its
+      `_revisions.csv` byte-identical (2 min). The memory stage now runs the
+      three. `lookalike twins` over the same logs gives
+      `hotpot_twins_para.csv`'s alias rows exactly and not its
+      distractor_para rows (364 twins against the Mac's 365: bm25 24 / 1
+      hit-to-miss / miss-to-hit against 19 / 2, any arm 12.6% changed
+      against 14.5%), so that table stays the Mac's, as 13 Nov said, and the
+      first-800 `hotpot_twins.csv` (an older twin kind) too. Musique twins
+      not tried (its dev backfill was stopped for time; 28 Nov has it
+      replaying). Manifest: 266 rows observed, 362 by name, 47 written by
+      no command.
