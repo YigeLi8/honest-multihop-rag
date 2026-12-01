@@ -1740,6 +1740,8 @@ What would count, written before the runs:
   before the confirmation fold is touched, then one run on hotpot_confirm
   (n=1000): the frozen agent, the 4 Nov main agent, ircot with and without
   the guard. Nothing about the agent is reported as a result before that.
+  (30 Nov: written as `docs/preregistration_3.md`, on 2000 questions, with
+  hotpot_confirm2 added; Stage 6b, "Confirmation".)
 
 Round 1, Mac, 15 Nov at 6513a4e (`results/orchestrator_{notes,guard,
 notes_guard,s1}_hotpot_explore_*`, `results/hybrid_ircot_guard_hotpot_
@@ -2459,6 +2461,16 @@ F1 +0.003, containment +0.008, at the same calls (7.80 against 7.83).
   1000 confirmation questions finds the agent ahead about 5 times in 10
   (3 in 10 for the round 3 agent), and the selection on these folds makes
   that an upper figure.
+
+Confirmation (30 Nov). The kept changes were frozen on 23 Nov with nothing
+after round 4, so the agent confirmed is `configs/orchestrator_guard_wide_
+unsup_keepans_thin.yaml`. `docs/preregistration_3.md`, written before its
+runs, reads it on 2000 held-out questions: hotpot_confirm and the next
+thousand dev questions, hotpot_confirm2 (positions 1500-2499, in no QA run
+before), added because 1000 would show a true +0.029 about half the time.
+Primary: the agent against the ircot chosen on 17 Nov; beside it, ircot
+with the agent's answer step and the 4 Nov agent. `.local_notes/queue22.sh`,
+about 8 hours.
 
 Next, in the order the losses table gives after these runs (one or two
 changes a day, each written here with its control before it runs):

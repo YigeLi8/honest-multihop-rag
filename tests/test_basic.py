@@ -482,6 +482,16 @@ def test_train_mem_fold():
     assert train_mem(n=50, seed=13, ids=ids) == a and train_mem(n=50, seed=14, ids=ids) != a
 
 
+def test_confirm2_fold():
+    """The agent's second confirmation fold is dev positions 1500-2499: the
+    thousand after hotpot_confirm, disjoint from it and from exploration."""
+    from data.folds import confirm2
+    ids = [f"q{k}" for k in range(3000)]
+    c2 = confirm2(ids)
+    assert c2 == ids[1500:2500] and len(set(c2)) == 1000
+    assert not set(c2) & set(ids[:1500])
+
+
 def test_manifest():
     """run_all.sh --dry-run/--record lines -> one row per (file, command)."""
     import importlib.util
@@ -600,6 +610,7 @@ if __name__ == "__main__":
     test_illusion_buckets()
     test_intervention_contexts()
     test_train_mem_fold()
+    test_confirm2_fold()
     test_manifest()
     test_readme_draft()
     print("all good")

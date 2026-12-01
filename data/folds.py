@@ -33,6 +33,14 @@ before the run. Ids are listed in evaluation order.
                      experience memory was built on it). Fresh questions
                      for choosing agent changes once the exploration fold
                      has been read for one (docs/plan.md, Stage 6b)
+
+    python -m data.folds --confirm2
+
+    hotpot_confirm2  hotpotqa dev positions 1500-2499, the next thousand
+                     after hotpot_confirm by the same rule. Drawn 30 Nov for
+                     the agent's confirmation (docs/preregistration_3.md),
+                     which reads it pooled with hotpot_confirm; no QA run had
+                     used these ids
 """
 import json
 import random
@@ -90,6 +98,13 @@ def main(seed=13):
             write(f"{label}_confirm", ids[500:1500])
 
 
+def confirm2(ids=None):
+    """The agent's second confirmation fold: hotpot dev positions 1500-2499."""
+    ids = ids if ids is not None else ids_and_types("hotpotqa")[0]
+    assert len(ids) >= 2500
+    return ids[1500:2500]
+
+
 def train_ids():
     """Every id of the processed train file, in file order, read from the head
     of each record (the train file is 0.9 GB)."""
@@ -127,5 +142,7 @@ if __name__ == "__main__":
         write("hotpot_train_mem", train_mem())
     elif "--train-hard" in sys.argv:
         write("hotpot_train_hard", train_hard())
+    elif "--confirm2" in sys.argv:
+        write("hotpot_confirm2", confirm2())
     else:
         main()
