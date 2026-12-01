@@ -3,6 +3,85 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-01
+
+New and cross listings read (cs.IR 37, cs.CL 220, cs.AI 600 entries,
+replacements not read; 740 distinct ids, none already logged); every
+title screened, 20 abstracts read, two bodies.
+
+- 2026, Toryx Stratum: Evidence Selection for Local Multi-Document QA
+  (arXiv 2611.39207). A selection layer picks up to ten of 35 to 45
+  candidate passages (the benchmark's supporting passages and distractors,
+  padded with nearest neighbours) for a 30B open reader; the control
+  holds reader and questions fixed and changes only the evidence. On 200
+  development questions per benchmark, hotpot EM is 75.5 with gold only,
+  70.0 with the selection and 64.0 with every candidate (+6.0 [+1.5,
+  +11.0], paired bootstrap, exact McNemar), MuSiQue +9.0, 2Wiki +3.0 not
+  separable; eight against ten passages is level on hotpot and -5.0 on
+  MuSiQue, where a short budget drops a needed link. On 300 held-out
+  questions hotpot EM is 69.0 and "grounded EM" (exact answer citing every
+  gold passage) 66.0; MuSiQue 55.0 against 43.7, with EM 12.7 on questions
+  whose selection missed a gold passage. Development numbers informed the
+  configuration, so the control is not held out. For this work: the same
+  sign as the A2 control (the single agent's full context 0.032 below its
+  notebook) at a larger reader, and grounded EM against EM is Part A's
+  cell measured by citation rather than by retrieval: a few points on
+  hotpot, eleven on MuSiQue. Cite beside A2 and the cell's size; their
+  incomplete-selection EM is the Part A question asked of a selector.
+- 2026, Where Self-Evolving Memory Systems Lose Their Gains: Failure
+  Modes of the Evolution Loop (arXiv 2611.39847). Four self-evolution
+  methods for conversational memory, read at the question level: an
+  unchanged system evaluated again changes which questions it fails, and
+  at least half of the accepted single-step gains sit inside that no-edit
+  flip rate; edits aimed at the stage with most failures raise scores but
+  break as many untargeted questions, because the edited prompt or
+  component is shared by all queries; repairs do not accumulate over
+  rounds. Evaluating each revision twice, telling the agent which
+  failures are stable, and accepting by paired repairs against
+  regressions add 3-5 held-out points with less run-to-run spread. For
+  this work: Stage 6b decodes greedily, and the smoke runs reproduce
+  their explore runs on 12 questions, so the no-edit flip rate here
+  is near zero and the paper's first failure mode is question sampling
+  rather than evaluation noise; the second is what B1 and B5 showed (the
+  notes line, shared by every final read, lost about as many as it won,
+  23 Nov). Its acceptance by repairs and regressions on paired items is
+  the rule the rounds already use; its multi-round result is the reason a
+  4 won / 2 lost choice like round 4's needed the held-out run. Cite
+  beside the round rule and the confirmation.
+- 2026, Verification Beats Voting, If the Verifier Is Stronger: Gold-Free
+  Answer Selection Without Re-Solving (arXiv 2611.38395). One verification
+  call over sampled solutions (math), accepting only candidates whose
+  quoted givens and preconditions check, beats the majority vote by 3-6
+  points with a stronger checker; the same prompt with the solver checking
+  its own samples loses 2-3 points, and free-form adjudication by the
+  stronger checker beats the structured form. For this work: the arm left
+  open on 23 Nov (an instruction to check each lookup's answer against
+  its sentences) would be the 7B model checking itself, which is the
+  losing direction here. Cite with 2611.27139 and 2611.25071 when that
+  arm is weighed; it is math with sampled candidates, not a chain of
+  lookups.
+- 2026, Rethinking Decomposition: A Controlled Pilot Study of Agentic
+  Text-to-SQL (arXiv 2611.38183). Holds database, schema, prompts and
+  verification fixed and compares direct generation with a manager that
+  decomposes into sub-questions (selective and forced routing), over
+  several model families on 162 questions: no significant gain from
+  decomposition, the direct path highest (90% strict) at fewer calls and
+  under half the latency; decomposition's wins are offset by its losses.
+  For this work: a null for planner-over-subagents in another task, at a
+  pilot's sample size, beside the confirmed +0.022 over ircot on hotpot at
+  2.7 times the calls. Cite it with the cost row as the case where the
+  decomposition did not pay; it has no retrieval and no multi-hop chain.
+- 2026, Rotation Is Not Enough: Precedence Cycles and the Design of Order
+  Averaging for LLM Readers and Judges (arXiv 2611.40896). Averaging a
+  reader over cyclic rotations of its options leaves order effects that
+  depend on circular orientation untouched; reversal-closed designs
+  (Williams squares) remove them, with preregistered gains over rotation
+  on seven backbones. For this work: the position counts of 16, 17 and 22
+  Nov wait on "the same notebook read in another order"; if that control
+  is run, a reversal belongs beside any rotation, and one reversed read is
+  the cheapest arm that is not blind to precedence. Cite only if the
+  control is run.
+
 ## 2026-11-30
 
 New and cross listings read (cs.IR 31, cs.CL 188, cs.AI 410 entries,
