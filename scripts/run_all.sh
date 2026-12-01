@@ -236,8 +236,8 @@ fi
 
 # ---------------------------------------------------------------- agents [model]
 # Stage 6 (4 Nov agents and the memory gates) and Stage 6b (rounds 1-4 and
-# ircot's answer read). Exploration and train_hard only: the confirmation run
-# is added here when preregistration 3 is written.
+# ircot's answer read) on exploration and train_hard, then preregistration 3's
+# runs on hotpot_confirm and hotpot_confirm2 (docs/preregistration_3.md).
 if stage agents model; then
   qa agent        hotpot_explore agent_hotpot_explore
   qa orchestrator hotpot_explore orchestrator_hotpot_explore
@@ -274,6 +274,17 @@ if stage agents model; then
     qa $c hotpot_explore ${c}_hotpot_explore
     qa $c hotpot_train_hard ${c}_hotpot_train_hard train
   done
+  # preregistration 3, the primary pair first: the frozen agent, the ircot
+  # chosen for it, ircot with the agent's answer step, the 4 Nov agent, ircot
+  # with the guard; ircot as first run on hotpot_confirm2 only (its
+  # hotpot_confirm run is the qa stage's)
+  for c in orchestrator_guard_wide_unsup_keepans_thin hybrid_guard_titles_unsup \
+           hybrid_guard_unsup orchestrator hybrid_guard; do
+    case $c in hybrid_*) r=hybrid_ircot_${c#hybrid_} ;; *) r=$c ;; esac
+    qa $c hotpot_confirm ${r}_hotpot_confirm
+    qa $c hotpot_confirm2 ${r}_hotpot_confirm2
+  done
+  qa hybrid hotpot_confirm2 hybrid_ircot_hotpot_confirm2
 fi
 
 # ---------------------------------------------------------------- analyses
@@ -399,6 +410,20 @@ if stage analyses cpu; then
   losses --out agent_dev4_vs_ircot_hotpot_pooled --data $HOTPOT $HOTPOT_TRAIN \
     --compare hybrid_ircot_guard_titles_unsup$E+hybrid_ircot_guard_titles_unsup$T=$KT$E+$KT$T \
     --compare hybrid_ircot_guard_unsup$E+hybrid_ircot_guard_unsup$T=$KT$E+$KT$T
+  # preregistration 3: each confirmation fold, then both pooled (P1 is the
+  # first --compare, P2 and P3 the next two, Holm over those two by hand)
+  for fold in confirm confirm2 pooled; do
+    case $fold in
+      pooled) s() { echo "$1_hotpot_confirm+$1_hotpot_confirm2"; }; runs=() ;;
+      *)      s() { echo "$1_hotpot_$fold"; }
+              runs=(--runs $(s $KT) $(s orchestrator)) ;;
+    esac
+    IT=$(s hybrid_ircot_guard_titles_unsup); IB6=$(s hybrid_ircot_guard_unsup)
+    A0=$(s orchestrator); IG=$(s hybrid_ircot_guard)
+    losses --out agent_confirm_hotpot_$fold ${runs[@]+"${runs[@]}"} \
+      --compare "$IT=$(s $KT)" --compare "$IB6=$(s $KT)" --compare "$A0=$(s $KT)" \
+      --compare "$(s hybrid_ircot)=$A0" --compare "$IG=$IT,$IB6"
+  done
   # From the traces (explore fold only)
   $PY -m src.eval.agent_traces --results "$RES" --run orchestrator_guard_wide$E --out agent_traces_hotpot_explore
   $PY -m src.eval.agent_reads --results "$RES" --run orchestrator_guard_wide_unsup$E --out agent_reads_hotpot_explore

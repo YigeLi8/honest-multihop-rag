@@ -3346,3 +3346,11 @@ names and asks only the first hop.
       not tried (its dev backfill was stopped for time; 28 Nov has it
       replaying). Manifest: 266 rows observed, 362 by name, 47 written by
       no command.
+      1 Dec, preregistration 3 into `run_all.sh`. The agents stage lists its
+      eleven runs (five configs on hotpot_confirm and hotpot_confirm2, ircot
+      as first run on hotpot_confirm2 only), the analyses stage the three
+      `agent_losses` calls behind `agent_confirm_hotpot_*` with the queue's
+      --compare grouping. Run on the Mac from the script's own commands, all
+      five tables came out byte-identical. The manifest is not rebuilt: the
+      60 files are in no row until the next recorded pass (`agent_losses`
+      has no by-name rule, so its tables need to be observed).
