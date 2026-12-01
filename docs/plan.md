@@ -1647,7 +1647,11 @@ agent is +0.021 [-0.006, +0.049] over both folds and the round 4 agent
 +0.029 [+0.001, +0.056], on the folds their changes were chosen on), and nothing has been
 done to them since. This stage works on the agent directly: find where
 its answers are lost, change one thing at a time against a matched
-control, choose on the exploration fold, confirm once.
+control, choose on the exploration fold, confirm once. Confirmed on 1 Dec
+(`docs/preregistration_3.md`, 2000 held-out questions): the round 4 agent
+is +0.022 [+0.003, +0.041] EM over that ircot, p 0.028, and +0.039
+[+0.028, +0.0505] over the 4 Nov agent; F1 over ircot does not separate,
+and the margin is mostly the first thousand ("Confirmation", below).
 
 Where the answers are lost (`src/eval/agent_losses.py`: every wrong answer
 placed by where the gold answer string was; the string test is exact, per
@@ -1741,7 +1745,8 @@ What would count, written before the runs:
   (n=1000): the frozen agent, the 4 Nov main agent, ircot with and without
   the guard. Nothing about the agent is reported as a result before that.
   (30 Nov: written as `docs/preregistration_3.md`, on 2000 questions, with
-  hotpot_confirm2 added; Stage 6b, "Confirmation".)
+  hotpot_confirm2 added; run and scored 1 Dec, all three tests pass; Stage
+  6b, "Confirmation".)
 
 Round 1, Mac, 15 Nov at 6513a4e (`results/orchestrator_{notes,guard,
 notes_guard,s1}_hotpot_explore_*`, `results/hybrid_ircot_guard_hotpot_
@@ -2471,6 +2476,38 @@ before), added because 1000 would show a true +0.029 about half the time.
 Primary: the agent against the ircot chosen on 17 Nov; beside it, ircot
 with the agent's answer step and the 4 Nov agent. `.local_notes/queue22.sh`,
 about 8 hours.
+
+Outcome (1 Dec; the full table and the descriptive rows are in
+`docs/preregistration_3.md`, Outcomes). Eleven runs, 1000 ids each, none
+crashed, 30 Nov 20:27 to 1 Dec 04:42 (`results/agent_confirm_hotpot_*`):
+
+| test | pooled, n=2000 | outcome |
+|---|---|---|
+| P1 A4 vs IT | 0.553 vs 0.531, +0.022 [+0.003, +0.041], 170 / 214, p 0.028 | pass |
+| P2 A4 vs IB6 | 0.553 vs 0.4915, +0.0615 [+0.043, +0.080], 119 / 242, Holm p 9e-11 | pass |
+| P3 A4 vs A0 | 0.553 vs 0.514, +0.039 [+0.028, +0.0505], 28 / 106, Holm p 1e-11 | pass |
+
+- P1 is narrow and mostly the first thousand: +0.035 [+0.010, +0.062] on
+  hotpot_confirm, +0.009 [-0.020, +0.038] on hotpot_confirm2, 1.3 standard
+  errors apart. On hotpot_confirm alone, as first planned, it would have
+  passed; on the second thousand alone it would not.
+- Exact match only: F1 +0.013 [-0.005, +0.030] does not separate. The gain
+  is on bridge questions (+0.031 [+0.010, +0.054], n=1588); comparison is
+  level (-0.015 [-0.053, +0.027], n=412).
+- At 2.7 times the model calls (7.8 against 2.9) and 2.4 times the seconds.
+- Titles and B6 together add +0.041 to ircot here, as on development, where
+  they were expected to shrink on fresh questions; B6 alone adds +0.0015
+  (+0.012 on development). About two thirds of the agent's lead over ircot
+  with its answer step is what titles in ircot's read close.
+- Against the 4 Nov agent, wrong answers fall from 972 to 894, net all in
+  dropped (238 -> 150); yes or no replies to span questions from 157 to 7.
+- The 4 Nov agent over ircot as first run, descriptive: +0.036 [+0.0165,
+  +0.0555] (explore +0.054).
+
+What this allows: on hotpot, the round 4 agent answers more questions
+exactly right than the ircot chosen for it, at about 2.7 times the calls.
+Not: equal compute, F1, comparison questions, 2wiki or musique, another
+reader.
 
 Next, in the order the losses table gives after these runs (one or two
 changes a day, each written here with its control before it runs):

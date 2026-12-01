@@ -1,0 +1,1001 @@
+id,qtype,level,answer_type,answer_gold,answer_pred,em,f1,retrieval_correct,n_gold,n_gold_hit,gold_recall,n_gold_para,n_gold_para_hit,para_recall,hops,stop_reason,n_context,reasoning_tokens,prompt_tokens,gen_calls,ttft_s,latency_s,tokens_per_s,peak_memory_mb,guard_reads,guard_final
+5a8ac4085542992d82986f74,bridge,hard,span,a scholar,Forbidden Quest,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,29,1511,3,0.431,5.792,99.9,4873.0,0,0
+5a7b374c5542995eb53be8cc,bridge,hard,span,"New York City, New York",New York City,0.0,0.75,1,3,3,1.0,2,2,1.0,3,max_hops,18,24,1836,3,0.395,1.817,88.1,4940.2,0,0
+5ab92e02554299753720f775,bridge,hard,span,219,140,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,38,1566,3,0.397,1.825,88.3,4881.6,0,0
+5ab58f9a554299488d4d99da,bridge,hard,span,22 November,Dorothea Jordan,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,26,2096,3,0.46,1.96,78.7,4969.7,0,0
+5adf860e5542993344016cbc,bridge,hard,span,1964 to 1974,1964 to 1974,1.0,1.0,1,3,3,1.0,2,2,1.0,1,done,10,13,1066,2,0.397,1.081,73.1,4881.7,0,0
+5a7ad9865542995eb53be8aa,bridge,hard,span,Honda Ballade,Ballade,0.0,0.6667,1,4,4,1.0,2,2,1.0,3,max_hops,15,34,2198,3,0.451,2.183,98.3,4959.3,0,0
+5a71443f5542994082a3e727,comparison,hard,span,It lies two kilometres WSW of Mount Everest.,Gasherbrum II,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,31,2628,3,0.491,2.348,77.7,4977.5,0,0
+5a7cbf93554299452d57b9f5,bridge,hard,span,Magdalen College,Magdalen College,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,39,1817,3,0.391,2.073,82.2,4936.8,0,0
+5adf98215542993344016d19,bridge,hard,span,Kew Gardens,Kew Gardens,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,50,2021,3,0.457,2.27,87.9,4931.0,0,0
+5ae1fa2b5542997f29b3c1df,bridge,hard,span,Eminem,Eminem,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,40,1804,3,0.395,2.031,88.2,4960.3,0,0
+5ae650fb55429929b0807b2e,bridge,hard,span,people working in film and the performing arts,film and the performing arts,0.0,0.7273,1,3,3,1.0,2,2,1.0,3,max_hops,16,47,1638,3,0.362,2.048,79.6,4892.7,0,0
+5a85597c5542997175ce1fba,bridge,hard,span,Canadian,Canadian,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,15,24,1859,3,0.395,1.829,132.3,4883.0,0,0
+5ac19d4c55429963665198bb,bridge,hard,span,May Revolution,May Revolution,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,1230,2,0.451,1.032,99.2,4970.3,0,0
+5ab611cc5542992aa134a411,comparison,hard,span,director and producer,director,0.0,0.5,1,2,2,1.0,2,2,1.0,1,repeated_query,10,20,910,2,0.36,1.085,132.5,4864.5,0,0
+5ab7c87d55429928e1fe38de,bridge,hard,span,third,The Last Command,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,50,2505,4,0.397,2.677,88.0,4921.2,1,1
+5ab4bea15542990594ba9cae,bridge,hard,span,Dublin,Dublin,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,41,1935,3,0.39,2.153,98.5,4976.8,0,0
+5ade9c9c5542997c77adee8c,bridge,hard,span,Julius Caesar,Julius Caesar (1953 film),0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,13,51,2671,4,0.42,2.774,72.6,4958.9,1,1
+5ae0d7315542990adbacf678,bridge,hard,span,Toshi Ichiyanagi,Toshi Ichiyanagi,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,16,31,2000,3,0.388,2.016,76.7,4959.7,0,0
+5ae1ba55554299234fd042d9,bridge,hard,span,"Kings Point, New York","Kings Point, New York",1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,9,1181,2,0.423,1.06,77.4,4942.9,0,0
+5a839c8b5542996488c2e479,bridge,hard,span,Lord Chancellor of England,Lord Chancellor,0.0,0.6667,1,3,3,1.0,2,2,1.0,3,max_hops,18,30,1824,3,0.363,1.851,98.6,4962.8,0,0
+5abdd08d5542991f6610604c,bridge,hard,span,Guardians of the Galaxy Vol. 2,Guardians of the Galaxy Vol. 2,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,42,1475,3,0.394,1.897,74.0,4877.6,0,0
+5ade190f55429975fa854e40,bridge,hard,span,The sponsorship scandal,AdScam,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,6,1201,2,0.45,1.057,88.5,4947.5,0,0
+5a8cd381554299653c1aa12b,comparison,hard,span,Sigmund Freud,Sigmund Freud,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,11,39,1614,3,0.39,1.909,82.9,4926.9,0,0
+5abd12bb55429933744ab703,bridge,hard,span,Mount Everest,Mount Everest,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,42,2512,3,0.49,2.46,97.6,5074.3,0,0
+5abb1e1b5542992ccd8e7f19,comparison,hard,span,Nobel Prize in Literature,Nobel Prize in Literature,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,8,1002,2,0.396,0.987,79.8,4866.7,0,0
+5adeb95d5542992fa25da827,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,6,34,918,3,0.284,1.395,133.3,4777.5,0,0
+5a8ba59a554299240d9c2058,bridge,hard,span,1999,1999,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,55,1837,3,0.417,2.269,82.7,4969.7,0,0
+5a7c53a855429935c91b515d,bridge,hard,span,The R-8 Human Rhythm Composer,Roland R-8,0.0,0.3333,1,3,3,1.0,2,2,1.0,1,repeated_query,10,31,833,2,0.355,1.216,79.9,4825.7,0,0
+5ae54eea5542993aec5ec19d,comparison,hard,span,Social Code,Wavves,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,36,1509,3,0.358,1.799,88.7,4888.7,0,0
+5a8026a05542992e7d278df8,bridge,hard,span,3 December,3 June 2016,0.0,0.4,0,2,0,0.0,2,2,1.0,1,done,10,10,856,2,0.359,0.921,76.4,4833.3,0,0
+5a7a27ce5542996c55b2dd28,comparison,hard,span,The Western Allied invasion of Germany,The Korean War,0.0,0.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,30,2402,3,0.454,2.239,87.3,5028.3,0,0
+5ab9812d554299753720f821,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,25,1937,3,0.398,1.857,132.3,4910.3,0,0
+5ac3b5d3554299741d48a2f3,bridge,hard,span,"September 30, 2017","September 30, 2017",1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,15,30,1991,3,0.392,1.984,72.3,4952.2,0,0
+5ab811e95542995dae37ea22,bridge,hard,span,Wiz Khalifa,Charlie Puth,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,64,1995,3,0.417,2.532,87.7,4957.3,0,0
+5a80541d5542996402f6a4d2,bridge,hard,span,2016,2016,1.0,1.0,0,5,4,0.8,2,2,1.0,3,max_hops,17,33,1923,3,0.393,2.002,82.1,4970.8,0,0
+5ac2546a554299636651997b,comparison,hard,span,Motion City Soundtrack,Motion City Soundtrack,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,31,1521,3,0.315,1.722,82.8,4942.1,0,0
+5ab8f3235542991b5579f084,bridge,hard,span,45th,45th,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,10,34,1658,3,0.42,1.855,88.6,4914.4,0,0
+5ac31066554299741d48a19d,bridge,hard,span,Melbourne,Melbourne,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,911,2,0.36,0.873,100.1,4867.5,0,0
+5ac279345542990b17b153b0,bridge,hard,span,28 January 1864,1864,0.0,0.5,1,2,2,1.0,2,2,1.0,3,max_hops,16,33,1744,3,0.39,1.855,82.5,4897.0,0,0
+5adfc50355429942ec259b43,bridge,hard,span,"Alice Springs, Northern Territory","Alice Springs, Northern Territory, Australia",0.0,0.8889,1,2,2,1.0,2,2,1.0,2,repeated_query,14,28,1702,3,0.393,1.827,75.8,4978.5,0,0
+5ae5e1985542996de7b71a54,bridge,hard,span,Archbishop of Canterbury,Archbishop of Canterbury,1.0,1.0,0,2,1,0.5,2,2,1.0,3,max_hops,18,49,1753,3,0.36,2.155,82.3,4947.0,0,0
+5a87411d5542994846c1cd37,bridge,hard,span,member of the Executive Council of the General Anthroposophical Society,General secretary of the Norwegian Anthroposophical Society,0.0,0.5714,1,2,2,1.0,2,2,1.0,3,max_hops,15,47,1890,3,0.394,2.178,73.2,4978.5,0,0
+5ab4107a554299753aec5a2f,bridge,hard,span,1961,1961,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,38,1802,3,0.422,1.973,82.9,4965.7,0,0
+5ae3d8415542992f92d8239a,bridge,hard,span,high school diploma or GED,high school diploma or GED,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,14,40,1456,3,0.357,1.835,77.6,4879.5,0,0
+5a88a19a5542997e5c09a64b,bridge,hard,span,moth,Phyllocnistis liquidambarisella,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,13,52,1831,3,0.398,2.189,72.7,4951.0,0,0
+5a7e1ad155429965cec5ea66,bridge,hard,span,"Nebula Award, the Philip K. Dick Award, and the Hugo Award",Neuromancer,0.0,0.0,1,2,2,1.0,2,2,1.0,2,done,13,28,1581,3,0.361,1.688,83.0,4919.8,0,0
+5a745e1455429929fddd83fd,bridge,hard,span,Ephedrine,Ephedrine,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,39,1308,3,0.355,1.742,83.4,4866.7,0,0
+5a8ca7d4554299240d9c21b8,bridge,hard,span,"""Currer Bell""",Ardiente secreto,0.0,0.0,0,2,0,0.0,2,1,0.5,1,done,10,8,949,2,0.392,0.943,80.1,4837.9,0,0
+5a7ec90055429934daa2fc66,bridge,hard,span,Scottish Premiership club Hearts,Hearts,0.0,0.4,1,2,2,1.0,2,2,1.0,3,max_hops,16,37,1841,3,0.392,2.026,99.3,4976.8,0,0
+5a82112955429926c1cdae25,bridge,hard,span,"Southaven, Mississippi",Southaven,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,5,809,2,0.355,0.812,100.0,4800.8,0,0
+5a85a3005542991dd0999e72,bridge,hard,span,World War II,World War II,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,62,2157,3,0.418,2.529,87.7,4962.3,0,0
+5ab4475c5542996a3a969f6c,bridge,hard,span,Eddie Izzard,Eddie Izzard,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,45,1916,3,0.399,2.161,79.2,4908.3,0,0
+5ac1a04e5542991316484b63,comparison,hard,yesno,no,No,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,18,1346,3,0.353,1.428,132.6,4843.4,0,0
+5ae09ce855429924de1b7113,bridge,hard,span,25,Moonlight Shadow,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,53,1973,3,0.395,2.31,87.7,4953.8,0,0
+5a78bc6b554299148911f979,comparison,hard,span,fortnightly women interest magazine,lifestyle and women's magazines,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,13,1569,3,0.396,1.498,77.7,4870.3,1,1
+5ab2a8b655429929539467ab,bridge,hard,span,Nikhil Banerjee,Nikhil Banerjee,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,37,1579,3,0.36,1.837,77.3,4926.1,0,0
+5a8a7d2b55429930ff3c0dfc,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,32,2050,3,0.42,2.054,131.2,4957.3,0,0
+5ae3f2395542995ad6573cc6,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,1021,2,0.391,0.906,133.4,4879.7,0,0
+5a90bd7b55429916514e7547,comparison,hard,span,Polypodium,Polypodium,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,17,34,1826,3,0.36,1.931,87.9,4908.3,0,0
+5ae20e265542994d89d5b325,bridge,hard,span,James G. Kiernan,James G. Kiernan,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,43,1959,3,0.42,2.193,76.7,4974.9,0,0
+5abc039a5542993f40c73c49,bridge,hard,span,Clinton,Clinton Administration,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,11,47,1755,3,0.418,2.063,99.5,4965.7,0,0
+5a77c74155429967ab105291,comparison,hard,span,"Vib Gyor was a band that was formed in Leeds, England.",Vib Gyor,0.0,0.3333,1,2,2,1.0,2,2,1.0,3,max_hops,16,27,1244,3,0.283,1.514,83.3,4883.0,0,0
+5ae48e7e55429913cc20449d,bridge,hard,span,Europe,Europe,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,34,2168,3,0.486,2.174,132.3,4972.2,0,0
+5abaf4535542996cc5e49f35,bridge,hard,span,Boulder High School,"Boulder, Colorado",0.0,0.4,0,2,1,0.5,2,2,1.0,2,repeated_query,11,69,1340,3,0.354,2.203,83.2,4840.9,0,0
+5a901e5c55429933b8a2047c,bridge,hard,span,Euripides,Debra Monk,0.0,0.0,0,2,1,0.5,2,1,0.5,2,repeated_query,11,38,1613,3,0.391,1.89,88.8,4919.8,0,0
+5ab528a3554299637185c4e5,comparison,hard,span,"musician, singer, and songwriter",musician,0.0,0.4,1,2,2,1.0,2,2,1.0,3,max_hops,12,39,1519,3,0.36,1.867,99.9,4904.6,0,0
+5a88fc4255429938390d4019,bridge,hard,span,"September 25, 2017","September 25, 2017",1.0,1.0,1,5,5,1.0,2,2,1.0,3,max_hops,15,44,1929,3,0.391,2.183,72.4,4941.9,0,0
+5ae0345855429924de1b705f,bridge,hard,span,Las Vegas Sands company.,Comcast Spectacor,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,8,816,2,0.356,0.876,80.3,4805.8,0,0
+5ac1b5de5542994d76dccec6,bridge,hard,span,My Beautiful Dark Twisted Fantasy,My Beautiful Dark Twisted Fantasy,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,40,1817,3,0.362,2.023,77.0,4967.1,0,0
+5a82fe5055429966c78a6ad3,bridge,hard,span,evangelical Christian,evangelical Christian,1.0,1.0,1,4,4,1.0,2,2,1.0,2,done,14,23,2083,3,0.455,2.043,82.3,4938.2,0,0
+5a798f8c5542994bb9457023,bridge,hard,span,"Port Moresby, Papua New Guinea","Port Moresby, Papua New Guinea",1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,11,1015,2,0.394,1.011,74.8,4878.5,0,0
+5add63845542992ae4cec541,bridge,hard,span,"April 29, 2005 for US$129.95","April 29, 2005",0.0,0.75,1,4,4,1.0,2,2,1.0,1,done,10,13,986,2,0.394,1.062,73.3,4857.3,0,0
+5ababbe9554299232ef4a38a,bridge,hard,span,Margery Williams,Gabrielle-Suzanne Barbot de Villeneuve,0.0,0.0,0,2,1,0.5,2,1,0.5,1,done,10,15,1182,2,0.424,1.142,71.8,4947.5,0,0
+5ae3205c55429928c423961e,bridge,hard,span,Leslie Knope,Leslie Knope,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,34,1973,3,0.395,2.087,78.9,4947.4,0,0
+5abcf2b4554299700f9d7937,bridge,hard,span,Giotto,Giotto,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,15,20,2182,3,0.419,1.967,87.7,4978.1,0,0
+5a8b4a5f55429949d91db531,bridge,hard,span,IK Start,IK Start,1.0,1.0,0,2,1,0.5,2,2,1.0,3,max_hops,14,47,1965,3,0.422,2.244,98.7,4935.1,0,0
+5a79be0e5542994f819ef084,bridge,hard,span,"March 13, 2013","March 13, 2013",1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,13,31,1646,3,0.364,1.764,72.9,4963.5,0,0
+5ae69e3f5542996d980e7c61,bridge,hard,span,University of New York Upstate,State University of New York Upstate Medical University,0.0,0.7692,1,2,2,1.0,2,2,1.0,2,repeated_query,10,74,2400,4,0.452,2.986,73.7,4954.3,1,1
+5a8a495055429930ff3c0d6a,bridge,hard,span,"Tumwater, Washington",Tumwater,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,17,22,1729,3,0.358,1.729,87.8,4956.2,0,0
+5a8c5c6f554299653c1aa04d,bridge,hard,span,Coyote Ugly,Coyote Ugly,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,45,1636,3,0.394,2.037,79.6,4940.8,0,0
+5a80ecea55429938b6142254,bridge,hard,span,Queen In-hyun's Man,Yoo In-na,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,14,48,2234,3,0.45,2.374,81.6,5010.2,0,0
+5a8242c155429940e5e1a81d,bridge,hard,span,Germany,Germany,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,19,24,1971,3,0.392,1.883,131.3,4954.3,0,0
+5a7cef5d55429909bec768ac,bridge,hard,span,"September 13, 1994",Ready to Die,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,50,1526,3,0.392,2.028,88.8,4890.1,0,0
+5a7319e755429901807daf86,bridge,hard,span,most total touchdowns in NCAA history,Case Keenum,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,52,1471,3,0.318,2.014,88.4,4928.8,0,0
+5ae1d0e8554299234fd0430a,bridge,hard,span,Guthred or Guthfrith,Guthred,0.0,0.5,1,2,2,1.0,2,2,1.0,2,repeated_query,13,52,1896,3,0.421,2.251,88.1,4972.8,0,0
+5ade99295542992fa25da7d8,bridge,hard,span,linguistic analysis,linguistic analysis by modern scholars,0.0,0.5714,0,3,2,0.6667,2,2,1.0,1,done,10,10,1165,2,0.42,1.094,75.9,4937.2,0,0
+5a734bb65542994cef4bc50f,bridge,hard,span,Vincent Anthony Guaraldi,Vince Guaraldi,0.0,0.4,1,2,2,1.0,2,2,1.0,2,repeated_query,13,41,1835,3,0.415,2.018,82.7,4942.9,0,0
+5abe7eb05542993f32c2a12c,bridge,hard,span,1 September 1864,10 July 1873,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,33,2106,3,0.418,2.107,73.9,4976.1,0,0
+5a84f7255542991dd0999e33,bridge,hard,span,Republic of Chad,Sudan,0.0,0.0,1,4,4,1.0,2,2,1.0,2,repeated_query,12,32,1628,3,0.397,1.805,88.1,4928.8,0,0
+5a70f1685542994082a3e40f,bridge,hard,span,Symphony No. 7,Violin Sonata No. 4,0.0,0.2857,0,3,1,0.3333,2,2,1.0,1,done,10,10,989,2,0.358,0.973,76.1,4873.0,0,0
+5ae0de1455429924de1b71b4,bridge,hard,span,orange juice,Orange Julius,0.0,0.5,1,3,3,1.0,2,2,1.0,2,repeated_query,14,41,1582,3,0.357,1.899,99.7,4951.8,0,0
+5ae4a2b25542995ad6573de0,bridge,hard,span,pro-Confederate,Quantrill's Raiders,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,52,1744,3,0.394,2.179,77.1,4879.0,0,0
+5abd9c2355429924427fd06c,bridge,hard,span,2005,2005,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,20,34,2528,3,0.395,2.328,81.2,5045.2,0,0
+5a74701655429979e2882952,comparison,hard,span,Blonde Redhead,White Zombie,0.0,0.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,12,33,1678,3,0.392,1.81,99.6,4942.1,0,0
+5ab7f7465542993667794071,bridge,hard,span,British Bristol Olympus turbojet,Bristol Olympus turbojet,0.0,0.8571,1,2,2,1.0,2,2,1.0,2,repeated_query,14,40,1886,3,0.419,2.051,79.3,4976.3,0,0
+5a7a6ee75542996c55b2ddac,comparison,hard,span,Krzysztof Zanussi,Thom Andersen,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,6,1088,2,0.417,0.978,88.7,4894.9,0,0
+5a85fa815542996432c57155,bridge,hard,span,Western Europe,Western Europe,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,16,27,1694,3,0.357,1.76,99.6,4917.1,0,0
+5ae27f555542992decbdcd30,bridge,hard,span,Hermione Baddeley,Hermione Baddeley,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,46,1959,3,0.416,2.216,75.9,4965.7,0,0
+5ade3d75554299728e26c68b,bridge,hard,span,Finding Nemo,Finding Nemo,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,51,1862,3,0.359,2.209,87.6,4967.1,0,0
+5ae236da5542994d89d5b397,bridge,hard,span,"July 26, 1959","July 26, 1959",1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,31,1990,3,0.394,1.988,72.1,5005.2,0,0
+5adfad2b554299603e41835c,bridge,hard,span,Kenny Young,Kenny Young,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,22,1766,3,0.392,1.714,87.9,4953.7,0,0
+5abbc58455429931dba14502,bridge,hard,span,Sam Raimi,Sam Raimi,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,36,1983,3,0.424,2.048,82.1,4960.3,0,0
+5a861fa75542994775f60706,bridge,hard,span,North American Aviation T-6 Texan,North American T-6 Texan,0.0,0.8889,1,2,2,1.0,2,2,1.0,1,done,10,10,1180,2,0.425,1.072,75.9,4944.3,0,0
+5a888fe6554299206df2b2f7,bridge,hard,span,T. R. M. Howard,T. R. M. Howard,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,10,1250,2,0.457,1.156,75.7,4976.3,0,0
+5ab865235542992aa3b8c8db,bridge,hard,span,500 metres,500 metres,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,17,62,2085,3,0.394,2.515,81.9,5023.7,0,0
+5ae064985542993d6555eb47,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,24,1699,3,0.395,1.762,132.4,4972.2,0,0
+5ae531a95542990ba0bbb1fc,bridge,hard,span,1986,1986,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,21,1682,3,0.393,1.642,83.1,4951.8,0,0
+5ae533535542993aec5ec173,bridge,hard,span,political correctness,political correctness,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,37,1668,3,0.356,1.886,99.2,4894.4,0,0
+5adebea1554299728e26c7b6,bridge,hard,span,Prof Media,Viacom International Media Networks,0.0,0.3333,0,2,0,0.0,2,2,1.0,1,done,10,9,739,2,0.313,0.871,78.1,4880.2,0,0
+5adfdc7d55429942ec259b64,bridge,hard,span,Andrew Johnson,George Atzerodt,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,32,2304,4,0.4,2.248,79.7,4953.7,1,1
+5adbe9fa55429944faac23ba,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,8,4,619,2,0.288,0.664,134.8,4778.3,0,0
+5ae31bbd55429928c42395fc,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,28,1400,3,0.317,1.594,134.0,4884.3,0,0
+5ae2120e5542997283cd23ad,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,16,17,1660,3,0.323,1.564,132.3,4940.8,0,0
+5a9052765542995651fb513d,comparison,hard,span,Prof Bhabananda Deka,Bhabananda Deka,0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,15,35,2198,3,0.422,2.204,76.5,4984.7,0,0
+5ae6795855429908198fa5e4,bridge,hard,span,16th Street and Georgetown Road,40th Street and Military Road,0.0,0.6,0,4,3,0.75,2,2,1.0,3,max_hops,19,47,2846,4,0.393,2.859,73.8,5033.3,1,1
+5a84e61b5542997b5ce3ff86,bridge,hard,span,show's 500th episode,500th episode,0.0,0.8,1,3,3,1.0,2,2,1.0,1,done,10,8,995,2,0.396,0.989,80.0,4859.1,0,0
+5ab266b5554299340b5254b4,bridge,hard,span,Citizens for a Sound Economy,Citizens for a Sound Economy,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,16,33,2146,3,0.421,2.142,76.7,4973.8,0,0
+5ab5ec0a5542997d4ad1f250,bridge,hard,span,650 locations,650,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,6,1044,2,0.399,0.957,88.6,4872.5,0,0
+5a72a9ab5542992359bc315a,bridge,hard,span,the Pennacook people,Pennacook,0.0,0.6667,1,3,3,1.0,2,2,1.0,1,done,10,6,994,2,0.392,0.919,87.1,4873.3,0,0
+5a848b5c5542997175ce1ef2,bridge,hard,span,Glam metal,glam-style funk metal,0.0,0.4,1,2,2,1.0,2,2,1.0,2,repeated_query,11,40,1328,3,0.358,1.756,80.2,4854.3,0,0
+5ab467975542991751b4d75f,bridge,hard,span,1992,1992,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,14,16,1497,3,0.356,1.494,83.1,4919.8,0,0
+5a75ebfc5542992d0ec06018,bridge,hard,span,Odawa,Odawa,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,55,1709,3,0.401,2.16,99.3,4953.2,0,0
+5a7cdd6b55429909bec76858,comparison,hard,span,Louis XIV,Edward Sharpe and the Magnetic Zeros,0.0,0.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,10,51,1422,3,0.391,2.009,74.4,4846.1,0,0
+5a8209845542990a1d231f1f,bridge,hard,span,Ducks,Peabody Ducks,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,done,12,28,1447,3,0.359,1.633,83.2,4882.4,0,0
+5a726b0f5542997f827839be,comparison,hard,span,Jean-Loup Jacques Marie Chrétien,Jean-Loup Chrétien,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,10,41,1328,3,0.358,1.765,77.8,4861.2,0,0
+5ac2616b5542996366519997,bridge,hard,span,Ghana,Jamaica,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,28,1909,3,0.423,1.902,88.5,4978.5,0,0
+5ae4f3c455429960a22e0221,bridge,hard,span,575 acres (2.08 km²),Colgate,0.0,0.0,0,2,1,0.5,2,1,0.5,3,max_hops,15,42,1402,3,0.325,1.828,99.8,4899.7,0,0
+5a8b4ec155429949d91db53f,bridge,hard,span,Zachary Levi,Zachary Levi,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,27,2219,3,0.455,2.053,82.0,4958.9,0,0
+5ac52f455542996feb3fea12,bridge,hard,span,1950,1950,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,37,1532,3,0.354,1.827,82.9,4960.8,0,0
+5ab438395542990594ba9bb9,bridge,hard,span,Michael Seater,Michael Seater,1.0,1.0,0,3,2,0.6667,2,2,1.0,1,done,10,6,785,2,0.317,0.826,89.0,4859.2,0,0
+5a81a7f75542995ce29dcc25,bridge,hard,span,Carrefour,Carrefour,1.0,1.0,1,3,3,1.0,2,2,1.0,2,done,15,18,1910,3,0.391,1.74,88.2,4907.4,0,0
+5add98985542990dbb2f7e82,bridge,hard,span,American schoolteacher and publisher,publisher,0.0,0.4,1,2,2,1.0,2,2,1.0,3,max_hops,21,20,2231,3,0.39,1.99,129.8,5121.5,0,0
+5ae1465855429920d5234373,bridge,hard,span,New York Yankees,New York Yankees,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,22,41,2014,3,0.36,2.13,86.8,4994.6,0,0
+5a721d5a55429971e9dc9283,bridge,hard,span,Ballarat Bitter is a 4.9% (abv) Australian beer,Ballarat Bitter,0.0,0.4444,1,3,3,1.0,2,2,1.0,1,done,10,7,1023,2,0.39,0.999,83.4,4859.1,0,0
+5ae7ea695542994a481bbe17,bridge,hard,span,Apsley George Benet Cherry-Garrard,Apsley Cherry-Garrard,0.0,0.6667,0,2,1,0.5,2,2,1.0,2,repeated_query,12,34,1614,3,0.398,1.832,75.7,4933.1,0,0
+5ae7eb3c5542994a481bbe20,bridge,hard,span,Babylon,Babylon,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,42,1721,3,0.395,2.075,88.5,4976.3,0,0
+5adf69055542995534e8c7a4,bridge,hard,span,"St Andrews, Fife, Scotland",Fife,0.0,0.4,1,2,2,1.0,2,2,1.0,3,max_hops,17,34,2254,3,0.455,2.201,98.4,5011.8,0,0
+5a806cdf5542996402f6a508,bridge,hard,span,University of Vienna,University of Vienna,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,19,45,2147,3,0.394,2.313,87.2,5066.3,0,0
+5a78d01d55429974737f78b3,bridge,hard,span,SBS,SBS,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,67,2116,3,0.397,2.604,98.1,4978.1,0,0
+5adf62d05542992d7e9f932d,bridge,hard,span,"""Walk Like an Egyptian""",All 4 Love,0.0,0.0,0,2,1,0.5,2,1,0.5,3,max_hops,17,47,1792,3,0.391,2.131,82.6,4907.4,0,0
+5a8b3fe85542995d1e6f1323,bridge,hard,span,Johnson Press,Blackpool Gazette,0.0,0.0,0,3,2,0.6667,2,2,1.0,1,done,10,6,759,2,0.317,0.792,89.3,4849.2,0,0
+5a7dedef5542995f4f40231a,bridge,hard,span,Michael Patrick Smith,Michael Crawford,0.0,0.4,1,2,2,1.0,2,2,1.0,3,max_hops,16,27,1993,3,0.4,1.908,98.5,4941.9,0,0
+5a88c68d55429938390d3fba,bridge,hard,span,Irish,American,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,26,2119,4,0.313,2.106,132.6,4933.1,1,1
+5abc0bea554299658360040d,bridge,hard,span,Prince of Denmark,Denmark,0.0,0.5,1,2,2,1.0,2,2,1.0,3,max_hops,13,46,1780,3,0.417,2.067,99.2,4880.2,0,0
+5abb2f245542996cc5e49fd2,bridge,hard,span,natural-ingredients-only personal care products,personal care products,0.0,0.8571,1,2,2,1.0,2,2,1.0,1,done,10,6,1121,2,0.422,0.995,88.7,4904.6,0,0
+5a72f74a55429901807daf59,bridge,hard,span,Rosie O'Donnell,Rosie O'Donnell,1.0,1.0,0,3,2,0.6667,2,2,1.0,3,max_hops,11,59,1549,3,0.39,2.167,77.5,4897.0,0,0
+5ae0a54e5542993d6555ebdd,bridge,hard,span,Urijah Christopher Faber,Urijah Faber,0.0,0.8,1,2,2,1.0,2,2,1.0,1,done,10,7,2593,2,0.831,1.927,80.6,5059.0,0,0
+5a866e7e554299211dda2b29,bridge,hard,span,Peer,Lord Leverhulme,0.0,0.0,1,3,3,1.0,2,2,1.0,2,repeated_query,13,42,2013,3,0.419,2.227,79.0,4939.5,0,0
+5abaf6865542996cc5e49f3c,bridge,hard,span,Sean,Sean,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,45,1672,3,0.392,2.02,132.1,4953.2,0,0
+5ae534bb5542990ba0bbb21d,comparison,hard,span,Liberty,Liberty (Adventist magazine),0.0,0.5,1,3,3,1.0,2,2,1.0,2,repeated_query,10,35,1177,3,0.325,1.569,75.3,4877.1,0,0
+5ae327e05542992f92d82220,bridge,hard,span,13,13,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,12,17,1206,3,0.32,1.363,100.6,4836.4,0,0
+5abebbe65542997719eab59d,bridge,hard,span,"February 20, 1978","February 20, 1978",1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,31,2415,3,0.489,2.257,72.0,5024.0,0,0
+5ab5e9865542992aa134a3db,bridge,hard,span,Greek mythology,mother goddess,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,45,1782,3,0.421,2.102,99.8,4978.5,0,0
+5a7a112a5542990783324e2b,bridge,hard,span,drummer,musicians,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,27,1467,3,0.39,1.636,99.5,4846.0,1,1
+5adf430e5542993a75d2645e,comparison,hard,span,Dundee Canal,Dundee Canal,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,13,32,1545,3,0.39,1.774,83.2,4899.7,0,0
+5a779be75542995d83181215,bridge,hard,span,England,England,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,1015,2,0.391,0.917,132.9,4879.7,0,0
+5a809b575542996402f6a59c,bridge,hard,span,Dusty Dvoracek,Dusty Dvoracek,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,9,666,2,0.287,0.764,78.2,4843.4,0,0
+5abed9435542994516f45457,comparison,hard,span,Tron,Tron,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,14,31,1877,3,0.419,1.885,99.3,4956.8,0,0
+5adf4ba65542992d7e9f931c,bridge,hard,span,Beauty and the Beast,Beauty and the Beast (1991 film),0.0,0.75,1,2,2,1.0,2,2,1.0,3,max_hops,15,45,2241,3,0.452,2.333,71.5,4984.1,0,0
+5ae491155542995ad6573da3,bridge,hard,span,"June 6, 1959","June 6, 1959",1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,55,2314,3,0.492,2.531,72.8,5009.5,0,0
+5ac440385542997ea680ca4e,bridge,hard,span,Hessians,Hessian,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,43,2086,3,0.456,2.249,98.7,4941.5,0,0
+5a84d80c5542992a431d1ab5,comparison,hard,span,MiMA,MiMA,1.0,1.0,0,5,2,0.4,2,2,1.0,1,done,10,5,1001,2,0.391,0.94,100.0,4872.7,0,0
+5ae7945d5542997b22f6a7ba,bridge,hard,span,Big 12,Big 12 Conference,0.0,0.8,1,2,2,1.0,2,2,1.0,3,max_hops,14,42,1443,3,0.322,1.813,79.8,4885.2,0,0
+5ab98608554299131ca42362,bridge,hard,span,1926 Paris,Paris,0.0,0.6667,0,2,1,0.5,2,1,0.5,2,repeated_query,10,44,1318,3,0.356,1.804,133.6,4865.1,0,0
+5ab3eeb5554299233954fff4,bridge,hard,span,2011,2011,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,50,2163,3,0.418,2.385,81.9,5018.4,0,0
+5a7ce50f55429909bec76869,bridge,hard,span,1974,1939,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,29,2036,3,0.453,1.977,81.8,4918.6,0,0
+5a8fa4d95542995b4424207b,comparison,hard,span,Trenton–Mercer Airport,Palm Springs International Airport,0.0,0.3333,0,3,2,0.6667,2,2,1.0,3,max_hops,11,44,1502,3,0.364,1.894,79.8,4883.8,0,0
+5a72ba165542992359bc318a,bridge,hard,span,Wikimedia Foundation,Pan Haidong,0.0,0.0,0,3,0,0.0,2,1,0.5,3,max_hops,15,24,1561,3,0.36,1.663,82.9,4833.1,0,0
+5a85ae455542997175ce1ff0,bridge,hard,span,stunt performances,stunt performer,0.0,0.5,1,2,2,1.0,2,2,1.0,2,repeated_query,12,42,1531,3,0.354,1.877,88.9,4890.1,0,0
+5a8bbfb15542995e66a474f6,comparison,hard,span,former tennis player,tennis player,0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,10,38,1538,4,0.319,1.96,89.4,4829.8,1,1
+5ac240ef55429951e9e684ef,bridge,hard,span,2006,2006,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,12,42,1294,3,0.32,1.768,83.3,4869.8,0,0
+5ab72b5c5542993667793f63,bridge,hard,span,American,American,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,27,1385,3,0.322,1.608,133.0,4881.7,0,0
+5ab3af70554299233954ff81,bridge,hard,span,Orson Welles,Orson Welles,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,63,2161,3,0.493,2.545,82.4,4913.9,0,0
+5ae320a95542991a06ce992e,bridge,hard,span,"about 26,000.","26,000",0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,15,35,2067,3,0.417,2.105,76.8,4956.9,0,0
+5ae28b76554299495565daa8,bridge,hard,span,"""personal earnings"" (such as salary and wages), ""business income"" and ""capital gains""","personal earnings, business income, capital gains",0.0,0.6667,1,4,4,1.0,2,2,1.0,1,done,10,20,1485,3,0.391,1.554,74.9,4850.6,1,1
+5ab6a8b5554299710c8d1f30,bridge,hard,span,the National Society of Daughters of the American Revolution,National Society of Daughters of the American Revolution (NSDAR),0.0,0.9333,1,3,3,1.0,2,2,1.0,3,max_hops,17,42,1851,3,0.394,2.084,70.4,4962.8,0,0
+5a8b8f5b55429949d91db5e1,bridge,hard,span,video game,Podcast,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,42,1716,3,0.393,2.039,99.1,4979.0,0,0
+5ae829ea5542997ec2727738,bridge,hard,span,"city of Springfield, Massachusetts","Springfield, Massachusetts",0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,7,1140,2,0.419,1.012,83.0,4935.8,0,0
+5aba14195542994dbf0198a9,bridge,hard,span,15,15,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,13,33,1432,3,0.357,1.752,99.9,4883.4,0,0
+5ae370295542992e3233c402,comparison,hard,span,American,yes,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,14,1545,3,0.359,1.511,133.2,4922.2,0,0
+5abdba405542993f32c2a023,bridge,hard,span,Perfect Strangers,Perfect Strangers,1.0,1.0,1,4,4,1.0,2,2,1.0,2,repeated_query,13,30,2268,3,0.489,2.128,87.6,4976.3,0,0
+5a855b5c5542997b5ce3ffeb,bridge,hard,span,papermaking industry,papermaking industry,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,11,66,1379,3,0.36,2.183,89.0,4835.6,0,0
+5adf734b5542995ec70e9016,bridge,hard,span,Chelsea Does,Chelsea Does,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,42,1187,3,0.318,1.721,99.9,4879.1,0,0
+5a81ca835542990a1d231ebd,bridge,hard,span,Yarrow and Stookey,Paul,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,4,831,2,0.355,0.82,133.8,4819.4,0,0
+5abba581554299642a094af9,bridge,hard,span,four,4,0.0,0.0,1,3,3,1.0,2,2,1.0,2,done,15,20,2970,4,0.453,2.5,130.3,4967.2,1,1
+5a887f5c554299206df2b2c0,bridge,hard,span,Eric Clapton,Bert Jansch,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,40,1661,3,0.39,1.911,79.5,4951.0,0,0
+5a80956e5542996402f6a579,bridge,hard,span,Gaius Julius Caesar Augustus Germanicus,Caligula,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,6,1039,2,0.395,0.956,88.8,4869.8,0,0
+5ac2efd65542990b17b154c7,bridge,hard,span,the tenth season,Bigg Boss 10,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,12,41,1639,3,0.396,1.956,77.5,4938.3,0,0
+5a7af32e55429931da12c99c,bridge,hard,span,"Brooklyn, New York",Biohazard and Brooklyn,0.0,0.3333,1,2,2,1.0,2,2,1.0,3,max_hops,18,34,2690,4,0.389,2.587,79.1,4949.0,1,1
+5a7c9d2e55429935c91b5261,bridge,hard,span,Wendigo,Wendigo,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,34,1572,3,0.36,1.807,88.1,4841.2,0,0
+5a8752955542994775f607d1,bridge,hard,span,Arizona State Sun Devils,1966 Arizona State Sun Devils football team,0.0,0.7273,1,3,3,1.0,2,2,1.0,3,max_hops,16,50,2156,3,0.422,2.374,72.2,4996.0,0,0
+5ae3e2455542994393b9e78c,comparison,hard,span,Armenian–American,Armenian-American,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,45,1482,3,0.389,1.906,82.9,4870.3,0,0
+5abd552555429933744ab776,bridge,hard,span,PPG Paints Arena,Not specified,0.0,0.0,0,2,0,0.0,2,1,0.5,2,repeated_query,10,79,2064,4,0.391,2.899,100.0,4906.0,1,1
+5ac048cc554299294b218f73,bridge,hard,span,John D Rockefeller's Standard Oil Company,John D Rockefeller's Standard Oil Company,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,36,1643,3,0.389,1.866,75.8,4960.3,0,0
+5ac048ea554299294b218f74,bridge,hard,span,Michael Swango,Michael Swango,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,12,48,1759,3,0.416,2.115,88.3,4969.2,0,0
+5ab474135542991751b4d77b,bridge,hard,span,Best Alternative Music Album,Best Alternative Music Album,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,59,1832,3,0.417,2.302,82.9,4944.3,0,0
+5a711cb45542994082a3e59f,comparison,hard,span,Liezel Huber,Lisa Raymond,0.0,0.0,1,3,3,1.0,2,2,1.0,2,repeated_query,11,47,1379,3,0.355,1.899,98.7,4852.8,0,0
+5ae60db1554299546bf83041,bridge,hard,span,German,German,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,13,16,1974,3,0.422,1.734,132.7,4897.6,0,0
+5a8b81bc55429949d91db5b8,comparison,hard,span,magazine,magazine,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,1111,2,0.422,0.994,99.7,4912.8,0,0
+5a73bcf055429978a71e909c,comparison,hard,span,Howard Melvin Fast,Howard Fast,0.0,0.8,1,3,3,1.0,2,2,1.0,2,repeated_query,13,43,1919,3,0.418,2.124,99.2,4880.0,0,0
+5ae1436e55429901ffe4ae31,bridge,hard,span,gull-wing doors,gull-wing,0.0,0.6667,0,3,2,0.6667,2,2,1.0,1,done,10,6,1024,2,0.394,0.961,89.0,4883.6,0,0
+5ab207f65542993be8fa98b8,bridge,hard,span,Preston,Preston,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,36,2027,3,0.422,2.058,87.8,4947.4,0,0
+5a7766b15542993569682d7e,bridge,hard,span,Casement's Fort,London,0.0,0.0,0,3,2,0.6667,2,2,1.0,1,done,10,6,1944,3,0.456,1.581,132.4,4949.7,1,1
+5ac1a3fa5542991316484b7d,bridge,hard,span,the flags,a degree of self-governance,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,10,884,2,0.357,0.938,76.3,4846.0,0,0
+5a790f5e55429970f5fffe40,bridge,hard,span,"November 15, 1903","November 15, 1903",1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,11,35,1676,3,0.417,1.868,73.0,4930.5,0,0
+5add10ca5542994ed6169c59,comparison,hard,yesno,yes,no,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,24,1912,3,0.398,1.874,131.2,4937.8,0,0
+5ae1b2b9554299422ee99684,bridge,hard,span,Robert Digges Wimberly Connor,Robert Digges Wimberly Connor,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,47,1702,3,0.399,2.043,74.2,4956.2,0,0
+5a7f81425542992097ad2f8e,bridge,hard,span,Mean Girls,Mean Girls,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,39,1801,3,0.41,2.022,99.2,4931.0,0,0
+5a817f6655429938b6142349,comparison,hard,span,Tori Amos,Tori Amos,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,17,21,1859,3,0.394,1.798,82.5,4885.3,0,0
+5ab6ddb655429953192ad39e,bridge,hard,span,Montreal,Montreal,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,31,1630,3,0.357,1.795,98.9,4881.6,0,0
+5a76cb9b55429966f1a36bf2,bridge,hard,span,Adam Silver,Adam Silver,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,25,1450,3,0.36,1.592,99.7,4882.5,0,0
+5ae4808455429970de88d990,bridge,hard,span,32 people,32,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,15,53,2268,3,0.488,2.466,98.9,4980.7,0,0
+5ab7f6d35542993667794070,bridge,hard,span,Cyclic Defrost,Cyclic Defrost,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,29,2014,3,0.39,2.024,82.3,4945.4,0,0
+5abe86365542993f32c2a14d,bridge,hard,span,"""The Wonder Years""",The Wonder Years,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,35,1206,3,0.319,1.643,89.0,4842.8,0,0
+5a7571095542992d0ec05f97,bridge,hard,span,Paula Maxine Patton,Paula Patton,0.0,0.8,0,2,1,0.5,2,2,1.0,3,max_hops,16,32,1730,3,0.392,1.845,88.4,4897.6,0,0
+5adcfbf45542990d50227d86,bridge,hard,span,"Santa Monica, California",Santa Monica,0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,12,23,1730,3,0.393,1.729,99.5,4969.7,0,0
+5ab30d1155429976abd1bc3d,bridge,hard,span,Tim Allen,Tim Allen,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,15,31,1916,3,0.392,1.976,99.1,4911.8,0,0
+5ae6069c55429929b0807a67,bridge,hard,span,Fomento Económico Mexicano,Coca-Cola FEMSA,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,46,1843,3,0.395,2.126,75.7,4913.9,0,0
+5a711c535542994082a3e59b,bridge,hard,span,Albanian political party in Montenegro,political party,0.0,0.5714,1,2,2,1.0,2,2,1.0,1,done,10,5,1072,2,0.418,0.966,99.9,4883.8,0,0
+5adf85e05542993344016cba,bridge,hard,span,Championship,Premier League,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,6,975,2,0.361,0.907,88.7,4866.2,0,0
+5a77897f55429949eeb29edc,bridge,hard,span,an organ,guitar,0.0,0.0,0,2,1,0.5,2,2,1.0,3,max_hops,13,53,1591,3,0.361,2.083,99.4,4937.2,0,0
+5ae10a5b55429920d52342a0,bridge,hard,span,Todd Phillips,Todd Phillips,1.0,1.0,0,3,2,0.6667,2,2,1.0,3,max_hops,12,61,1602,3,0.39,2.244,99.5,4915.5,0,0
+5ab639e65542995eadeeff7f,comparison,hard,span,Helen Elizabeth Hunt,Helen Hunt,0.0,0.8,0,7,4,0.5714,2,2,1.0,3,max_hops,16,27,1599,3,0.355,1.731,88.4,4974.9,0,0
+5a8bae135542996e8ac889b6,bridge,hard,span,Roy Richard Scheider,Roy Scheider,0.0,0.8,1,2,2,1.0,2,2,1.0,1,done,10,6,827,2,0.357,0.845,89.0,4811.2,0,0
+5a75e33855429976ec32bc74,bridge,hard,span,the Phoenix Suns,Phoenix Suns,1.0,1.0,0,4,3,0.75,2,2,1.0,1,done,10,5,930,2,0.363,0.874,99.8,4881.9,0,0
+5ae363ff5542992f92d822bc,bridge,hard,span,Schutzstaffel,Schutzstaffel (SS),0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,11,39,1858,3,0.427,2.034,75.7,4949.7,0,0
+5ac0e6fa5542996f0d89cc35,comparison,hard,span,Mad Hot Ballroom,Mad Hot Ballroom,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,34,1875,3,0.392,1.974,82.2,4945.0,0,0
+5ade6b67554299728e26c71c,bridge,hard,span,Royal Navy,Royal Navy,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,925,2,0.363,0.9,100.2,4869.7,0,0
+5ae0c7e755429945ae95944c,bridge,hard,span,Orange County,Orange,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,14,30,1594,3,0.352,1.762,132.1,4972.8,0,0
+5a78f753554299078472776e,comparison,hard,span,Philip Steven Labonte,Alexi Laiho,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,27,2223,4,0.39,2.177,79.7,4953.2,1,1
+5adcde255542992c1e3a243f,bridge,hard,span,Randy Orton,Randy Orton,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,13,39,1462,3,0.355,1.811,82.9,4885.2,0,0
+5ae73d505542991e8301cc2c,bridge,hard,span,Mathieu Kassovitz,Mathieu Kassovitz,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,44,1775,3,0.391,2.088,77.1,4930.5,0,0
+5ae18d615542997283cd2229,bridge,hard,span,mixed martial arts,Mixed Martial Arts,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,900,2,0.355,0.912,88.9,4865.1,0,0
+5ac3ad7f5542995ef918c1de,bridge,hard,span,Bergen,Bergen,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,35,1899,3,0.364,2.022,87.3,5030.3,0,0
+5ab9d44255429939ce03dc36,bridge,hard,span,Miller Brewing,Miller Brewing Company,0.0,0.8,1,3,3,1.0,2,2,1.0,3,max_hops,17,48,2281,4,0.359,2.525,87.9,4879.7,1,1
+5a863b27554299211dda2ab6,comparison,hard,yesno,no,no,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,11,24,1296,3,0.357,1.548,133.5,4846.6,0,0
+5a79118755429974737f7962,comparison,hard,span,Foo Fighters,Foo Fighters,1.0,1.0,0,2,1,0.5,2,2,1.0,3,max_hops,17,30,1748,3,0.357,1.808,99.0,4928.8,0,0
+5abfa9745542997ec76fd426,bridge,hard,span,"""The Big Bang Theory""",The Big Bang Theory,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,11,35,1513,3,0.355,1.783,83.3,4885.7,0,0
+5abfc8675542993fe9a41e52,bridge,hard,span,McLaren Vale,McLaren Vale,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,18,38,1945,3,0.364,2.049,82.1,4955.7,0,0
+5a866c04554299211dda2b25,comparison,hard,yesno,yes,yes,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,13,28,1494,3,0.354,1.675,133.2,4912.8,0,0
+5a80c74f554299260e20a158,bridge,hard,span,"Dennis Hull, as well as painter Manley MacDonald.",Dennis Hull,0.0,0.4,1,3,3,1.0,2,2,1.0,3,max_hops,13,41,1380,3,0.359,1.829,88.8,4856.9,0,0
+5ae5691055429960a22e02f3,bridge,hard,span,"1,800","1,800",1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,12,46,1146,3,0.317,1.716,79.8,4879.1,0,0
+5ab1d983554299340b52540a,bridge,hard,span,Ghostbusters Spooktacular,Twister...Ride It Out,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,67,2223,4,0.358,2.761,75.7,4969.7,1,1
+5ab28e2a5542993be8fa9947,bridge,hard,span,"Eddie ""The Eagle"" Edwards","Eddie ""The Eagle"" Edwards",1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,50,1875,3,0.42,2.257,75.6,4958.9,0,0
+5ab9547755429970cfb8ea6c,bridge,hard,span,87,87,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,13,38,2002,4,0.356,2.209,100.0,4888.2,1,1
+5a7ce0bc55429909bec76863,bridge,hard,span,Friends,Friends,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,1240,2,0.456,1.029,132.1,4969.2,0,0
+5ae17daa55429901ffe4aea9,bridge,hard,span,James Tinling,James Tinling,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,45,2306,3,0.454,2.356,87.5,5030.6,0,0
+5ae7c5ef5542993210983f44,bridge,hard,span,"Gainesville, Florida",Gainesville,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,6,884,2,0.357,0.892,89.1,4849.1,0,0
+5a7313865542994cef4bc442,bridge,hard,span,Regional Rural Bank,Regional Rural Bank,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,742,2,0.314,0.811,89.3,4822.5,0,0
+5adccf645542990d50227d32,bridge,hard,span,Oklahoma City,Oklahoma City,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,41,2454,3,0.487,2.414,81.7,5098.2,0,0
+5ac176555542994d76dcce47,comparison,hard,span,journalist,journalist,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,869,2,0.359,0.865,100.6,4843.4,0,0
+5abbf3845542993f40c73c2e,bridge,hard,span,"The Go-Go's,",Belinda Carlisle,0.0,0.0,0,2,1,0.5,2,2,1.0,3,max_hops,16,36,1784,3,0.392,1.976,82.7,4922.2,0,0
+5a8781b65542993e715abf8f,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,20,1633,3,0.39,1.599,133.1,4946.5,0,0
+5a807ea1554299485f598624,bridge,hard,span,Presbyterian Church,Presbyterian Church (USA),0.0,0.8,1,3,3,1.0,2,2,1.0,2,repeated_query,12,35,1129,3,0.314,1.546,78.1,4863.2,0,0
+5a8ec7cc5542995a26add518,comparison,hard,span,Girlfriends,Popular Science,0.0,0.0,0,4,3,0.75,2,2,1.0,2,repeated_query,11,25,1229,3,0.321,1.473,100.5,4874.0,0,0
+5a7a978555429941d65f26db,bridge,hard,span,Paper Trail,Paper Trail,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,25,1922,3,0.421,1.872,99.0,4887.4,0,0
+5a7fc70155429969796c1b59,bridge,hard,span,AngloGold Ashanti,AngloGold Ashanti,1.0,1.0,1,3,3,1.0,2,2,1.0,1,done,10,8,926,2,0.389,0.946,80.1,4865.1,0,0
+5ab84d5a55429916710eb028,bridge,hard,span,Dallas Cowboys,Dallas Cowboys,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,56,2033,3,0.392,2.394,98.5,4978.1,0,0
+5a7f392b55429934daa2fd26,bridge,hard,span,Tel Aviv,Jordi Cruyff,0.0,0.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,47,1585,3,0.358,1.987,77.4,4946.5,0,0
+5a877dd65542993e715abf79,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,18,1921,3,0.398,1.737,131.7,4908.7,0,0
+5a8b99c355429950cd6afd28,bridge,hard,span,Columbus,Columbus,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,964,2,0.394,0.943,88.9,4854.9,0,0
+5a8e2ba05542995085b373b8,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,40,1953,3,0.42,2.128,131.6,4976.3,0,0
+5a74581555429979e2882912,bridge,hard,span,Mitsubishi,Mitsubishi Motors,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,13,40,1711,3,0.39,1.969,82.7,4880.3,0,0
+5ac1d40c5542994d76dccef5,bridge,hard,span,"143,372","114,297",0.0,0.0,0,2,1,0.5,2,1,0.5,3,max_hops,16,34,1933,3,0.388,1.992,75.4,4908.4,0,0
+5a7c6b6655429935c91b519a,bridge,hard,span,town meeting legislative body,town meeting legislative body,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,34,1628,3,0.354,1.893,82.8,4915.0,0,0
+5a73522d5542994cef4bc541,bridge,hard,span,526,203,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,25,2160,3,0.416,2.0,87.5,4976.5,0,0
+5a822a5e55429926c1cdae43,comparison,hard,span,"film director, film producer, writer","film director, film producer, writer",1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,10,1039,2,0.395,1.006,76.0,4877.1,0,0
+5a7b1023554299042af8f6c2,comparison,hard,span,Ride a Wild Pony,Ride a Wild Pony,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,46,1839,3,0.398,2.133,79.4,4947.5,0,0
+5a84574455429933447460e6,bridge,hard,span,2015,2015,1.0,1.0,0,5,3,0.6,2,2,1.0,2,repeated_query,11,55,1499,3,0.357,2.063,83.0,4883.0,0,0
+5a89a02955429946c8d6e975,comparison,hard,span,Voices of Iraq,Voices of Iraq,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,31,2126,3,0.396,2.142,81.9,4988.0,0,0
+5abdf1fe55429976d4830a31,bridge,hard,span,media for the 65.8 million,Verrit,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,20,47,3056,4,0.417,2.991,87.3,5011.8,1,1
+5ae1e9fd5542997f29b3c1a1,bridge,hard,span,John Francis Kelly,John F. Kelly,0.0,0.6667,1,4,4,1.0,2,2,1.0,3,max_hops,13,45,1977,3,0.454,2.218,82.6,4926.9,0,0
+5a77b0395542997042120ae1,bridge,hard,span,Jessica Lange,Jessica Lange,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,36,1800,3,0.394,1.961,98.9,4940.2,0,0
+5a79c8fa5542994bb94570a1,bridge,hard,span,technical director,Technical director,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,13,57,1563,3,0.391,2.176,99.3,4917.7,0,0
+5ae21937554299234fd043d3,bridge,hard,span,Philip Livingston,Philip Livingston,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,863,2,0.358,0.85,99.8,4838.8,0,0
+5a7cdcbf55429907fabef04f,comparison,hard,span,Still Kicking: Six Artistic Women of Project Arts & Longevity,Still Kicking: Six Artistic Women of Project Arts & Longevity,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,63,1538,3,0.384,2.191,71.0,4886.2,0,0
+5ac51a055542994611c8b390,bridge,hard,span,Mossad,Mossad,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,60,1912,3,0.452,2.41,88.3,4967.1,0,0
+5a78c7db55429974737f7882,bridge,hard,span,Christina Ricci,Christina Ricci,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,34,2283,3,0.459,2.159,81.9,5010.2,0,0
+5a82e25555429954d2e2ebbf,bridge,hard,span,Eva Ibbotson,Patricia Veryan,0.0,0.0,1,4,4,1.0,2,2,1.0,3,max_hops,14,44,1636,3,0.356,1.978,82.7,4860.5,0,0
+5ab42b8955429942dd415ea6,bridge,hard,span,Bourbon County,Bourbon County,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,12,29,1385,3,0.358,1.622,82.1,4847.4,0,0
+5a8db916554299441c6ba057,bridge,hard,span,Hindi,Hindi,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,27,1751,3,0.398,1.798,99.1,4921.7,0,0
+5a79ca585542996c55b2dc71,bridge,hard,span,John Gielgud,Nicol Williamson,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,16,1547,3,0.391,1.514,88.7,4870.3,1,1
+5abd6cb955429933744ab7cd,bridge,hard,span,Norse,Norse mythology,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,6,1021,2,0.39,0.948,88.8,4873.0,0,0
+5a7642f7554299109176e6e8,comparison,hard,span,Luca Parmitano,Luca Parmitano,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,41,2001,3,0.454,2.161,79.2,4928.8,0,0
+5a88a42f554299206df2b317,bridge,hard,span,the growing literary style called New Journalism,New Journalism,0.0,0.5,1,4,4,1.0,2,2,1.0,2,repeated_query,14,39,1924,3,0.416,2.061,98.7,4898.9,0,0
+5a8c90db554299653c1aa0bf,comparison,hard,yesno,yes,no,0.0,0.0,1,3,3,1.0,2,2,1.0,2,repeated_query,13,30,1849,3,0.418,1.883,132.6,4962.5,0,0
+5a763986554299109176e6bd,bridge,hard,span,Pierre Nlend Womé,Pierre Womé,0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,13,34,2144,3,0.453,2.117,79.0,4947.4,0,0
+5a7cc0d4554299452d57ba07,bridge,hard,span,215th,215th,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,13,46,1615,3,0.359,2.003,82.9,4944.8,0,0
+5a86113355429960ec39b618,bridge,hard,span,Jānis Strazdiņš,Jānis Strazdiņš,1.0,1.0,1,3,3,1.0,2,2,1.0,2,done,14,28,1628,3,0.356,1.726,74.6,4976.8,0,0
+5a722fae55429971e9dc9343,bridge,hard,span,Chloë Alexandra Adele Emily Agnew,Adele,0.0,0.3333,0,3,2,0.6667,2,2,1.0,2,repeated_query,11,52,1694,3,0.398,2.093,88.5,4947.5,0,0
+5a7af4cd55429931da12c9a6,bridge,hard,span,"Karachi, Pakistan",Karachi,0.0,0.6667,1,3,3,1.0,2,2,1.0,3,max_hops,19,28,2464,3,0.392,2.24,97.7,5035.6,0,0
+5a7d9bc65542990b8f5039cb,bridge,hard,span,Big 12 Conference,Big 12 Conference,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,16,32,1739,3,0.391,1.866,79.2,4935.0,0,0
+5adbd70c55429947ff173843,bridge,hard,span,Personal History,Personal History,1.0,1.0,0,4,3,0.75,2,2,1.0,1,done,10,5,875,2,0.357,0.858,100.3,4840.9,0,0
+5a7e04b05542995f4f40238a,bridge,hard,span,Vanarama,Vanarama,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,28,1604,3,0.359,1.698,88.2,4962.5,0,0
+5a90b6985542990a984936c2,bridge,hard,span,"""The Royal Family""",Emily Blunt,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,34,1796,3,0.39,1.91,88.2,4953.2,0,0
+5ae164685542997b2ef7d1cb,bridge,hard,span,Thomas Warburton,Tom Warburton,0.0,0.5,0,3,2,0.6667,2,2,1.0,2,repeated_query,11,57,1949,3,0.45,2.359,82.7,4974.1,0,0
+5a86fde6554299211dda2b7f,bridge,hard,span,IT,business process management and services,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,8,885,2,0.359,0.92,80.1,4846.0,0,0
+5a802e135542992bc0c4a6c7,bridge,hard,span,play-by-post role-playing game,Play-by-post role-playing game,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,9,875,2,0.356,0.914,78.0,4843.4,0,0
+5ac31456554299741d48a1b4,comparison,hard,span,Lawson,Lawson,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,779,2,0.318,0.787,100.3,4863.2,0,0
+5ae0a6ea5542993d6555ebe9,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,28,1601,3,0.322,1.755,131.5,4919.0,0,0
+5a872e8e5542991e7718170c,bridge,hard,span,portrait,portraits,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,18,32,2125,3,0.42,2.074,98.5,4984.1,0,0
+5a7265825542997f827839a3,bridge,hard,span,a silver medal,silver,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,12,50,7619,3,1.496,5.701,125.9,5105.4,0,0
+5abe2b0155429976d4830a83,bridge,hard,span,26–30 August 1914,Battle of Tannenberg,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,17,32,2187,3,0.391,2.161,78.7,5018.7,0,0
+5ae135fb55429920d523431f,bridge,hard,span,WB Television Network,WB Television Network,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,39,2272,3,0.456,2.388,87.4,5011.8,0,0
+5a8f0a01554299458435d539,bridge,hard,span,Indianapolis,Indianapolis,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,21,20,1863,3,0.32,1.772,98.5,4960.9,0,0
+5ab40e1c5542996a3a969f00,bridge,hard,span,1988,1988,1.0,1.0,0,7,5,0.7143,2,2,1.0,3,max_hops,14,34,1852,3,0.396,1.954,82.2,4941.9,0,0
+5ab28c89554299340b525513,bridge,hard,span,Reichsführer-SS,Obergruppenführer,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,50,2081,3,0.446,2.321,79.0,4938.2,0,0
+5a87e3d65542993e715abff8,bridge,hard,span,Game of Thrones,Game of Thrones,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,28,1324,3,0.358,1.582,88.9,4881.2,0,0
+5addfc425542997dc7907101,bridge,hard,span,Esteban Ocon,Esteban Ocon,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,12,46,1592,3,0.394,2.0,79.6,4926.1,0,0
+5ab576dc5542997d4ad1f13d,bridge,hard,span,Carnatic music,Carnatic music,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,12,49,2315,3,0.529,2.423,82.1,4961.9,0,0
+5a8d8eb5554299068b959d3a,comparison,hard,span,Parsifal,Manon by Massenet,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,52,3212,4,0.493,3.111,78.8,4989.4,1,1
+5ac5101455429924173fb592,bridge,hard,span,Every Rose Has Its Thorn,Every Rose Has Its Thorn,1.0,1.0,0,4,2,0.5,2,2,1.0,3,max_hops,13,45,1612,3,0.392,2.014,79.8,4951.8,0,0
+5ab91f98554299753720f70d,bridge,hard,span,Gangsta's Paradise,Fantastic Voyage,0.0,0.0,0,3,2,0.6667,2,2,1.0,3,max_hops,13,47,1483,3,0.356,1.953,99.7,4930.5,0,0
+5ae6371155429929b0807af1,bridge,hard,span,Polka,Amsterdam Polka,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,14,44,1826,3,0.419,2.09,82.8,4944.3,0,0
+5ac1bff05542994ab5c67dfc,bridge,hard,span,Francisco Rafael Arellano Félix,Benjamín Arellano Félix,0.0,0.5714,0,4,1,0.25,2,1,0.5,1,done,10,11,1322,2,0.456,1.143,74.4,4947.5,0,0
+5a7c2f145542996dd594b8b4,bridge,hard,span,McG,McG,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,17,53,2391,4,0.353,2.629,99.1,4949.7,1,1
+5a81e4e8554299676cceb140,bridge,hard,span,Campbellsville University,Mississippi State,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,6,1115,2,0.421,1.004,88.2,4902.1,0,0
+5a83041355429966c78a6ae8,comparison,hard,span,film director,director,0.0,0.6667,0,2,1,0.5,2,2,1.0,1,done,10,4,923,2,0.36,0.844,132.4,4878.1,0,0
+5ab7fa7b5542992aa3b8c897,comparison,hard,span,punk rock,rock,0.0,0.6667,1,3,3,1.0,2,2,1.0,1,done,10,4,873,2,0.358,0.848,133.9,4837.9,0,0
+5a8cee9b554299441c6b9f87,bridge,hard,span,GE Appliances,GE Appliances,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,46,1592,3,0.394,1.989,99.4,4902.1,0,0
+5ab67bf255429954757d32f5,bridge,hard,span,"McLean, Virginia",McLean,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,14,25,1627,3,0.355,1.701,99.7,4861.5,0,0
+5a77d65055429949eeb29f7b,bridge,hard,span,250,7,0.0,0.0,0,3,2,0.6667,2,2,1.0,3,max_hops,12,54,2428,4,0.391,2.783,131.3,4879.0,1,1
+5a7f3f7c55429934daa2fd45,comparison,hard,span,The Futureheads,Marcy Playground,0.0,0.0,0,3,2,0.6667,2,2,1.0,1,done,10,6,826,2,0.356,0.831,89.2,4817.9,0,0
+5ade811e5542992fa25da7a0,bridge,hard,span,1851,1851,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,43,1518,3,0.363,1.907,83.1,4884.3,0,0
+5a7633ff5542994ccc918712,bridge,hard,span,1932,1932,1.0,1.0,1,3,3,1.0,2,2,1.0,2,done,14,17,2124,3,0.424,1.816,82.4,4957.7,0,0
+5a88a1475542997e5c09a646,comparison,hard,span,Salvia,Salvia,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,28,1627,3,0.393,1.729,99.7,4940.2,0,0
+5a8887a055429938390d3f72,bridge,hard,span,Rocky Boy's Indian Reservation,Rocky Boy's Indian Reservation,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,10,67,1561,3,0.394,2.256,77.7,4884.3,0,0
+5a86399e5542994775f60733,bridge,hard,span,Punjabi/Pashtun,Punjabi/Pashtun,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,27,2030,3,0.392,2.004,75.2,4955.7,0,0
+5a84c0765542991dd0999dd9,bridge,hard,span,Gary Lightbody,Martha Wainwright,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,54,1544,3,0.358,2.063,79.8,4897.6,0,0
+5adf17f95542995ec70e8f6c,bridge,hard,span,Australian,Australia,0.0,0.0,1,3,3,1.0,2,2,1.0,1,done,10,6,2140,3,0.491,1.727,132.1,4884.1,1,1
+5a7f5ab65542995d8a8dde43,bridge,hard,span,Cosmopolitan of Las Vegas,The Cosmopolitan of Las Vegas,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,46,1529,3,0.361,1.963,76.0,4899.7,0,0
+5a8cec13554299441c6b9f7d,comparison,hard,yesno,yes,no,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,31,2086,3,0.416,2.032,131.8,4950.0,0,0
+5abce9ca554299114383a193,bridge,hard,span,racehorse breeder and owner,Striker,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,31,1316,3,0.324,1.595,100.3,4883.4,0,0
+5a7a1b845542990783324e5f,bridge,hard,span,Stadio Olimpico,Stadio Olimpico,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,39,1719,3,0.387,1.969,77.1,4904.1,0,0
+5a7363ec5542991f29ee2dd7,bridge,hard,span,Key West,Key West,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,22,34,1902,3,0.391,1.989,98.4,4991.0,0,0
+5a77321355429972597f1493,comparison,hard,span,The Agronomist,The Agronomist,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,7,799,2,0.314,0.803,83.7,4883.6,0,0
+5ab5cd4f554299488d4d9a31,bridge,hard,span,In Pursuit,In Pursuit,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,59,1318,3,0.311,2.042,88.7,4883.8,0,0
+5a83411655429966c78a6b5d,bridge,hard,span,Justin Spitzer,Justin Spitzer,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,26,1660,3,0.357,1.761,87.3,4972.2,0,0
+5a8d50fb55429941ae14dfa2,bridge,hard,span,75 mi,75,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,14,27,1923,3,0.418,1.89,98.7,4901.6,0,0
+5ae80919554299540e5a56f6,bridge,hard,span,The Changing Scottish Landscape,"1991's ""The Changing Scottish Landscape""",0.0,0.8571,1,3,3,1.0,2,2,1.0,2,repeated_query,13,52,1751,3,0.396,2.174,72.3,4930.5,0,0
+5ab2b8fe5542991669774070,bridge,hard,span,Budget Rent a Car,Enterprise Rent-A-Car,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,18,29,1728,3,0.392,1.823,79.4,4900.5,0,0
+5a8d0efd5542994ba4e3dbc6,bridge,hard,span,"Warsaw, Poland",Warsaw,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,15,35,2028,3,0.421,2.061,98.2,4962.4,0,0
+5a7125b95542994082a3e5d5,bridge,hard,span,Gardnerville,"Gardnerville, Nevada",0.0,0.6667,0,4,3,0.75,2,2,1.0,1,done,10,9,752,2,0.318,0.844,78.2,4839.6,0,0
+5a8a6a2155429930ff3c0dd0,comparison,hard,span,Kenneth Eliot Flach,Ken Flach,0.0,0.4,1,2,2,1.0,2,2,1.0,3,max_hops,11,42,1386,3,0.359,1.836,89.0,4852.3,0,0
+5ae834e95542997ec272776a,bridge,hard,span,Highwayman,Highwayman,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,40,1718,3,0.394,1.997,88.4,4917.1,0,0
+5a7ab51055429927d897bef6,bridge,hard,span,1961,1961,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,16,25,2012,3,0.386,1.997,82.1,4950.8,0,0
+5ae250b45542996483e64977,bridge,hard,span,former Speaker of the U.S. House of Representatives,Speaker of the House,0.0,0.6,1,2,2,1.0,2,2,1.0,2,repeated_query,10,43,1366,3,0.363,1.811,83.6,4869.7,0,0
+5a733c925542991f9a20c6b7,comparison,hard,span,cocktails,cocktails,1.0,1.0,0,2,1,0.5,2,1,0.5,3,max_hops,13,39,1404,3,0.313,1.784,99.9,4883.6,0,0
+5a7e5ec25542991319bc947a,comparison,hard,span,Květa Peschke,Květa Peschke,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,32,2007,3,0.424,1.995,75.2,4947.0,0,0
+5adbf2805542994650320c15,bridge,hard,span,The High Sheriff changes every March.,5 November 1943,0.0,0.0,0,2,1,0.5,2,1,0.5,2,repeated_query,11,48,2360,4,0.422,2.555,75.8,4960.8,1,1
+5a845e9055429933447460ec,bridge,hard,span,Sacramento Kings,Oklahoma,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,44,2108,4,0.394,2.361,88.8,4901.6,1,1
+5a820c0c554299676cceb1fc,bridge,hard,span,All Nippon,Vanilla Air,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,27,2123,3,0.46,2.013,87.6,4973.8,0,0
+5a88bd1d554299206df2b357,bridge,hard,span,"season six, episode 5, ""Invasion""","season six, episode 5",0.0,0.8889,1,2,2,1.0,2,2,1.0,2,repeated_query,15,37,1694,3,0.359,1.899,77.4,4972.8,0,0
+5a79332555429907847277e7,comparison,hard,span,Juan Carlos Onetti,Bryce Courtenay,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,9,870,2,0.358,0.921,78.0,4846.0,0,0
+5abd516a5542992ac4f3825c,bridge,hard,span,Hindi,Hindu,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,38,1710,4,0.323,2.073,89.1,4863.2,1,1
+5add26075542994ed6169c9c,bridge,hard,span,WAMC,WAMC,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,15,37,1608,3,0.354,1.882,88.3,4953.2,0,0
+5a901f735542990a98493591,bridge,hard,span,second,2,0.0,0.0,0,3,1,0.3333,2,1,0.5,2,repeated_query,10,54,2778,4,0.488,2.892,131.6,4874.6,1,1
+5ab840e255429934fafe6d3b,bridge,hard,span,New Jewel Movement,New Jewel Movement,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,36,2127,3,0.457,2.155,88.0,4947.4,0,0
+5ac3d4b6554299204fd21e93,comparison,hard,span,Paper,Paper,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,23,1717,3,0.394,1.75,132.4,4906.0,0,0
+5a73b2cb55429908901be31a,bridge,hard,span,Maria von Trapp,Maria von Trapp,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,13,37,1946,3,0.425,2.044,82.6,4895.4,0,0
+5ac29cf8554299218029dac2,bridge,hard,span,Rowan Blanchard,Rowan Blanchard,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,37,1286,3,0.354,1.737,83.4,4865.1,0,0
+5ae686535542996d980e7bdc,bridge,hard,span,Ringo Starr,Barbara Bach,0.0,0.0,0,4,3,0.75,2,2,1.0,3,max_hops,17,46,2936,4,0.419,2.877,87.3,4992.6,1,1
+5a8aa1685542992d82986f32,bridge,hard,span,Beijing Dance Academy,Beijing Dance Academy,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,23,1914,3,0.393,1.821,82.2,4947.4,0,0
+5a7d7deb5542995f4f402282,bridge,hard,span,Shifty Shellshock,Shellshock,0.0,0.6667,0,2,1,0.5,2,2,1.0,3,max_hops,12,40,1641,3,0.395,1.934,88.5,4951.8,0,0
+5a8c622a554299240d9c2142,bridge,hard,span,Ursula Kroeber Le Guin,Ursula K. Le Guin,0.0,0.75,1,2,2,1.0,2,2,1.0,1,done,10,11,1054,2,0.395,1.008,75.0,4878.5,0,0
+5a7b81715542997c3ec971d4,bridge,hard,span,Hugo Award,Best Series Hugo Award,0.0,0.6667,1,4,4,1.0,2,2,1.0,3,max_hops,13,60,2440,4,0.392,2.773,82.7,4935.0,1,1
+5ae0c29c5542993d6555ec46,bridge,hard,span,"professional wrestler, actor, and hip hop musician",hip hop artist,0.0,0.4,1,3,3,1.0,2,2,1.0,3,max_hops,18,60,1871,3,0.395,2.347,87.5,4955.3,0,0
+5a7c290c5542990527d55468,bridge,hard,span,Oklahoma,Oklahoma,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,977,2,0.39,0.942,88.6,4849.2,0,0
+5a876f785542993e715abf42,comparison,hard,span,"musician, editor and composer.",John Carpenter,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,43,1351,3,0.32,1.842,99.4,4879.1,0,0
+5ae1e6d95542997283cd22c3,bridge,hard,span,Jordan Peele,Jordan Peele and Alex Rubens,0.0,0.5714,0,2,1,0.5,2,1,0.5,2,repeated_query,14,44,1607,3,0.363,1.932,75.9,4942.9,0,0
+5ae10df355429920d52342ac,bridge,hard,span,"Warrnambool, Victoria","Warrnambool, Victoria",1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,35,1724,3,0.383,1.881,77.1,4873.0,0,0
+5ae4d8475542993aec5ec0e0,bridge,hard,span,Giuseppe Verdi,Giuseppe Verdi,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,36,2440,3,0.456,2.335,81.4,5096.5,0,0
+5ab94cf0554299743d22eade,bridge,hard,span,Warrington,Pensacola,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,7,1479,2,0.523,1.216,79.7,4917.2,0,0
+5ae479745542996836b02cb1,bridge,hard,span,Sex Drive,Sex Drive,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,11,35,1776,3,0.421,1.95,99.0,4974.1,0,0
+5a852cd05542997b5ce3ffb0,bridge,hard,span,Bay of Fundy,Bay of Fundy,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,27,1927,3,0.422,1.897,82.7,4894.9,0,0
+5a8babf05542996e8ac8899e,comparison,hard,span,Daviesia,Daviesia,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,13,23,1589,3,0.39,1.682,83.0,4928.8,0,0
+5a82fcbd55429954d2e2ebe8,bridge,hard,span,Maria Szraiber,Maria Szraiber,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,45,1913,3,0.394,2.136,82.5,4911.4,0,0
+5a77c60255429967ab105285,bridge,hard,span,theory of direct scattering and inverse scattering,Emil Wolf,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,30,1672,3,0.394,1.77,88.5,4942.1,0,0
+5adf39ce5542995534e8c76d,bridge,hard,span,Shakespeare performances,J. Om Prakash,0.0,0.0,0,2,0,0.0,2,1,0.5,1,done,10,10,1462,3,0.391,1.377,80.2,4849.1,1,1
+5ae694a15542991bbc976141,bridge,hard,span,defence of the Cathedral,historically important to the defence of the Cathedral Close,0.0,0.6,1,2,2,1.0,2,2,1.0,3,max_hops,12,54,1770,4,0.32,2.328,73.4,4878.1,1,1
+5ae13bca55429901ffe4ae17,bridge,hard,span,Debbie Harry,Debbie Harry,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,62,1626,3,0.388,2.236,88.5,4938.2,0,0
+5a8a265b5542992d82986ecc,comparison,hard,span,Frederick King Keller,Frederick King Keller,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,22,1841,3,0.392,1.793,79.4,4877.0,0,0
+5a77121a5542994aec3b71db,comparison,hard,span,"The Boatniks is a 1970 American comedy film starring Robert Morse, Stefanie Powers, Don Ameche and Phil Silvers.",The Boatniks,0.0,0.1176,1,2,2,1.0,2,2,1.0,2,repeated_query,14,37,1861,3,0.417,2.02,82.7,4944.3,0,0
+5ae6911955429908198fa626,bridge,hard,span,Mrs. Eastwood & Company,Mrs. Eastwood & Company,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,49,1580,3,0.391,2.03,77.6,4897.0,0,0
+5ae53de455429908b6326599,bridge,hard,span,Delaware River,Brodhead Creek,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,7,941,2,0.364,0.927,83.4,4835.2,0,0
+5a813b6f55429903bc27b951,bridge,hard,span,Oryzomyini,Oryzomyini,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,32,1596,3,0.394,1.799,79.9,4915.0,0,0
+5a84b4005542991dd0999d99,bridge,hard,span,"October 16, 2015","September 25, 2015",0.0,0.3333,1,3,3,1.0,2,2,1.0,1,done,10,13,981,2,0.391,1.018,73.3,4856.4,0,0
+5a8cca64554299653c1aa125,bridge,hard,span,British Army,British Army,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,47,2443,3,0.523,2.496,98.4,5074.7,0,0
+5ab8ed305542991b5579f046,bridge,hard,span,The United States of America,United States,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,15,40,1617,3,0.361,1.877,99.6,4953.2,0,0
+5ae0b2f25542993d6555ec1c,bridge,hard,span,hamburgers,fried chicken,0.0,0.0,0,2,1,0.5,2,2,1.0,3,max_hops,17,36,1646,3,0.358,1.863,99.2,4861.0,0,0
+5ae207a65542994d89d5b317,comparison,hard,span,Oplismenus,Lavatera,0.0,0.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,15,43,1945,3,0.414,2.153,82.6,4881.7,0,0
+5a75383a5542996c70cfaeb3,comparison,hard,span,Ulf Dietrich Merbold,Mirosław Hermaszewski,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,36,1750,3,0.418,1.957,75.7,4915.5,0,0
+5ae3fd2c5542995dadf2428f,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,1,repeated_query,10,15,771,2,0.315,0.942,133.4,4845.4,0,0
+5abffd10554299012d1db556,bridge,hard,span,Lombardy,Valtellina,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,6,804,2,0.354,0.827,89.2,4801.4,0,0
+5a8f812755429918e830d245,bridge,hard,span,a governor,Governor of the New York Stock Exchange,0.0,0.2857,1,2,2,1.0,2,2,1.0,1,done,10,11,1146,2,0.419,1.08,74.8,4922.2,0,0
+5ae520315542993aec5ec152,bridge,hard,span,Taylor Swift,Taylor Swift,1.0,1.0,1,3,3,1.0,2,2,1.0,1,done,10,5,949,2,0.39,0.915,100.2,4840.3,0,0
+5a7631cd5542994ccc91870c,bridge,hard,span,"Franconia, New Hampshire","Franconia, New Hampshire",1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,27,1852,3,0.416,1.818,77.1,4944.8,0,0
+5ac26eed55429951e9e685bf,bridge,hard,span,the U.S. state of Kansas,"McClain County, Oklahoma",0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,34,1162,3,0.286,1.617,78.0,4838.8,0,0
+5a7e37095542995ed0d166d5,comparison,hard,span,Sinclair Hill,Robert Z. Leonard,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,26,1555,3,0.356,1.66,82.8,4944.3,0,0
+5adf72d35542992d7e9f9369,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,25,1845,3,0.391,1.825,132.0,4979.0,0,0
+5a876b265542993e715abf33,comparison,hard,span,and lead guitarist,Joe Gooch,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,42,1526,3,0.358,1.909,83.1,4915.0,0,0
+5a77ddb855429967ab1052d8,bridge,hard,span,"Cynthia Ann Stephanie ""Cyndi"" Lauper",Cyndi Lauper,0.0,0.5714,0,3,2,0.6667,2,2,1.0,3,max_hops,16,38,1923,3,0.418,2.075,79.0,4951.0,0,0
+5adcc3ed5542994d58a2f6c4,bridge,hard,span,"the ""First Family of Competitive Eating""",First Family of Competitive Eating,1.0,1.0,0,2,1,0.5,2,1,0.5,1,done,10,8,979,2,0.393,0.962,78.9,4857.3,0,0
+5a76f5b155429972597f1400,bridge,hard,span,Philip Morris Glass,Philip Glass,0.0,0.8,1,2,2,1.0,2,2,1.0,3,max_hops,13,42,1494,3,0.357,1.893,99.8,4897.6,0,0
+5ae2c696554299495565db32,bridge,hard,span,Keeper of the Privy Seal of Scotland,Keeper of the Great Seal of Scotland,0.0,0.8333,1,3,3,1.0,2,2,1.0,2,repeated_query,14,42,1872,3,0.419,2.094,75.6,4967.8,0,0
+5a875154554299211dda2be7,bridge,hard,span,Mickey Gilley,Mickey Gilley,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,16,31,1893,3,0.391,1.952,82.5,4909.8,0,0
+5a84cf175542992a431d1aa2,comparison,hard,span,Ratatat,Ratatat,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,28,1700,3,0.356,1.794,88.3,4915.5,0,0
+5ae675245542991bbc9760dc,bridge,hard,span,Merovech,Merovech,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,1065,2,0.417,1.192,89.0,4884.3,0,0
+5a80b0565542996402f6a5f0,comparison,hard,span,Adorable,Adorable,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,25,1698,3,0.395,1.698,99.4,4951.0,0,0
+5adde3a45542997545bbbdc2,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,48,1446,3,0.393,1.946,132.3,4856.4,0,0
+5ac26b7f55429951e9e685ae,bridge,hard,span,hardcore,"Johann Sebastian Bach, Karlheinz Stockhausen, Terry Riley, Philip Glass and Moondog",0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,86,2420,4,0.361,3.193,68.6,4881.6,1,1
+5adf39295542992d7e9f92df,comparison,hard,span,Apium,Apium,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,1053,2,0.398,0.938,99.9,4875.2,0,0
+5abc19705542993a06baf86e,bridge,hard,span,Dutch,Dutch,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,1146,2,0.416,1.024,99.9,4926.1,0,0
+5ae6914755429908198fa627,bridge,hard,span,January 2001,January,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,15,26,1658,3,0.355,1.733,132.4,4933.7,0,0
+5adc9b7a5542994d58a2f679,bridge,hard,span,American,Nashville,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,19,27,2653,4,0.355,2.392,86.5,4967.8,1,1
+5a721dfd55429971e9dc928b,bridge,hard,span,Thorgan Ganael Francis Hazard,Thorgan Hazard,0.0,0.6667,1,3,3,1.0,2,2,1.0,2,repeated_query,10,54,1625,3,0.423,2.116,88.5,4897.0,0,0
+5a8b50475542997f31a41cd4,bridge,hard,span,world wushu tournament,World Wushu Tournament,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,58,1681,3,0.416,2.227,79.7,4917.1,0,0
+5a860aa6554299211dda2a45,comparison,hard,span,The New York Enterprise Report,The New York Enterprise Report,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,38,1835,3,0.424,2.022,79.5,4940.2,0,0
+5ae4585c5542996836b02c89,comparison,hard,span,Live,Band of Skulls,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,7,1071,2,0.416,0.99,83.1,4879.0,0,0
+5adfcb5455429906c02daa48,bridge,hard,span,Father Dougal McGuire,Father Dougal McGuire,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,34,1623,3,0.39,1.81,79.5,4947.0,0,0
+5a77a41a5542997042120ab9,bridge,hard,span,2006,2006,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,29,1795,3,0.45,1.871,82.5,4960.8,0,0
+5a8759395542994775f607e0,bridge,hard,span,Joel David Coen,Ethan Jesse Coen,0.0,0.3333,1,2,2,1.0,2,2,1.0,1,done,10,80,1526,3,0.398,2.479,79.8,4867.5,1,1
+5a84992e5542992a431d1a6d,bridge,hard,span,Boyd Gaming,Boyd Gaming,1.0,1.0,1,3,3,1.0,2,2,1.0,2,done,16,18,2334,3,0.45,1.987,87.3,5019.8,0,0
+5ac1bce45542994ab5c67def,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,32,1206,3,0.318,1.568,133.0,4863.2,0,0
+5ac0641f554299294b218fbe,bridge,hard,span,2.1 million,2.1 million,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,15,39,1650,3,0.321,1.896,82.6,4906.0,0,0
+5a87954f5542996e4f308856,comparison,hard,span,Bactris,Epigaea,0.0,0.0,1,3,3,1.0,2,2,1.0,2,repeated_query,10,42,1478,4,0.317,1.929,89.5,4883.6,1,1
+5a8bc03d5542996e8ac88a0b,bridge,hard,span,Operation Neptune,"Landing Barge, Kitchen",0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,61,1526,3,0.391,2.19,77.7,4881.7,0,0
+5ab8869155429916710eb081,bridge,hard,span,Boeing EA-18G Growler,EA-18G Growler,0.0,0.8,1,2,2,1.0,2,2,1.0,3,max_hops,14,49,1796,3,0.398,2.148,75.6,4894.9,0,0
+5adde17f5542992200553b87,bridge,hard,span,Orlando Magic,Aaron Gordon,0.0,0.0,0,2,1,0.5,2,1,0.5,2,repeated_query,12,57,2580,4,0.419,2.824,99.1,4928.3,1,1
+5a776ac75542993569682d9b,bridge,hard,span,"Daniel Patrick ""Pat"" Moynihan",Daniel Patrick Moynihan,0.0,0.8571,0,3,2,0.6667,2,2,1.0,3,max_hops,14,34,1710,3,0.363,1.88,79.5,4912.8,0,0
+5ae70ed7554299572ea546a1,bridge,hard,span,Charlie Murphy,Charlie,0.0,0.6667,1,3,3,1.0,2,2,1.0,2,repeated_query,14,26,1512,3,0.357,1.659,132.8,4906.0,0,0
+5ae1fbf05542997f29b3c1e7,bridge,hard,span,1944,1944,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,36,1814,4,0.356,2.077,83.5,4884.9,1,1
+5ac1c9a15542994ab5c67e1c,bridge,hard,span,more than 10 million,10 million,0.0,0.6667,0,4,3,0.75,2,2,1.0,1,done,10,6,1052,2,0.393,0.947,88.9,4884.3,0,0
+5a77c8905542995d831812ce,bridge,hard,span,Levi Weeks,Levi Weeks,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,18,40,1906,3,0.398,2.069,87.7,4959.3,0,0
+5a89f68f5542992e4fca84b6,bridge,hard,span,officer,military officer,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,12,42,1860,3,0.421,2.071,88.2,4947.0,0,0
+5a7f62405542992e7d278cf0,bridge,hard,span,Teriade,Ithys Press,0.0,0.0,0,3,1,0.3333,2,1,0.5,1,done,10,7,1074,2,0.415,0.977,83.3,4885.2,0,0
+5a7ca4485542990527d554f1,bridge,hard,span,2027 Fairmount Avenue,Eastern State Penitentiary in Philadelphia,0.0,0.0,0,2,1,0.5,2,2,1.0,3,max_hops,15,29,1781,3,0.394,1.86,74.0,4917.7,0,0
+5a8347d65542996488c2e3f6,bridge,hard,span,Kurt Russell,Mark Ciardi,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,52,2260,4,0.358,2.597,87.9,4976.3,1,1
+5ab8634e5542990e739ec8de,bridge,hard,span,The Vanguard Group,John C. Bogle,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,51,2291,4,0.397,2.565,79.7,4938.2,1,1
+5ab85e9e55429934fafe6d8b,bridge,hard,span,1614,1614,1.0,1.0,1,4,4,1.0,2,2,1.0,2,repeated_query,16,23,2002,3,0.398,1.902,82.2,4947.4,0,0
+5a79c9c05542994bb94570a5,bridge,hard,span,"Robert ""Bobby"" Bunda",Robert Bunda,0.0,0.8,1,3,3,1.0,2,2,1.0,1,done,10,8,1366,3,0.358,1.313,88.8,4859.4,1,1
+5a8c616f5542995e66a475de,bridge,hard,span,Steeles Avenue,Redlea Avenue,0.0,0.5,0,2,1,0.5,2,2,1.0,3,max_hops,16,32,1622,3,0.36,1.79,88.2,4869.1,0,0
+5ab90fdd55429916710eb0fc,bridge,hard,span,"London, England","London, England",1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,986,2,0.398,0.924,85.9,4866.7,0,0
+5abe7f695542993f32c2a12d,bridge,hard,span,focus on young superheroes,Young Justice,0.0,0.3333,1,2,2,1.0,2,2,1.0,3,max_hops,12,35,1606,3,0.395,1.846,99.7,4915.0,0,0
+5abeb0da5542997ec76fd34b,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,44,2167,3,0.423,2.301,131.3,4974.6,0,0
+5a7521c55542993748c897c6,comparison,hard,span,Burwash Mine,Burwash Mine,1.0,1.0,0,5,4,0.8,2,2,1.0,3,max_hops,23,41,2094,3,0.394,2.213,87.3,5047.5,0,0
+5adfda5255429942ec259b5e,bridge,hard,span,Douglas,Douglas County,0.0,0.6667,1,3,3,1.0,2,2,1.0,2,done,13,17,1367,3,0.317,1.424,88.7,4870.9,0,0
+5abaeda95542992ccd8e7e5d,bridge,hard,span,Twin Pines/Lone Pine Mall,Twin Pines/Lone Pine Mall,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,47,2023,3,0.453,2.226,74.3,4947.5,0,0
+5ae68e0055429908198fa607,bridge,hard,span,Hindi,Hindi films,0.0,0.6667,1,3,3,1.0,2,2,1.0,3,max_hops,19,35,1763,3,0.353,1.946,87.4,4960.3,0,0
+5a7577785542992d0ec05fa0,bridge,hard,span,Tatton Park,Tatton Park,1.0,1.0,1,4,4,1.0,2,2,1.0,2,repeated_query,13,37,1464,3,0.357,1.772,83.0,4890.1,0,0
+5a7d147955429909bec76942,bridge,hard,span,Felicity Rose Hadley Jones,Felicity Jones,0.0,0.6667,0,3,2,0.6667,2,2,1.0,3,max_hops,12,34,1905,3,0.419,1.99,82.6,4926.1,0,0
+5a83a2a15542993344746063,bridge,hard,span,June 1925,1925,0.0,0.6667,1,3,3,1.0,2,2,1.0,3,max_hops,13,35,1495,3,0.354,1.763,83.2,4897.0,0,0
+5ac079e9554299294b218fff,bridge,hard,span,Navy,Royal Navy,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,5,909,2,0.357,0.861,100.5,4867.5,0,0
+5adca8375542990d50227cd4,bridge,hard,span,2008,2010,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,7,867,2,0.357,0.916,83.4,4843.4,0,0
+5add4f3a5542997545bbbd2c,bridge,hard,span,United Holy Salvation Army and Uganda Christian Army/Movement,Lord's Resistance Army,0.0,0.1818,1,3,3,1.0,2,2,1.0,2,repeated_query,11,51,1813,3,0.454,2.251,82.9,4963.0,0,0
+5ae26cb15542994d89d5b421,bridge,hard,span,"September 30, 2009","September 30, 2009",1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,18,29,2039,3,0.392,2.041,73.1,4967.2,0,0
+5a73cad5554299623ed4ac5e,bridge,hard,span,"Wesley ""Wes"" Studi",Amanda Wyss,0.0,0.0,0,3,1,0.3333,2,2,1.0,2,repeated_query,10,37,1512,3,0.394,1.811,83.3,4881.9,0,0
+5ae0d5335542990adbacf674,bridge,hard,span,"Robert Smigel, Michael Koman and David Feldman",Robert Smigel,0.0,0.4444,1,2,2,1.0,2,2,1.0,2,done,13,17,1749,3,0.396,1.645,88.4,4937.7,0,0
+5ab344fc55429969a97a811e,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,24,1450,3,0.357,1.568,132.4,4881.6,0,0
+5ae1319c55429920d5234301,bridge,hard,span,"""An All-Colored Vaudeville Show""",An All-Colored Vaudeville Show,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,45,1744,3,0.396,2.059,74.6,4935.0,0,0
+5abee41a5542993fe9a41d79,bridge,hard,span,Dirt track racing,Dirt track racing,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,7,789,2,0.318,0.82,83.7,4850.3,0,0
+5a7daad55542995f4f4022b7,bridge,hard,span,1599,1599,1.0,1.0,0,3,2,0.6667,2,2,1.0,1,done,10,12,1246,3,0.321,1.258,83.2,4882.9,1,1
+5a8ff6635542995651fb5086,comparison,hard,span,Bearno's Pizza,Patxi's Chicago Pizza,0.0,0.4,1,2,2,1.0,2,2,1.0,3,max_hops,17,35,1489,3,0.314,1.774,79.6,4958.9,0,0
+5ae3c0cc5542992f92d82369,bridge,hard,span,1957,1957,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,23,1894,3,0.417,1.829,82.5,4979.0,0,0
+5a8485fa5542992a431d1a41,bridge,hard,span,Cuyler Reynolds,Cuyler Reynolds,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,31,1536,3,0.359,1.731,83.1,4915.0,0,0
+5ae1389655429901ffe4ae05,bridge,hard,span,Southern State Parkway,Southern State Parkway,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,28,1842,3,0.422,1.844,88.5,4944.3,0,0
+5a7b73ad5542997c3ec9718c,bridge,hard,span,martial arts action films,"Jean-Claude Van Damme, martial arts action films",0.0,0.7273,1,2,2,1.0,2,2,1.0,1,done,10,34,2573,3,0.568,2.351,71.0,4996.6,1,1
+5a7a68d25542996c55b2dd98,bridge,hard,span,second cousin once removed,uncle,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,50,2185,3,0.452,2.363,98.5,4970.3,0,0
+5ae2bb545542992decbdcd88,bridge,hard,span,fortnightly,fortnightly,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,12,24,1566,3,0.36,1.64,88.5,4919.0,0,0
+5a8f47a55542997ba9cb3219,bridge,hard,span,Spam,Spam,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,19,27,1615,3,0.357,1.74,99.2,4883.8,0,0
+5ab1ebff5542993be8fa9882,comparison,hard,span,Eustoma,Eustoma,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,13,21,1453,3,0.312,1.478,88.9,4901.1,0,0
+5a7fd7305542992e7d278dc2,bridge,hard,span,The Life of Larry and Larry & Steve,The Life of Larry and Larry & Steve,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,49,1535,3,0.353,2.015,74.8,4926.1,0,0
+5abb8aaf5542993f40c73b1c,bridge,hard,span,Los Angeles,Los Angeles,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,33,1711,3,0.392,1.9,99.1,4917.7,0,0
+5abba584554299642a094afa,bridge,hard,span,"1,925 yards","1,925",0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,13,48,1761,3,0.397,2.112,79.5,4938.2,0,0
+5a804510554299485f5985af,bridge,hard,span,Nicolas Vanier,Nicolas Vanier,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,45,1498,3,0.36,1.924,83.0,4904.1,0,0
+5abb11c15542992ccd8e7ef8,bridge,hard,span,"March 30, 2025","March 30, 2025",1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,13,1343,2,0.488,1.23,72.7,4976.3,0,0
+5ae376a35542990afbd1e163,comparison,hard,yesno,yes,no,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,36,1686,3,0.392,1.874,132.6,4958.9,0,0
+5adc5b875542996e68525328,bridge,hard,span,2006 season,2006,0.0,0.6667,1,3,3,1.0,2,2,1.0,3,max_hops,17,48,2069,3,0.395,2.273,82.0,4998.3,0,0
+5ae6b6065542991bbc976168,bridge,hard,span,Scott Adkins,Scott Adkins,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,76,1768,3,0.419,2.574,88.5,4919.0,0,0
+5a79d2fe5542994f819ef0c3,comparison,hard,span,Aleksandr Ivanovsky,Aleksandr Ivanovsky,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,41,2117,4,0.391,2.295,79.7,4890.1,1,1
+5ab38cdd5542992ade7c6de2,bridge,hard,span,John Lennon,John Lennon,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,35,1683,3,0.392,1.892,99.3,4967.1,0,0
+5ae73d235542991e8301cc29,bridge,hard,span,Free Range Films,Free Range Films,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,13,32,1643,3,0.392,1.795,88.5,4926.1,0,0
+5a7a33205542996a35c1712f,bridge,hard,span,Province of New York,Province of New York,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,51,2065,3,0.452,2.348,82.1,4976.3,0,0
+5a799dfb5542994bb9457029,bridge,hard,span,Caesars Palace Grand Prix,Caesars Palace Grand Prix,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,14,24,1514,3,0.361,1.644,77.5,4912.8,0,0
+5a71095e5542994082a3e4f3,bridge,hard,span,David Dunn,David Dunn,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,17,20,1908,3,0.311,1.789,98.8,4948.4,0,0
+5aba77be55429955dce3ee44,bridge,hard,span,7°56',7°56' South,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,9,1353,2,0.49,1.229,77.1,4861.4,0,0
+5a8af94455429971feec45b6,bridge,hard,span,since 2007,2007,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,17,39,1685,3,0.36,1.953,82.6,4907.4,0,0
+5abcedb355429959677d6b4f,bridge,hard,span,Scott Paul Carson,Scott Carson,0.0,0.8,1,3,3,1.0,2,2,1.0,3,max_hops,14,39,1331,3,0.317,1.741,99.6,4894.9,0,0
+5a713dcb5542994082a3e6d9,comparison,hard,span,"American educator, writer,",writing,0.0,0.0,1,3,3,1.0,2,2,1.0,2,repeated_query,10,42,2930,4,0.523,2.806,131.9,4913.5,1,1
+5ae383e15542992f92d822fb,comparison,hard,span,Heavyweights,Heavyweights,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,26,2408,3,0.533,2.153,98.9,4982.7,0,0
+5a85df525542994c784ddb9f,bridge,hard,span,Robert A. Iger,Bob Iger,0.0,0.5,1,4,4,1.0,2,2,1.0,3,max_hops,16,33,1846,3,0.399,1.931,88.3,4953.2,0,0
+5a9030ef5542995651fb50e4,bridge,hard,span,American football,American football,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,30,1660,3,0.358,1.767,99.5,4881.6,0,0
+5a8a2d2155429930ff3c0cdc,bridge,hard,span,Academy Award for Best Animated Feature,Howl's Moving Castle,0.0,0.0,0,3,2,0.6667,2,2,1.0,1,done,10,10,1240,3,0.321,1.224,80.1,4882.9,1,1
+5a88fa9e5542993b751ca8de,bridge,hard,span,the Bears,Chicago Bears,0.0,0.6667,0,2,1,0.5,2,2,1.0,2,repeated_query,11,45,1566,3,0.388,1.957,99.7,4894.9,0,0
+5ae7882b554299540e5a55dd,bridge,hard,span,great-grandfather,none,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,6,1457,3,0.395,1.3,132.5,4882.5,1,1
+5a81dacc55429926c1cdada0,bridge,hard,span,William Shakespeare,William Shakespeare,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,909,2,0.357,0.874,100.0,4867.5,0,0
+5ab322b1554299194fa93570,bridge,hard,span,fictional character,Mary Poppins,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,6,1027,2,0.391,0.934,88.7,4885.2,0,0
+5a8a764555429930ff3c0de1,bridge,hard,span,American-born,American-born,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,31,2139,3,0.451,2.062,99.0,4959.3,0,0
+5a8d93bf554299068b959d46,comparison,hard,yesno,no,no,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,11,26,1394,3,0.362,1.595,133.1,4843.4,0,0
+5abf04ae5542993fe9a41dbf,bridge,hard,span,played,accompanied by,0.0,0.0,0,2,0,0.0,2,2,1.0,1,done,10,6,920,2,0.36,0.882,89.3,4866.7,0,0
+5ab55b0c554299488d4d995e,bridge,hard,span,the Big 12 Conference,Big 12 Conference,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,36,1760,3,0.36,1.937,79.4,4930.5,0,0
+5ae4a1875542995ad6573dd2,bridge,hard,span,Hero,Hero,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,28,1750,3,0.363,1.803,132.0,4905.7,0,0
+5abae3205542996cc5e49edc,bridge,hard,span,Man Booker Prize for Fiction,Man Booker Prize for Fiction,1.0,1.0,1,4,4,1.0,2,2,1.0,2,repeated_query,14,44,1770,3,0.397,2.054,78.4,4915.5,0,0
+5ab5a4555542997d4ad1f19c,bridge,hard,span,AMC Theatres,AMC Theatres,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,42,1748,3,0.418,1.99,79.4,4970.3,0,0
+5abbd85a5542993f40c73be1,bridge,hard,span,"Christopher ""Chris"" Tarbell",Chris Tarbell,0.0,0.8,1,4,4,1.0,2,2,1.0,2,repeated_query,13,26,1661,3,0.394,1.74,88.4,4958.1,0,0
+5abe731255429965af743f0e,comparison,hard,span,musician,musician,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,27,1554,3,0.358,1.675,99.9,4942.1,0,0
+5a77bef05542992a6e59dfaf,bridge,hard,span,Katherine Harris,Katherine Harris,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,50,1857,3,0.396,2.246,87.9,4961.3,0,0
+5a9064d05542990a9849360f,bridge,hard,span,Tariq Khan,Aamir Khan,0.0,0.5,0,5,3,0.6,2,2,1.0,2,repeated_query,12,51,1837,3,0.418,2.175,82.7,4949.7,0,0
+5a8c30f6554299240d9c20d1,comparison,hard,yesno,yes,no,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,20,1456,3,0.352,1.52,132.6,4883.8,0,0
+5ae5ffbb5542996de7b71ad4,bridge,hard,span,Argentinian,Argentinian,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,28,2109,3,0.365,2.017,87.5,5025.6,0,0
+5ae213de5542997283cd23b9,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,30,1208,3,0.314,1.547,132.8,4839.6,0,0
+5a81cb2c5542990a1d231ec4,bridge,hard,span,Player of the Year,Crystal Palace F.C. Player of the Year,0.0,0.6667,1,4,4,1.0,2,2,1.0,1,done,10,12,903,2,0.355,0.952,74.1,4838.7,0,0
+5a7605f85542994ccc91868d,comparison,hard,span,Battle of Hürtgen Forest,Battle of Hürtgen Forest,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,31,1926,3,0.362,1.929,76.8,4948.5,0,0
+5ae07b0155429945ae95935d,comparison,hard,span,Paul Thomas Mann,Thomas Mann,0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,13,21,1509,3,0.361,1.571,99.8,4888.2,0,0
+5abcf17655429959677d6b5c,bridge,hard,span,UDC,Gabriela Lemus is not affiliated with any school mentioned as a member of the Thurgood Marshall College Fund. The question is based on incorrect information. No answer can be provided as stated.,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,111,1412,3,0.36,2.838,68.2,4885.2,1,1
+5ae1b1aa5542997283cd223f,bridge,hard,span,Los Angeles Lakers,Los Angeles Lakers,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,62,1295,3,0.362,2.128,88.9,4854.9,0,0
+5ab9587d55429970cfb8ea7e,bridge,hard,span,Reinhard Heydrich,Reinhard Heydrich,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,14,27,2310,3,0.454,2.112,76.3,5014.8,0,0
+5ab81cd955429916710eaff7,bridge,hard,span,electromagnetic field,thermal energy,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,13,1442,3,0.39,1.446,100.1,4881.2,1,1
+5a77a9df55429967ab10521c,bridge,hard,span,Clive Staples Lewis,C. S. Lewis,0.0,0.3333,1,2,2,1.0,2,2,1.0,2,repeated_query,14,42,1933,3,0.398,2.094,79.3,4905.3,0,0
+5a85a2845542997175ce1fe1,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,54,1279,3,0.354,1.997,134.5,4887.6,0,0
+5a800ca555429969796c1bac,bridge,hard,span,Plato,Socrates,0.0,0.0,1,4,4,1.0,2,2,1.0,3,max_hops,15,34,2142,3,0.459,2.101,98.5,4960.7,0,0
+5a73c958554299623ed4ac5c,bridge,hard,span,the autonomous community of Madrid,Madrid,0.0,0.4,1,2,2,1.0,2,2,1.0,2,repeated_query,12,33,1798,3,0.417,1.898,99.6,4937.7,0,0
+5ae528ed5542993aec5ec16e,bridge,hard,span,Revengers Tragedy,Revengers Tragedy,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,12,56,1842,3,0.39,2.283,77.9,4974.1,0,0
+5a8aee2c55429970aeb70338,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,34,1268,3,0.357,1.621,131.3,4828.1,0,0
+5ae7ef625542994a481bbe40,bridge,hard,span,"Umina Beach, New South Wales",Magenta,0.0,0.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,10,39,1464,4,0.315,1.963,100.3,4816.4,1,1
+5ae2cda55542992decbdcdb7,bridge,hard,span,Bryan Shelton White,Bryan White,0.0,0.8,0,3,2,0.6667,2,2,1.0,3,max_hops,15,32,1597,3,0.354,1.774,88.3,4967.1,0,0
+5a7af1a955429931da12c98f,comparison,hard,span,Distaghil Sar,Distaghil Sar,1.0,1.0,0,3,2,0.6667,2,2,1.0,3,max_hops,18,33,1974,3,0.391,1.988,82.3,4947.4,0,0
+5a8b017155429949d91db463,bridge,hard,span,Obafemi Martins,Obafemi Martins,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,15,24,2152,3,0.457,1.983,82.0,4965.6,0,0
+5abe535055429976d4830aea,bridge,hard,span,Montreal,"Montreal, Quebec, Canada",0.0,0.5,1,2,2,1.0,2,2,1.0,3,max_hops,13,28,1745,3,0.395,1.82,77.3,4926.9,0,0
+5ae3f2d25542995ad6573ccc,bridge,hard,span,U.S. Bancorp,U.S. Bancorp,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,57,1598,3,0.355,2.172,79.4,4855.5,0,0
+5a74122f55429929fddd83da,bridge,hard,span,Love Drunk,Love Drunk,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,941,2,0.358,0.868,88.9,4883.4,0,0
+5ae803915542994a481bbe80,bridge,hard,span,Dubai International Stadium,Dubai International Cricket Stadium,0.0,0.8571,1,2,2,1.0,2,2,1.0,1,done,10,8,909,2,0.357,0.902,80.2,4833.7,0,0
+5a734e6d5542994cef4bc528,comparison,hard,span,The Beaver and Erie Canal,Beaver and Erie Canal,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,40,1845,3,0.392,2.032,79.3,4970.3,0,0
+5ae3bb0d5542992f92d82357,bridge,hard,span,Nikolai Morozov,Nikolai Morozov,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,44,1739,3,0.388,2.056,75.3,4883.3,0,0
+5a7624b85542992db947372c,bridge,hard,span,"January 18, 1813","January 18, 1813",1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,30,1612,3,0.353,1.731,72.5,4958.9,0,0
+5a8091515542996402f6a563,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,1157,2,0.417,0.979,132.3,4928.3,0,0
+5a7a1b165542996c55b2dd10,comparison,hard,span,Margaret Landon,Margaret Landon,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,21,2274,3,0.412,1.988,81.9,5016.8,0,0
+5ac38bf355429939154137ba,bridge,hard,span,united Ireland,supporting a united Ireland,0.0,0.8,1,2,2,1.0,2,2,1.0,3,max_hops,18,41,2926,4,0.397,2.777,78.6,4996.0,1,1
+5a7502715542996c70cfae74,bridge,hard,span,Thon Marial Maker,Thon Maker,0.0,0.8,1,3,3,1.0,2,2,1.0,3,max_hops,19,36,2220,3,0.451,2.242,87.2,5027.1,0,0
+5a724ba25542990c210a40c7,bridge,hard,span,grand assembly,Marmakhel Tribe,0.0,0.0,0,2,1,0.5,2,1,0.5,1,done,10,8,1032,2,0.393,0.985,79.9,4866.2,0,0
+5abd0b6b5542996e802b46b4,bridge,hard,span,number five,5,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,6,1804,3,0.424,1.491,133.2,4949.1,1,1
+5ac00f795542996f0d89cb16,bridge,hard,span,Alan Young,Alan Young,1.0,1.0,0,4,2,0.5,2,2,1.0,2,repeated_query,12,37,1599,3,0.393,1.89,99.7,4931.5,0,0
+5ac3af895542995ef918c1f0,bridge,hard,span,Stedelijk Museum Amsterdam,Stedelijk Museum,0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,12,39,2168,3,0.486,2.226,79.3,4972.8,0,0
+5ac3bab155429939154138fb,bridge,hard,span,Ernestine,House of Saxe-Coburg and Gotha,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,55,2074,3,0.418,2.404,72.3,4957.3,0,0
+5ab1f13e554299449642c81c,bridge,hard,span,aired on PBS stations,PBS,0.0,0.4,0,3,2,0.6667,2,2,1.0,2,done,13,19,2018,3,0.418,1.792,128.8,4918.6,0,0
+5a7652435542992d0ec060a5,comparison,hard,span,Pyotr Ilyich Tchaikovsky,Pyotr Ilyich Tchaikovsky,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,44,2113,3,0.417,2.24,72.7,5010.2,0,0
+5ade881f5542992fa25da7af,bridge,hard,span,Alan Mathison Turing,Alan Turing,0.0,0.8,1,2,2,1.0,2,2,1.0,3,max_hops,15,26,2356,3,0.488,2.143,97.7,5024.0,0,0
+5a83e98e5542992ef85e2387,bridge,hard,span,Cuban,J. D. Martinez,0.0,0.0,0,4,3,0.75,2,2,1.0,3,max_hops,19,43,2586,4,0.395,2.621,78.8,4955.3,1,1
+5a7b60605542995eb53be931,bridge,hard,span,1907,2003,0.0,0.0,1,4,4,1.0,2,2,1.0,2,repeated_query,14,31,1764,3,0.392,1.859,82.9,4956.2,0,0
+5a8df1a65542995085b3735f,bridge,hard,span,largest country,country,0.0,0.6667,1,4,4,1.0,2,2,1.0,3,max_hops,24,19,2433,3,0.399,2.084,130.4,4962.7,0,0
+5a7e0c045542995f4f4023c5,comparison,hard,span,"Douglas Eric ""Doug"" Liman",Saul Metzstein,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,26,2015,4,0.357,2.03,79.9,4892.7,1,1
+5a81711455429938b614233e,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,939,2,0.388,0.89,133.8,4879.0,0,0
+5ac275f155429921a00aaf82,bridge,hard,span,Viet Minh's base,Hanoi,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,57,2758,4,0.421,2.92,98.8,4934.7,1,1
+5a7ed5af5542994959419a84,comparison,hard,span,Kitchens of Distinction,Kitchens of Distinction,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,12,25,1453,3,0.356,1.608,79.8,4879.7,0,0
+5a83ed9b55429933447460b8,comparison,hard,span,flowering plants,genus,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,4,35,708,3,0.243,1.272,101.1,4665.6,0,0
+5ae648b955429929b0807b1d,bridge,hard,span,Nobel Prize,Nobel Prize in Physics,0.0,0.6667,1,3,3,1.0,2,2,1.0,1,done,10,8,1104,2,0.42,0.997,79.8,4895.4,0,0
+5a8f24cc55429924144829e7,bridge,hard,span,Battle of Dresden,Battle of Dresden,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,54,1514,3,0.39,2.078,88.9,4894.4,0,0
+5addda9b5542992200553b5b,bridge,hard,span,Isla de Xativa,Isla de Xativa,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,10,1444,3,0.39,1.397,80.0,4883.4,1,1
+5a77c4fe55429967ab10527b,bridge,hard,span,Remix,Remix,1.0,1.0,1,3,3,1.0,2,2,1.0,2,done,12,21,1367,3,0.322,1.51,100.0,4882.2,0,0
+5adce36e5542990d50227d55,bridge,hard,span,Tufts College,Tufts University,0.0,0.5,1,2,2,1.0,2,2,1.0,3,max_hops,15,33,1837,3,0.392,1.934,88.2,4970.3,0,0
+5a8f155e554299458435d54c,bridge,hard,span,21 years and 154 days,21 years and 154 days,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,43,2376,3,0.459,2.399,72.7,5044.1,0,0
+5ac532335542994611c8b41c,bridge,hard,span,Marktown,Marktown,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,19,23,1627,3,0.356,1.678,99.5,4857.3,0,0
+5a77ba6c55429967ab10524c,bridge,hard,span,"June 11, 1986","June 11, 1986",1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,33,1980,3,0.397,1.994,72.4,4936.2,0,0
+5ac3b0885542995ef918c1f8,bridge,hard,span,20 October 1980,1981,0.0,0.0,0,3,2,0.6667,2,2,1.0,1,done,10,18,1321,3,0.356,1.445,83.4,4851.2,1,1
+5ab6006a554299110f2199b5,bridge,hard,span,The Wachowskis,Gerard Barrett,0.0,0.0,0,2,0,0.0,2,1,0.5,2,repeated_query,12,28,2321,4,0.398,2.2,88.4,4953.7,1,1
+5ab53ad6554299488d4d9917,bridge,hard,span,Shep Meyers,"Coleman Hawkins once played with Shep Meyers, who died in 2009.",0.0,0.3077,1,4,4,1.0,2,2,1.0,3,max_hops,14,89,2710,4,0.42,3.362,68.8,4978.5,1,1
+5a844fd35542990548d0b274,comparison,hard,span,author,film critic,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,22,2038,3,0.422,1.859,98.4,4952.7,0,0
+5ab2d1c45542992953946877,bridge,hard,span,The Campbell Soup Company,The Campbell Soup Company,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,38,1686,3,0.392,1.927,82.7,4902.1,0,0
+5a71674f5542994082a3e819,bridge,hard,span,January 2004,January 2004,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,18,27,1234,3,0.239,1.47,77.6,4875.2,0,0
+5a8f38fa55429924144829f5,bridge,hard,span,Javan leopard,Javan leopard,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,833,2,0.355,0.84,89.2,4816.4,0,0
+5a7a651b5542990783324f40,bridge,hard,span,David Dobkin,David Dobkin,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,26,1787,3,0.387,1.781,88.4,4963.0,0,0
+5a76a0005542993569682c64,comparison,hard,span,John Alan Lasseter,John Lasseter,0.0,0.8,1,3,3,1.0,2,2,1.0,1,done,10,7,864,2,0.356,0.908,83.6,4830.6,0,0
+5a8747915542994775f607bb,bridge,hard,span,Dame Eileen June Atkins,Eileen Atkins,0.0,0.6667,0,4,3,0.75,2,2,1.0,2,repeated_query,15,44,1948,3,0.383,2.147,87.8,4936.2,0,0
+5ae66b055542995703ce8b61,bridge,hard,span,Canadian comedian,Canadian,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,12,22,1705,3,0.389,1.697,132.4,4960.8,0,0
+5ab5dc44554299494045f089,bridge,hard,span,Kansas–Nebraska Act,Kansas–Nebraska Act,1.0,1.0,1,3,3,1.0,2,2,1.0,2,done,13,23,1488,3,0.359,1.572,80.0,4888.7,0,0
+5ae0d9c555429924de1b719a,bridge,hard,span,Jay Van Andel,Jay Van Andel,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,35,1844,3,0.421,1.949,82.7,4960.8,0,0
+5a7ec95b55429934daa2fc67,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,31,1821,3,0.396,1.861,132.2,4960.8,0,0
+5ac4ec9955429924173fb4da,bridge,hard,span,romantic comedy,Drama,0.0,0.0,0,3,1,0.3333,2,2,1.0,2,repeated_query,10,35,1353,3,0.358,1.668,100.1,4869.1,0,0
+5ac097b05542996f0d89cc18,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,1201,2,0.425,1.0,132.7,4958.1,0,0
+5ac270025542990b17b15390,bridge,hard,span,9 venues,9,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,13,59,1687,3,0.392,2.277,133.0,4972.8,0,0
+5a863d2d5542991e771815d2,bridge,hard,span,Xcel Energy Inc.,North American Light and Power Company,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,11,1687,3,0.422,1.5,77.6,4906.0,1,1
+5ab1e76c554299449642c800,bridge,hard,span,Dupont Plaza Hotel,MGM Grand fire,0.0,0.0,1,3,3,1.0,2,2,1.0,1,done,10,7,1062,2,0.404,0.984,83.1,4881.1,0,0
+5a8a9bc15542996c9b8d5f36,bridge,hard,span,musical,musical,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,35,1629,3,0.395,1.856,98.2,4926.1,0,0
+5a84f5195542994c784dda9d,bridge,hard,span,Israeli Ambassador,Ron Dermer,0.0,0.0,0,2,1,0.5,2,1,0.5,1,done,10,50,1441,3,0.39,1.972,89.0,4881.9,1,1
+5a8b515e55429971feec46bb,bridge,hard,span,Red Dead Redemption,Grand Theft Auto V,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,47,1511,3,0.391,1.981,83.3,4883.8,0,0
+5ab44ab25542991779162c58,comparison,hard,span,board game,board game,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,13,37,1244,3,0.317,1.691,99.5,4862.7,0,0
+5ab701395542991d3222373a,bridge,hard,span,Beatty,Beatty,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,49,1458,3,0.354,1.971,99.8,4875.2,0,0
+5ae5305b5542990ba0bbb1f5,bridge,hard,span,"October 17, 2017",WWE 2K18,0.0,0.0,0,4,3,0.75,2,2,1.0,2,done,15,36,1758,3,0.357,1.948,75.3,4942.9,0,0
+5ae0b60655429945ae959437,bridge,hard,span,"the Borough of Allerdale in Cumbria, England",Allerdale,0.0,0.2857,1,2,2,1.0,2,2,1.0,3,max_hops,13,23,1572,3,0.364,1.609,99.5,4946.5,0,0
+5a8fc0065542997ba9cb3318,bridge,hard,span,The Future,The Future,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,53,1782,3,0.398,2.244,99.1,4904.1,0,0
+5ac036b95542992a796deccd,bridge,hard,span,EN World web site,EN World web site,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,7,886,2,0.357,0.896,83.5,4846.6,0,0
+5ac1a2f755429964131be258,bridge,hard,span,Shut Up,Shut Up,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,16,26,1760,3,0.391,1.773,86.6,4944.3,0,0
+5ac41379554299204fd21ef1,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,17,22,1760,3,0.388,1.7,127.1,4924.2,0,0
+5ac2ba4855429921a00ab048,bridge,hard,span,Sven Magnus,Magnus Carlsen,0.0,0.5,1,2,2,1.0,2,2,1.0,2,repeated_query,11,33,1520,3,0.396,1.745,83.2,4875.2,0,0
+5a7119f75542994082a3e58e,bridge,hard,span,"June 24, 1935","June 24, 1935",1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,13,1341,2,0.487,1.223,72.7,4974.1,0,0
+5ac55c135542993e66e82345,bridge,hard,span,Hordaland,Bergen,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,30,1849,3,0.4,1.896,88.2,4963.5,0,0
+5ae7fde25542994a481bbe66,bridge,hard,span,Theo James Walcott,Theo Walcott,0.0,0.8,1,2,2,1.0,2,2,1.0,1,done,10,7,1068,2,0.398,0.966,83.0,4888.7,0,0
+5ac54ca45542993e66e822d5,bridge,hard,span,The Blue Album,Weezer (1994 album),0.0,0.4,1,2,2,1.0,2,2,1.0,1,done,10,13,1059,2,0.396,1.058,73.2,4883.0,0,0
+5a8da1815542994ba4e3dcd7,bridge,hard,span,1970s,1970s,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,8,1045,2,0.397,1.005,79.9,4877.1,0,0
+5ae2075f5542994d89d5b315,bridge,hard,span,"the Hanna-Barbera show ""Birdman and the Galaxy Trio.""",Harvey Birdman,0.0,0.25,1,2,2,1.0,2,2,1.0,1,done,10,7,823,2,0.355,0.85,83.6,4809.1,0,0
+5abe953b5542993f32c2a170,bridge,hard,span,superhero roles as the Marvel Comics,Christopher McCoy,0.0,0.0,0,2,1,0.5,2,1,0.5,2,repeated_query,11,23,1375,3,0.358,1.531,100.1,4835.8,0,0
+5abff0645542994516f45539,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,11,13,1300,3,0.356,1.33,133.0,4861.8,0,0
+5a7199725542994082a3e88f,comparison,hard,span,Texas Highways,Texas Highways,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,27,1479,3,0.355,1.654,88.6,4901.1,0,0
+5abbd7985542992ccd8e7fb8,bridge,hard,span,artists' lofts,artists' lofts and art galleries,0.0,0.5714,1,2,2,1.0,2,2,1.0,2,done,16,28,1827,3,0.361,1.848,74.1,4879.0,0,0
+5a80ae105542992bc0c4a7a2,comparison,hard,span,poet,writer,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,24,1731,3,0.392,1.762,131.4,4931.5,0,0
+5ab9cfb455429970cfb8ebae,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,34,1530,3,0.35,1.769,131.6,4942.1,0,0
+5ae4c01e55429913cc2044f3,bridge,hard,span,Captain John Underhill,John Underhill,0.0,0.8,1,3,3,1.0,2,2,1.0,2,repeated_query,12,30,1972,3,0.448,1.973,87.2,4906.0,0,0
+5ae7922f5542994a481bbdac,bridge,hard,span,"Prince George's County, Maryland",Adelphi,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,12,1360,3,0.358,1.349,88.2,4858.8,1,1
+5ac2f1d1554299218029dba4,comparison,hard,span,trees,none,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,38,1850,4,0.357,2.117,133.7,4881.2,1,1
+5ac09da45542996f0d89cc1d,comparison,hard,span,orange,orange,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,799,2,0.319,0.796,132.9,4874.0,0,0
+5ab42d5755429942dd415eaf,bridge,hard,span,1996,1996,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,18,30,1577,3,0.314,1.747,82.8,4880.2,0,0
+5ae5d7b755429929b08079cd,bridge,hard,span,last seen in 1933,1933,0.0,0.4,1,2,2,1.0,2,2,1.0,3,max_hops,12,38,1931,3,0.448,2.081,82.8,4906.7,0,0
+5a8198565542995ce29dcc13,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,16,24,1685,3,0.357,1.713,132.9,4926.9,0,0
+5ac3271e554299218029dbd3,bridge,hard,span,Chelmsford,Chelmsford,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,13,23,1815,3,0.394,1.754,82.5,4946.5,0,0
+5a8baf775542996e8ac889c8,bridge,hard,span,Wale,Wale,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,20,44,1758,3,0.316,2.079,98.7,4945.0,0,0
+5abbdb195542993f40c73bf1,comparison,hard,span,Sierra de Guadarrama National Park,Guadarrama National Park,0.0,0.75,0,2,1,0.5,2,2,1.0,2,repeated_query,12,45,2521,4,0.42,2.566,77.2,4944.3,1,1
+5ac46cb85542991943173987,bridge,hard,span,Götene in Sweden,Pasvalys,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,30,1257,3,0.315,1.579,88.9,4866.7,0,0
+5ab69e8755429954757d3334,bridge,hard,span,Big Machine Records,Big Machine Records,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,11,36,1577,3,0.392,1.864,88.6,4915.0,0,0
+5adfd22255429906c02daa4f,bridge,hard,span,Tamzin Outhwaite,Tamzin Outhwaite,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,49,2100,3,0.454,2.338,76.8,4938.2,0,0
+5add2b435542990d50227e11,bridge,hard,span,Saoirse Ronan,Saoirse Ronan,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,51,1264,3,0.322,1.899,80.1,4881.9,0,0
+5a8d0d7b55429941ae14df79,bridge,hard,span,"5,124 rooms","5,124",0.0,0.6667,0,2,1,0.5,2,1,0.5,2,done,12,20,1328,3,0.352,1.459,79.9,4887.6,0,0
+5a874e9b554299211dda2bd3,bridge,hard,span,fashion model,The daughter of the American Consul in London,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,158,2556,4,0.454,4.331,73.5,4947.5,1,1
+5a7c3178554299683c1c62e1,bridge,hard,span,Manhattan Project,Los Alamos National Laboratory,0.0,0.0,1,4,4,1.0,2,2,1.0,2,repeated_query,11,56,1823,3,0.452,2.301,79.6,4974.9,0,0
+5a8ee6145542990e94052bab,bridge,hard,span,Comeng and Clyde Engineering,TransAdelaide,0.0,0.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,10,81,1918,4,0.356,2.773,89.1,4848.7,1,1
+5a8b7e9c5542995d1e6f13c1,comparison,hard,span,flowering plants,plants,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,15,30,2549,4,0.393,2.461,131.7,4979.0,1,1
+5ae020f5554299025d62a41b,bridge,hard,span,867,1267,0.0,0.0,1,4,4,1.0,2,2,1.0,2,repeated_query,17,31,2242,3,0.416,2.166,80.4,5016.8,0,0
+5a7cc28f554299452d57ba1c,bridge,hard,span,50 best cities to live in,Johns Creek,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,64,2403,4,0.354,2.815,88.1,4908.3,1,1
+5a7e08305542995f4f4023ab,comparison,hard,span,Abū Bakr ibn Muḥammad ibn al Ḥusayn al-Karajī,Al-Karaji,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,35,2161,3,0.489,2.163,82.3,4940.3,0,0
+5adf0ae45542992d7e9f9286,bridge,hard,span,Orissa,rural Orissa,0.0,0.6667,0,5,4,0.8,2,2,1.0,3,max_hops,14,54,1591,3,0.36,2.113,83.0,4937.7,0,0
+5a82efe355429966c78a6aa1,bridge,hard,span,Winter Haven Mall,Lakeland Square Mall,0.0,0.3333,0,2,1,0.5,2,2,1.0,3,max_hops,14,43,1378,3,0.357,1.841,79.8,4885.7,0,0
+5a86204d5542994775f60709,bridge,hard,span,Exeter College,Exeter College,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,17,24,1801,3,0.359,1.791,88.2,4969.7,0,0
+5ab930655542991b5579f12a,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,19,37,2405,3,0.452,2.356,129.8,5005.6,0,0
+5abc32cb55429959677d6a40,bridge,hard,span,Karen O,Karen O,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,11,41,1530,3,0.389,1.885,99.7,4890.9,0,0
+5a8dee2455429917b4a5bce1,bridge,hard,span,Pineapple Express,In Bruges,0.0,0.0,0,2,1,0.5,2,2,1.0,3,max_hops,14,43,2105,3,0.456,2.272,87.7,4965.6,0,0
+5a75e7b255429976ec32bc95,comparison,hard,span,Strange Synergy,Strange Synergy,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,11,22,1286,3,0.356,1.466,89.0,4858.8,0,0
+5a8c8502554299585d9e36d0,bridge,hard,span,Ed Lee,Ed Lee,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,37,1682,3,0.39,1.911,99.5,4978.5,0,0
+5ae3de615542992f92d823a5,bridge,hard,span,every aspect of public and private life,Totalitarianism,0.0,0.0,0,3,2,0.6667,2,2,1.0,3,max_hops,16,34,1696,3,0.389,1.88,88.5,4902.1,0,0
+5abee75f5542993fe9a41d8e,bridge,hard,span,HBO World Championship Boxing,HBO World Championship Boxing,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,48,1520,3,0.392,1.965,79.7,4881.7,0,0
+5a8f73455542997ba9cb3269,bridge,hard,span,University of Texas at Austin,University of Texas at Austin,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,15,58,2525,3,0.452,2.726,78.4,5095.0,0,0
+5a7a9b9a5542990198eaf160,bridge,hard,span,1989,1989,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,23,1885,3,0.421,1.824,82.6,4976.3,0,0
+5ab66b63554299110f219a0a,comparison,hard,span,hunting,hunting,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,1008,2,0.391,0.933,100.3,4875.8,0,0
+5ae457a95542996836b02c85,bridge,hard,span,Garth Jennings,Garth Jennings,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,1109,2,0.421,1.006,88.4,4902.1,0,0
+5ac1c73e55429964131be28a,bridge,hard,span,Country Thuggin,Country Thuggin,1.0,1.0,0,4,3,0.75,2,2,1.0,3,max_hops,21,49,2385,3,0.458,2.513,81.6,5059.7,0,0
+5adef1b35542993a75d263af,bridge,hard,span,Salma Hayek Pinault,Salma Hayek,0.0,0.8,1,2,2,1.0,2,2,1.0,3,max_hops,13,47,1627,3,0.393,2.027,83.1,4953.2,0,0
+5ab29956554299194fa9342d,bridge,hard,span,Mandalay Entertainment,Mandalay Entertainment,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,38,1621,3,0.353,1.912,82.7,4894.9,0,0
+5a7b1d3b5542992d025e677a,bridge,hard,span,Dodge Memorial Park,Dodge Park,0.0,0.8,1,2,2,1.0,2,2,1.0,3,max_hops,12,52,1434,3,0.357,2.001,88.8,4880.2,0,0
+5ac373195542995ef918c199,bridge,hard,span,"Hoffman Estates, Illinois","Hoffman Estates, Illinois, United States",0.0,0.75,1,2,2,1.0,2,2,1.0,3,max_hops,18,25,1839,3,0.356,1.844,72.2,4915.5,0,0
+5a7e052d5542995f4f40238e,bridge,hard,span,Hirsch index rating,Hirsch index rating,1.0,1.0,1,5,5,1.0,2,2,1.0,3,max_hops,18,52,1946,3,0.396,2.294,82.2,4962.4,0,0
+5ac41850554299194317390b,bridge,hard,span,Dissection,Dissection,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,25,1642,3,0.397,1.698,99.6,4942.9,0,0
+5a8c06bb5542995e66a47530,bridge,hard,span,"""Rich Girl""",Rich Girl,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,15,35,1961,3,0.394,2.081,98.6,4939.5,0,0
+5a8fc3b155429933b8a20454,bridge,hard,span,Paleo-Indians,Paleo-Indians,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,38,2192,3,0.4,2.216,78.4,5042.5,0,0
+5ab94acd554299743d22eac6,bridge,hard,span,28th,28th,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,36,2171,4,0.393,2.298,88.3,4924.7,1,1
+5ac1b1345542994ab5c67dd0,bridge,hard,span,1736,1736,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,7,1059,2,0.4,0.977,83.2,4880.2,0,0
+5ac3b04f55429939154138b7,bridge,hard,span,East Lancashire Railway,East Lancashire Railway,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,13,41,1583,3,0.359,1.893,83.0,4935.8,0,0
+5adf0cbd5542993a75d263e0,bridge,hard,span,6 April 1830,1830,0.0,0.5,1,2,2,1.0,2,2,1.0,3,max_hops,14,26,1829,3,0.396,1.813,82.7,4946.5,0,0
+5ae3790f5542992e3233c415,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,1,repeated_query,10,22,1000,2,0.393,1.178,132.8,4865.1,0,0
+5a7b820c5542997c3ec971d8,bridge,hard,span,NYPD's 83rd Precinct,New York City Police Department,0.0,0.0,0,3,2,0.6667,2,2,1.0,3,max_hops,12,48,2123,4,0.361,2.46,79.8,4922.2,1,1
+5a90b1a15542990a984936ab,bridge,hard,span,the Netherlands,Dutch,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,30,1903,3,0.394,1.964,98.8,4974.1,0,0
+5a7cdc1b55429907fabef04d,bridge,hard,span,"Calgary, Alberta",Calgary,0.0,0.6667,0,2,1,0.5,2,2,1.0,1,done,10,5,857,2,0.358,0.867,100.6,4835.8,0,0
+5a8e08d35542995085b37395,bridge,hard,span,Bayern Munich,Bayern Munich,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,30,1535,3,0.394,1.693,88.6,4878.5,0,0
+5a7a9a2255429941d65f26eb,bridge,hard,span,119 minutes,119,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,15,34,1939,3,0.419,2.006,88.2,4900.5,0,0
+5a87ee7b55429938390d3eb6,bridge,hard,span,Louisville RiverBats,Louisville RiverBats,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,8,890,2,0.357,0.916,80.2,4844.2,0,0
+5a8ba92c554299240d9c2071,bridge,hard,span,North Carolina,North Carolina,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,948,2,0.388,0.928,100.0,4838.8,0,0
+5a8b036d55429971feec45fe,comparison,hard,span,Daron Vartan Malakian,Daron Malakian,0.0,0.8,1,2,2,1.0,2,2,1.0,3,max_hops,16,36,1903,3,0.39,2.001,79.2,4910.3,0,0
+5adfed45554299603e4183c5,comparison,hard,span,screenwriter,director,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,38,1307,3,0.357,1.714,132.4,4850.6,0,0
+5adbf84555429947ff17387c,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,18,20,1885,3,0.39,1.747,132.9,4911.4,0,0
+5ac2dfac554299657fa290b3,bridge,hard,span,Ernst & Young,Ernst & Young,1.0,1.0,1,4,4,1.0,2,2,1.0,2,repeated_query,13,31,1784,3,0.394,1.854,82.3,4951.8,0,0
+5ae0cddc55429945ae959459,bridge,hard,span,35 people,35,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,done,12,19,1980,3,0.453,1.797,98.6,4922.2,0,0
+5abb02fe554299232ef4a39f,bridge,hard,span,Bolshoi Theatre,Bolshoi Theatre,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,53,2020,3,0.416,2.339,78.9,4955.9,0,0
+5ac43d575542997ea680ca39,bridge,hard,span,Kal Ho Naa Ho,Punarjani,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,11,41,1648,3,0.392,1.911,93.4,4938.3,0,0
+5a82817555429954d2e2eb5a,bridge,hard,span,"""Naked Killer""",Naked Soldier,0.0,0.5,1,2,2,1.0,2,2,1.0,2,repeated_query,11,36,1537,3,0.391,1.799,88.5,4890.1,0,0
+5adce0f455429947343537bd,bridge,hard,span,CBS Corporation,CBS Corporation,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,11,33,1362,3,0.353,1.677,99.4,4883.4,0,0
+5ac21bac5542991316484bf2,bridge,hard,span,Excalibur Hotel and Casino,Sahara Hotel and Casino,0.0,0.75,0,3,2,0.6667,2,2,1.0,3,max_hops,17,46,1601,3,0.317,1.987,77.2,4901.1,0,0
+5a84fea85542994c784ddabf,comparison,hard,span,tennis,Tennis,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,37,957,3,0.284,1.469,100.6,4852.7,0,0
+5ae7690c5542995703ce8c22,bridge,hard,span,"Indianapolis, Indiana","Greg Phillips, Indianapolis",0.0,0.4,1,3,3,1.0,2,2,1.0,3,max_hops,17,43,2888,4,0.452,2.801,82.0,4983.1,1,1
+5a7e7c725542991319bc94be,bridge,hard,span,"(foaled February 1, 1999)","The context does not provide the specific year Farda Amiga won a race at the Saratoga Race Course. Therefore, no answer can be given based solely on the provided information.",0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,72,2162,4,0.419,2.803,68.3,4890.1,1,1
+5a70f39c5542994082a3e429,bridge,hard,span,Eliot Cutler,Eliot Cutler,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,13,50,1529,3,0.358,2.026,79.5,4914.4,0,0
+5a8332815542993344745fe9,bridge,hard,span,Dave Thomas,Wendy's,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,9,1610,3,0.395,1.439,83.1,4883.0,1,1
+5adf227a5542992d7e9f92a6,bridge,hard,span,Hamlet,Hamlet,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,41,2091,3,0.457,2.206,99.0,4956.2,0,0
+5ae6143f5542996de7b71b2d,bridge,hard,span,The Chamber,Waiting to Exhale,0.0,0.0,0,2,1,0.5,2,2,1.0,3,max_hops,13,41,1750,3,0.416,2.017,79.4,4890.1,0,0
+5ae6368a5542992ae0d16284,bridge,hard,span,"January 11, 1755 or 1757July","January 11, 1755 or 1757",0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,13,52,2194,4,0.36,2.508,70.5,4940.2,1,1
+5ae759b25542991e8301cc6b,bridge,hard,span,1994,1994,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,30,1766,3,0.395,1.854,82.9,4937.2,0,0
+5ac4d2cd5542995c82c4ad73,bridge,hard,span,Tampa Bay Lightning,Tampa Bay Lightning,1.0,1.0,0,4,3,0.75,2,2,1.0,1,done,10,7,1080,2,0.397,0.997,83.1,4894.4,0,0
+5adf4b335542993a75d264a5,bridge,hard,span,Rockstar San Diego,Rockstar San Diego,1.0,1.0,0,2,1,0.5,2,2,1.0,3,max_hops,12,33,1665,3,0.395,1.804,83.0,4940.8,0,0
+5a8b04df55429950cd6afc49,bridge,hard,span,The Bomb Factory,The Bomb Factory,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,14,55,1656,3,0.391,2.151,88.4,4963.0,0,0
+5ae7da705542993210983f96,bridge,hard,span,Renaissance Technologies,Renaissance Technologies,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,28,1936,3,0.391,1.91,82.3,4937.8,0,0
+5a8ec4875542995a26add508,bridge,hard,span,"Ravalli County, Montana","Victor, Montana",0.0,0.4,0,2,1,0.5,2,1,0.5,2,repeated_query,13,23,1620,3,0.393,1.658,83.1,4933.7,0,0
+5ae7d0675542994a481bbdf2,bridge,hard,span,Apalachee,Apalachee,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,34,1928,3,0.422,2.017,82.2,4972.2,0,0
+5ab209ec554299722f9b4ca2,bridge,hard,span,"Kairi in the video game series ""Kingdom Hearts"".",Kate,0.0,0.0,0,2,0,0.0,2,1,0.5,3,max_hops,16,30,2046,3,0.419,2.022,131.1,4951.8,0,0
+5a7a4a1d5542990198eaf108,bridge,hard,span,Marshal Pietro Badoglio,Pietro Badoglio,0.0,0.8,0,3,2,0.6667,2,2,1.0,2,repeated_query,12,47,2069,3,0.428,2.307,76.8,4943.0,0,0
+5a7ce6bf55429909bec7686c,bridge,hard,span,Ryan Guno Babel,Demy de Zeeuw,0.0,0.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,14,41,1931,3,0.419,2.11,77.1,4887.4,0,0
+5a732aa055429901807daf9f,bridge,hard,span,1976,2009,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,29,1621,3,0.32,1.731,82.8,4890.1,0,0
+5abec2ca5542997719eab5b9,comparison,hard,span,Carondelet Canal,Carondelet Canal,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,51,1920,3,0.416,2.255,82.4,4887.4,0,0
+5a7f3bcd55429930675136c3,bridge,hard,span,Arthur Russell,Arthur Russell,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,31,2006,3,0.421,1.989,99.0,4916.6,0,0
+5ab3e577554299233954ffe3,comparison,hard,span,writer,writer,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,898,2,0.356,0.852,133.9,4864.5,0,0
+5a90c8165542995651fb51ee,bridge,hard,span,Easter Rising of 1916,1916 Easter Rising,0.0,0.8571,1,3,3,1.0,2,2,1.0,1,done,10,9,1081,2,0.419,1.014,77.6,4885.7,0,0
+5ab27389554299722f9b4d2f,bridge,hard,span,Peter 'Drago' Sell,Pete Sell,0.0,0.4,0,3,2,0.6667,2,2,1.0,3,max_hops,17,55,2006,3,0.394,2.366,87.7,4952.7,0,0
+5abe19895542991f661060c2,comparison,hard,span,China,China,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,32,1534,3,0.354,1.824,133.1,4926.1,0,0
+5ab3c05d55429969a97a81aa,bridge,hard,span,five times,five,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,13,40,2243,4,0.362,2.329,133.2,4951.8,1,1
+5ab9ccef55429955dce3ed86,bridge,hard,span,Buddha's delight,Buddha's delight,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,64,1413,3,0.389,2.217,80.1,4840.9,0,0
+5a72c6565542992359bc31a7,bridge,hard,span,Belladonna,Belladonna,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,17,38,2757,3,0.524,2.545,86.7,5066.0,0,0
+5a72908f5542994cef4bc33b,comparison,hard,span,Brett Allen Scallions,Brett Scallions,0.0,0.8,1,3,3,1.0,2,2,1.0,1,done,10,8,919,2,0.36,0.909,80.1,4869.7,0,0
+5a73830d55429908901be2da,bridge,hard,span,Bea Arthur,Bea Arthur,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,932,2,0.362,0.882,89.0,4879.0,0,0
+5a7982435542994bb945701f,bridge,hard,span,Folkets,Ungdomshuset,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,58,1749,3,0.418,2.284,79.5,4885.2,0,0
+5ae5c8cf554299546bf82f5f,bridge,hard,span,Rockland,Rockland,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,18,48,1444,3,0.312,1.923,99.5,4921.2,0,0
+5ae0132d55429925eb1afc00,bridge,hard,span,the George Washington Bridge,Fort Lee,0.0,0.0,0,4,3,0.75,2,2,1.0,2,repeated_query,15,25,1683,3,0.359,1.721,99.0,4921.2,0,0
+5adf9d135542995534e8c817,comparison,hard,yesno,no,no,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,11,38,1415,3,0.356,1.754,133.0,4865.1,0,0
+5abbc2245542992ccd8e7f8a,bridge,hard,span,northeastern,Tetrapolis (Attica),0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,33,2020,3,0.451,2.011,74.2,4940.8,0,0
+5a83c56d5542996488c2e4c3,bridge,hard,span,Mayfair,Mayfair,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,11,43,1368,3,0.359,1.805,99.9,4882.5,0,0
+5ab870ed55429934fafe6db9,bridge,hard,span,an album,album,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,20,29,1963,3,0.389,1.989,130.2,4972.8,0,0
+5abb76fa5542992ccd8e7f48,bridge,hard,span,Nicole Kidman,Nicole Kidman,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,42,1424,3,0.357,1.843,83.3,4884.3,0,0
+5a7b55bc55429927d897bf98,bridge,hard,span,20 assists,20,0.0,0.6667,1,3,3,1.0,2,2,1.0,3,max_hops,11,71,1640,3,0.394,2.42,99.4,4855.5,0,0
+5ae518ae5542993aec5ec13c,comparison,hard,yesno,no,No,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,34,1442,3,0.394,1.755,133.5,4856.4,0,0
+5ac1c18855429964131be279,bridge,hard,span,American,American,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,16,20,2062,3,0.422,1.901,131.6,4937.8,0,0
+5ac199955542994ab5c67d8c,bridge,hard,span,Harper's Bazaar,Queen,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,15,36,1759,3,0.358,1.916,132.3,4963.5,0,0
+5ae27f22554299495565da8d,bridge,hard,span,1926,1926,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,7,1050,2,0.395,0.959,83.1,4878.5,0,0
+5ac2680055429963665199a8,bridge,hard,span,Chaplain,Organist and Choirmaster,0.0,0.0,0,2,1,0.5,2,1,0.5,1,done,10,11,1487,3,0.39,1.424,78.1,4859.4,1,1
+5ae351405542994393b9e67f,bridge,hard,span,Hee Haw,Roy Clark,0.0,0.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,27,1810,3,0.395,1.813,99.1,4951.8,0,0
+5ae1da385542997283cd2297,bridge,hard,span,"Katharine Hepburn, Joan Bennett, Frances Dee",Jean Parker,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,51,1748,3,0.415,2.162,99.7,4949.1,0,0
+5adc69ef554299438c868daf,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,1098,2,0.419,0.946,132.7,4888.2,0,0
+5a7a954855429941d65f26cd,bridge,hard,span,John Lennon/Plastic Ono Band,John Lennon/Plastic Ono Band,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,11,33,1310,3,0.322,1.62,74.9,4877.1,0,0
+5ab9ddaa5542994dbf019873,bridge,hard,span,Lord Gort,"John Vereker, 6th Viscount Gort",0.0,0.2857,0,2,1,0.5,2,2,1.0,2,repeated_query,10,68,1992,3,0.491,2.559,72.1,4976.3,0,0
+5abbdd565542993f40c73bfb,bridge,hard,span,"IATA: VNO, ICAO: EYVI",VNO,0.0,0.4,1,3,3,1.0,2,2,1.0,1,done,10,7,1617,3,0.398,1.383,99.4,4883.8,1,1
+5a8b544855429950cd6afcae,comparison,hard,span,The Country Bears,The Country Bears,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,28,2507,3,0.525,2.261,87.1,5052.8,0,0
+5aba480c55429939ce03dc77,bridge,hard,span,Hong Kong,Hong Kong,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,43,1515,3,0.39,1.897,100.0,4901.1,0,0
+5a8518a75542994c784ddaf7,comparison,hard,span,building,skyscraper,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,48,1504,3,0.392,2.0,88.6,4881.2,0,0
+5a81b43d5542995ce29dcc39,bridge,hard,span,aging issues,aging issues,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,37,1820,3,0.395,1.995,99.6,4960.3,0,0
+5a79e3925542994bb9457130,comparison,hard,span,"Hotel"" (1965), ""Airport"" (1968), ""Wheels"" (1971)",Hotel,0.0,0.2857,1,2,2,1.0,2,2,1.0,3,max_hops,15,43,2814,4,0.418,2.723,76.7,4961.3,1,1
+5adbf34955429947ff173862,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,975,2,0.393,0.897,132.9,4858.8,0,0
+5ac5275755429924173fb617,bridge,hard,span,Argentine Americans,Argentine Americans,1.0,1.0,0,3,2,0.6667,2,2,1.0,1,done,10,6,1114,2,0.422,1.006,88.7,4897.0,0,0
+5a77519c55429972597f14fa,bridge,hard,span,Tom Hiddleston,Tom Hiddleston,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,41,2049,3,0.486,2.187,82.6,4972.2,0,0
+5a7a05485542990783324def,bridge,hard,span,Na Na,Na Na,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,14,57,1519,3,0.354,2.128,99.8,4921.7,0,0
+5ae3fd195542995dadf2428d,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,1007,2,0.395,0.907,133.6,4865.5,0,0
+5ab3b2c4554299233954ff8a,bridge,hard,span,The Catcher in the Rye,The Catcher in the Rye,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,10,869,2,0.359,0.95,76.3,4842.8,0,0
+5a74f7f15542993748c89765,bridge,hard,span,11 November 1869,29 May 1869,0.0,0.3333,0,2,1,0.5,2,1,0.5,1,done,10,46,1705,3,0.397,2.027,74.7,4933.1,1,1
+5abaad5855429901930fa88f,comparison,hard,span,three singles titles,35,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,14,32,2100,4,0.354,2.198,99.6,4937.2,1,1
+5a770eb65542994aec3b71d4,bridge,hard,span,The Ninth Gate,The Ninth Gate,1.0,1.0,0,3,2,0.6667,2,2,1.0,3,max_hops,12,69,1601,3,0.391,2.363,88.5,4946.5,0,0
+5a7a845755429941d65f2684,comparison,hard,span,Old Dogs,Old Dogs,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,27,1548,3,0.362,1.69,99.7,4904.6,0,0
+5ab42b24554299753aec5a43,bridge,hard,span,1895,1906,0.0,0.0,0,2,1,0.5,2,1,0.5,2,repeated_query,13,32,2336,4,0.39,2.286,81.0,4974.1,1,1
+5a8141cc55429938b6142316,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,14,11,1993,3,0.395,1.739,132.4,4950.5,0,0
+5abdb8ba5542993f32c2a015,bridge,hard,span,sailor,a homeward bounder,0.0,0.0,1,2,2,1.0,2,2,1.0,1,done,10,8,942,2,0.361,0.947,80.1,4835.2,0,0
+5ab90f5755429934fafe6e57,bridge,hard,span,Ireland,Republic of Ireland,0.0,0.5,1,2,2,1.0,2,2,1.0,1,done,10,6,943,2,0.358,0.897,88.7,4835.2,0,0
+5a8492ab5542992a431d1a5b,bridge,hard,span,The Northrop P-61 Black Widow,Northrop P-61 Black Widow,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,53,1848,3,0.395,2.216,74.3,4953.7,0,0
+5a83c3275542996488c2e4be,bridge,hard,span,Red and Assiniboine Rivers,Red and Assiniboine Rivers,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,16,39,2283,4,0.392,2.407,75.8,4965.2,1,1
+5a8bde565542995d1e6f1454,comparison,hard,span,El Paso International Airport,El Paso International Airport,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,7,1038,2,0.393,0.982,83.2,4874.4,0,0
+5ac249bd55429951e9e68528,bridge,hard,span,"blood, platelets, and plasma","blood, platelets, and plasma",1.0,1.0,1,3,3,1.0,2,2,1.0,1,done,10,10,953,2,0.391,0.982,76.3,4880.6,0,0
+5a80f4c2554299260e20a1da,bridge,hard,span,Big Mamie,Big Mamie,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,28,1835,3,0.389,1.871,87.9,4974.1,0,0
+5ae12fcf5542990adbacf72c,comparison,hard,span,Animation,animation,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,12,34,2489,4,0.398,2.397,131.2,4940.2,1,1
+5a898872554299669944a540,bridge,hard,span,Anandji Virji Shah,Anandji Virji Shah,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,9,1033,2,0.392,1.006,77.7,4881.2,0,0
+5ade858a55429975fa854eea,comparison,hard,span,tennis,Tennis,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,5,905,2,0.359,0.857,100.2,4835.1,0,0
+5a8f54165542992414482a52,bridge,hard,span,"12,272","7,126",0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,60,1297,3,0.357,2.043,83.0,4846.0,0,0
+5a8b448255429971feec468c,bridge,hard,span,directed by Shane Meadows,Shane Meadows,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,11,28,1640,3,0.42,1.741,88.6,4899.7,0,0
+5a8f18d555429918e830d189,bridge,hard,span,Caistor is a town,Caistor,0.0,0.5,0,3,2,0.6667,2,2,1.0,2,repeated_query,10,45,1225,3,0.357,1.791,100.2,4817.9,0,0
+5ae7308d5542991e8301cbb8,bridge,hard,span,Caligula,Augustus,0.0,0.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,14,25,2240,3,0.458,2.068,98.5,4965.7,0,0
+5ae305355542992decbdcdc2,bridge,hard,span,Leona Lewis,Leona Lewis,1.0,1.0,0,2,1,0.5,2,2,1.0,3,max_hops,14,32,1854,3,0.42,1.923,88.0,4911.8,0,0
+5a8530cc5542992a431d1aeb,bridge,hard,span,Orono,Orono,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,48,1967,3,0.416,2.264,99.3,4913.1,0,0
+5adc459255429944faac24ad,bridge,hard,span,Russell Humphreys,Russell Humphreys,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,23,40,2345,3,0.392,2.358,78.0,4938.0,0,0
+5a866fed554299211dda2b2e,bridge,hard,span,his most brilliant student,his most brilliant student,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,17,45,2440,3,0.42,2.466,81.7,5097.6,0,0
+5abeafbb5542997ec76fd347,comparison,hard,span,"Frida, en trotjänarinna",The Staten Island Catapult,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,41,1513,3,0.363,1.903,75.5,4949.7,0,0
+5ab6391755429953192ad2a7,bridge,hard,span,Gauteng province,Gauteng,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,6,1180,2,0.421,1.006,88.5,4953.2,0,0
+5a7c68575542996dd594b91c,bridge,hard,span,Fade to Black,Flashback: The Quest for Identity,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,11,54,1574,3,0.394,2.09,75.9,4897.6,0,0
+5ac524e55542994611c8b3d0,bridge,hard,span,Final Fantasy XII,Final Fantasy XII,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,46,2091,3,0.451,2.311,87.6,4950.5,0,0
+5abed6905542990832d3a0ed,bridge,hard,span,"Domingo ""Sam"" Samudio",Sam the Sham,0.0,0.4,1,3,3,1.0,2,2,1.0,3,max_hops,15,53,1961,3,0.399,2.327,87.8,4947.4,0,0
+5a7bd791554299683c1c62c2,bridge,hard,span,Vic Chesnutt,Basia Bulat,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,22,39,1809,3,0.358,2.004,82.1,4957.3,0,0
+5ae75a5a5542991bbc9761f3,bridge,hard,span,Agent Vinod,Raabta,0.0,0.0,1,3,3,1.0,2,2,1.0,1,done,10,6,880,2,0.358,0.868,89.1,4843.4,0,0
+5a7741775542994aec3b724f,bridge,hard,span,Aubrey Posen,Aubrey Posen,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,33,2554,3,0.487,2.406,78.4,5062.8,0,0
+5a80d2c6554299260e20a17c,bridge,hard,span,London,London Heathrow Airport,0.0,0.5,1,2,2,1.0,2,2,1.0,2,repeated_query,13,23,1450,3,0.355,1.557,83.0,4878.5,0,0
+5a8a1b7a5542992d82986ec0,bridge,hard,span,Boston,Boston,1.0,1.0,0,4,3,0.75,2,2,1.0,3,max_hops,17,40,2407,3,0.424,2.428,129.4,5123.1,0,0
+5a8638945542994775f6072d,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,19,32,1917,3,0.36,1.954,132.0,4990.0,0,0
+5adc2e3d554299438c868d6b,bridge,hard,span,28 June 1945,28 June 1945,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,12,38,2391,4,0.418,2.411,74.5,4979.0,1,1
+5ae5f3bb5542996de7b71a7e,bridge,hard,span,Anthony Hopkins,Albert W. Hall,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,41,1626,3,0.39,1.982,82.7,4978.5,0,0
+5a85d25b5542996432c570ee,bridge,hard,span,BC Dzūkija,BC Dzūkija Alytus,0.0,0.8,1,2,2,1.0,2,2,1.0,1,done,10,22,1472,3,0.39,1.548,73.5,4849.1,1,1
+5ab66fd355429954757d32b7,bridge,hard,span,Syracuse University.,Syracuse University,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,32,1540,3,0.317,1.731,79.7,4963.0,0,0
+5a7153d05542994082a3e7dc,comparison,hard,span,Nusretiye Mosque,Nusretiye Mosque,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,35,2024,3,0.398,2.084,76.7,4948.4,0,0
+5ae249925542994d89d5b3c1,comparison,hard,span,Jim Pugh,Jim Pugh,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,12,44,1371,3,0.354,1.873,88.6,4854.3,0,0
+5ac170af5542994d76dcce20,comparison,hard,span,"Gregory John ""Greg"" Puciato",Greg Puciato,0.0,0.6667,0,3,2,0.6667,2,2,1.0,2,repeated_query,13,43,1895,3,0.419,2.12,82.5,4972.8,0,0
+5a80cddd554299260e20a169,bridge,hard,span,Stephen King,Stephen King,1.0,1.0,0,2,1,0.5,2,2,1.0,3,max_hops,16,30,1927,3,0.391,1.983,98.8,4936.8,0,0
+5a89ab1355429946c8d6e996,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,13,12,1464,3,0.355,1.429,133.8,4886.2,0,0
+5a7319bc5542992359bc3235,comparison,hard,span,Nikolai Ivanovich Lobachevsky,Nikolai Lobachevsky,0.0,0.8,1,2,2,1.0,2,2,1.0,3,max_hops,17,36,2260,3,0.425,2.231,73.7,5015.2,0,0
+5ae638865542992ae0d1628c,bridge,hard,span,Adam Dawes,Adam Dawes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,36,1743,3,0.419,1.884,88.1,4949.1,0,0
+5a72af155542992359bc316c,bridge,hard,span,Dead Poets Society,Dead Poets Society,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,10,59,1653,3,0.42,2.257,83.0,4921.2,0,0
+5abd09585542996e802b469b,bridge,hard,span,2011,2011,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,27,1726,3,0.394,1.79,82.5,4914.4,0,0
+5a71214d5542994082a3e5b9,bridge,hard,span,The Los Angeles Dance Theater,Los Angeles Dance Theater,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,45,2093,3,0.415,2.266,82.1,4945.8,0,0
+5a8a0cb75542992d82986e7d,bridge,hard,span,110 miles,8 mi,0.0,0.0,0,3,2,0.6667,2,2,1.0,1,done,10,5,885,2,0.358,0.857,100.4,4849.1,0,0
+5a79c7ac5542994bb9457097,bridge,hard,span,nine girls and 10 boys,9 girls and 10 boys,0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,12,56,2126,4,0.392,2.553,76.0,4901.6,1,1
+5abbc96755429931dba1452c,bridge,hard,span,three million copies worldwide,0,0.0,0.0,0,2,0,0.0,2,2,1.0,2,repeated_query,10,62,1888,4,0.359,2.484,132.8,4845.3,1,1
+5ade664555429939a52fe89c,bridge,hard,span,"Miami Gardens, Florida,",north Miami-Dade County,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,32,1756,3,0.389,1.879,79.2,4942.9,0,0
+5a8a06c35542992d82986e57,bridge,hard,span,Double Crossed,Double Crossed,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,6,875,2,0.357,0.9,89.1,4846.0,0,0
+5ae2cbc9554299495565db36,bridge,hard,span,Melanie Owen,"Melanie Owen (""EastEnders"")",0.0,0.8,0,4,2,0.5,2,2,1.0,2,repeated_query,12,58,2342,4,0.396,2.685,74.5,4965.7,1,1
+5abf16965542993fe9a41dd3,bridge,hard,span,the world,Blackstone,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,12,42,1475,3,0.361,1.856,99.6,4883.4,0,0
+5ab7ccf455429928e1fe3910,bridge,hard,span,"5,042","5,042",1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,41,1523,3,0.313,1.911,79.6,4863.5,0,0
+5abd0b685542996583600501,bridge,hard,span,private,private,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,22,1177,3,0.319,1.4,132.9,4832.9,0,0
+5a7fa08d55429969796c1af7,comparison,hard,span,Drunter und Drüber is a multiplayer board game invented by Klaus Teuber,No,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,30,1549,3,0.355,1.716,132.6,4928.3,0,0
+5a7306a655429901807daf67,bridge,hard,span,Umaro Mokhtar Sissoco Embaló,Umaro Sissoco Embaló,0.0,0.8571,1,3,3,1.0,2,2,1.0,2,repeated_query,15,44,2027,3,0.396,2.192,73.1,4949.0,0,0
+5adce2ee5542992c1e3a2461,bridge,hard,span,Tampa,Tampa,1.0,1.0,1,3,3,1.0,2,2,1.0,1,done,10,5,732,2,0.317,0.794,100.5,4815.9,0,0
+5ab4f7fc5542991779162d43,bridge,hard,span,Volta,Volta Region,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,6,716,2,0.316,0.749,89.4,4869.1,0,0
+5ae0d3da5542990adbacf66d,bridge,hard,span,Otto Eduard Leopold,Otto von Bismarck,0.0,0.3333,1,3,3,1.0,2,2,1.0,3,max_hops,16,38,2545,3,0.494,2.409,74.6,5091.6,0,0
+5a81d19b55429926c1cdad90,bridge,hard,span,Ector County,Ector,0.0,0.6667,0,2,1,0.5,2,2,1.0,1,done,10,5,1002,2,0.392,0.911,99.5,4866.7,0,0
+5ab4fd0b55429942dd415fbb,bridge,hard,span,Mexico City,Mexico City,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,45,2053,3,0.417,2.24,98.7,4952.2,0,0
+5ae5d0b5554299546bf82f80,bridge,hard,span,Autopia,Autopia,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,45,1325,3,0.361,1.842,100.2,4848.2,0,0
+5a78e9d155429970f5fffdcc,comparison,hard,span,"Robert ""Rob"" Parissi",Rob Parissi,0.0,0.8,1,3,3,1.0,2,2,1.0,3,max_hops,13,36,2154,3,0.451,2.161,82.0,4977.5,0,0
+5a8adc935542992d82986fb0,comparison,hard,span,Chuck E. Cheese's,Jet's Pizza,0.0,0.0,0,4,2,0.5,2,2,1.0,2,repeated_query,11,34,1351,3,0.361,1.668,89.1,4884.9,0,0
+5a8763475542996e4f3087c0,bridge,hard,span,Australian Supercars Championship,Australian Supercars Championship,1.0,1.0,0,2,1,0.5,2,1,0.5,1,done,10,8,1049,2,0.393,0.976,80.0,4884.9,0,0
+5a8c7232554299585d9e36a6,bridge,hard,span,Malta,Malta,1.0,1.0,1,3,3,1.0,2,2,1.0,1,done,10,5,1048,2,0.399,0.927,99.4,4873.0,0,0
+5ac156d05542994ab5c67ce9,comparison,hard,yesno,yes,yes,1.0,1.0,0,3,2,0.6667,2,2,1.0,3,max_hops,16,30,1760,3,0.357,1.852,131.9,4938.2,0,0
+5adcc9f35542990d50227d20,comparison,hard,span,Montejo v. Louisiana,Montejo v. Louisiana,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,33,2559,3,0.45,2.344,74.9,5101.7,0,0
+5ae1d656554299234fd04322,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,919,2,0.36,0.85,133.0,4869.7,0,0
+5ae788fa55429952e35ea964,bridge,hard,span,extensive use of segues,live performance,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,51,1588,4,0.32,2.166,100.7,4866.0,1,1
+5adf39d45542992d7e9f92e5,comparison,hard,span,Disney,Walt Disney Productions,0.0,0.5,1,2,2,1.0,2,2,1.0,3,max_hops,12,51,1760,3,0.398,2.177,82.7,4921.7,0,0
+5ab503db5542990594ba9cc8,bridge,hard,span,American,Swiss,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,17,26,2167,3,0.418,2.021,98.6,4996.0,0,0
+5ae617285542996de7b71b4c,bridge,hard,span,South African-born,British,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,4,994,2,0.397,0.911,132.8,4869.7,0,0
+5aba9e545542994dbf019986,bridge,hard,span,A Bug's Life,A Bug's Life,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,46,1792,3,0.391,2.149,82.2,4947.4,0,0
+5a8841195542994846c1ce65,bridge,hard,span,Matthew Vaughn,Matthew Vaughn,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,44,1693,3,0.389,2.034,88.4,4914.4,0,0
+5a80b8845542992bc0c4a7de,bridge,hard,span,Stargate,Rihanna,0.0,0.0,0,3,2,0.6667,2,2,1.0,1,done,10,5,999,2,0.392,0.947,99.9,4865.5,0,0
+5add92885542990dbb2f7e72,bridge,hard,span,one of Lithuania's most talented actors,"one of Lithuania's most talented actors, both in comedy and drama",0.0,0.7059,1,3,3,1.0,2,2,1.0,3,max_hops,17,58,2119,3,0.415,2.544,70.6,4992.6,0,0
+5a8b595855429949d91db563,bridge,hard,span,1992,1993,0.0,0.0,0,2,1,0.5,2,1,0.5,2,repeated_query,16,23,1747,3,0.39,1.758,82.8,4951.0,0,0
+5a88e3cc5542997e5c09a6c2,bridge,hard,span,"New York, United States","Great Neck, New York",0.0,0.5,0,4,3,0.75,2,2,1.0,2,repeated_query,18,26,2150,3,0.392,2.095,78.6,5021.4,0,0
+5ac294b955429921a00aafd0,comparison,hard,span,Macworld,Soaps In Depth,0.0,0.0,1,4,4,1.0,2,2,1.0,2,repeated_query,16,27,1647,3,0.357,1.699,82.9,4970.3,0,0
+5a75fa14554299109176e5dc,bridge,hard,span,2018 Unibet Premier League Darts,2018 Premier League Darts,0.0,0.8889,1,3,3,1.0,2,2,1.0,3,max_hops,12,47,1731,3,0.415,2.083,74.5,4890.1,0,0
+5adf88995542993344016cd4,bridge,hard,span,Baltimore,Baltimore,1.0,1.0,1,4,4,1.0,2,2,1.0,2,repeated_query,14,43,1889,3,0.425,2.117,99.5,4974.9,0,0
+5ae0850055429945ae959396,bridge,hard,span,James Taylor,James Taylor,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,21,1681,3,0.358,1.676,117.7,4924.7,0,0
+5ae835f25542997ec272776f,bridge,hard,span,1959,1959,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,26,1751,3,0.352,1.815,82.7,4960.3,0,0
+5a8d7a8d55429941ae14dfc2,bridge,hard,span,Restoration Hardware,Restoration Hardware,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,44,1283,3,0.319,1.779,85.9,4845.3,0,0
+5a8555ea5542992a431d1b07,bridge,hard,span,The Big Lebowski,Sexy Beast,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,15,41,1952,3,0.393,2.16,98.8,4936.2,0,0
+5a7a8d15554299042af8f669,bridge,hard,span,Azeroth,Warcraft,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,39,2325,3,0.422,2.282,98.2,5033.3,0,0
+5a7bcbc8554299294a54aae2,comparison,hard,span,Sir Syed University of Engineering and Technology,Sir Syed University of Engineering and Technology,1.0,1.0,1,3,3,1.0,2,2,1.0,1,done,10,11,926,2,0.364,0.987,75.0,4877.6,0,0
+5a84807d554299123d8c2278,bridge,hard,span,Philosophy professor,Philosopher,0.0,0.0,1,2,2,1.0,2,2,1.0,2,done,14,22,2848,4,0.419,2.416,99.0,4952.6,1,1
+5a7a030c5542996a35c17077,bridge,hard,span,State Street,Central Avenue,0.0,0.0,1,3,3,1.0,2,2,1.0,2,done,11,29,1788,3,0.419,1.892,99.4,4906.0,0,0
+5ae1388e5542997b2ef7d13a,bridge,hard,span,more than two decades,more than two decades,1.0,1.0,1,4,4,1.0,2,2,1.0,2,repeated_query,15,25,1844,3,0.394,1.825,82.7,4976.3,0,0
+5ae5a4e5554299546bf82f01,bridge,hard,span,Pasek and Paul,Benj Pasek and Justin Paul,0.0,0.75,1,2,2,1.0,2,2,1.0,1,done,10,11,1025,2,0.394,1.028,74.9,4885.1,0,0
+5a87c19a5542994846c1cde6,bridge,hard,span,Firth of Clyde,eastern,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,37,2173,3,0.418,2.165,98.2,5017.1,0,0
+5a74af7e55429916b01641d2,bridge,hard,span,Johan Leysen,Johan Leysen,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,16,26,1753,3,0.352,1.727,79.4,4953.2,0,0
+5a7c8ae855429935c91b5207,bridge,hard,span,Alexander Porfiryevich Borodin,Alexander Borodin,0.0,0.8,0,3,2,0.6667,2,2,1.0,2,repeated_query,13,43,2145,3,0.443,2.251,82.2,4955.3,0,0
+5ab808b85542991d3222380d,bridge,hard,span,belief in many deities and spirits,religion,0.0,0.0,0,3,1,0.3333,2,1,0.5,3,max_hops,16,48,2478,4,0.393,2.645,99.0,4953.7,1,1
+5a7d158155429909bec76947,bridge,hard,span,1916,1916,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,42,2100,3,0.448,2.243,82.1,4976.5,0,0
+5abad70d5542996606241631,bridge,hard,span,number 5,2,0.0,0.0,0,5,3,0.6,2,2,1.0,2,repeated_query,11,46,1837,3,0.421,2.122,132.1,4937.7,0,0
+5a75092b55429916b0164242,bridge,hard,span,Transporter 3,Transporter 3,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,37,2199,3,0.451,2.203,82.0,5004.5,0,0
+5ae7766455429952e35ea920,bridge,hard,span,Australian actor and film producer,Australia,0.0,0.0,1,4,4,1.0,2,2,1.0,1,done,10,6,1723,3,0.419,1.454,133.3,4921.7,1,1
+5a840e395542992ef85e239d,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,30,1394,3,0.389,1.678,133.8,4883.4,0,0
+5ac023045542996f0d89cb32,bridge,hard,span,New York,The College of Magic,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,43,2891,4,0.397,2.842,82.2,4970.8,1,1
+5ac0b6b15542996f0d89cc1e,bridge,hard,span,Ogier the Dane,Ogier the Dane,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,8,1459,2,0.497,1.207,79.1,4909.8,0,0
+5a7b24fe55429931da12c9f7,comparison,hard,span,German Spitz,German Spitz,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,10,44,1296,3,0.358,1.815,89.0,4837.9,0,0
+5abf8ae85542990832d3a14b,bridge,hard,span,Russian Empire,Russian Empire,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,23,2677,3,0.564,2.306,98.1,5064.0,0,0
+5a77e2095542995d8318131d,bridge,hard,span,Jesper Myrfors,Jesper Myrfors,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,8,1020,2,0.394,0.977,80.1,4856.9,0,0
+5a775f615542993735360250,bridge,hard,span,Green Chair,Green Chair,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,81,1872,3,0.451,2.72,99.4,4956.2,0,0
+5ade15a45542997545bbbe46,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,38,1200,3,0.314,1.68,86.3,4842.8,0,0
+5abf2e605542993fe9a41de4,comparison,hard,span,Atsushi Ogata,Atsushi Ogata,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,11,41,1636,3,0.392,1.942,79.7,4926.1,0,0
+5ab5744e554299494045efdf,bridge,hard,span,Herbert Ross,Herbert Ross,1.0,1.0,1,3,3,1.0,2,2,1.0,2,done,17,22,1428,3,0.314,1.529,88.6,4922.2,0,0
+5a7c6d98554299683c1c6304,bridge,hard,span,Agent Carter,Agent Carter,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,35,1871,3,0.417,1.984,99.0,4922.2,0,0
+5ab864945542990e739ec8e1,bridge,hard,span,Nobel Prize,Kristian Birkeland,0.0,0.0,1,2,2,1.0,2,2,1.0,2,done,11,28,1298,3,0.356,1.6,80.0,4850.6,0,0
+5adcb4ae5542994734353774,bridge,hard,span,VH1,Logo TV,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,31,1662,3,0.354,1.838,99.6,4906.7,0,0
+5a8675b1554299211dda2b44,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,27,1643,3,0.359,1.728,132.4,4881.7,0,0
+5ac11201554299294b21908c,bridge,hard,span,Oakland County,"Rochester Hills, Michigan",0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,33,1896,3,0.39,1.974,76.8,4958.1,0,0
+5ae663b05542992ae0d16316,bridge,hard,span,"Melbourne, Australia",Melbourne,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,13,27,1416,3,0.36,1.659,99.7,4875.2,0,0
+5a9057795542990a984935f7,bridge,hard,span,massively multiplayer online role-playing video game,The Secret World,0.0,0.0,0,2,1,0.5,2,1,0.5,2,repeated_query,13,28,1366,3,0.32,1.614,88.5,4872.5,0,0
+5a8d0e4e5542994ba4e3dbbf,bridge,hard,span,Gary Earl Johnson,Gary Johnson,0.0,0.8,0,4,2,0.5,2,2,1.0,1,done,10,5,1042,2,0.392,0.922,100.2,4883.8,0,0
+5ab4313a554299233955004c,bridge,hard,span,saint,royal,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,55,1725,3,0.418,2.188,99.5,4951.8,0,0
+5abaee665542992ccd8e7e5f,bridge,hard,span,Benedict of Nursia,Benedict of Nursia,1.0,1.0,0,3,2,0.6667,2,2,1.0,3,max_hops,15,29,2044,3,0.421,2.066,76.7,4960.7,0,0
+5ae16b925542997b2ef7d1e7,bridge,hard,span,"Queens, New York",Queens,0.0,0.5,0,2,1,0.5,2,2,1.0,2,repeated_query,14,25,1851,3,0.395,1.862,98.7,4962.5,0,0
+5a7faa215542995d8a8ddee8,bridge,hard,span,Princess Elizabeth,Queen Elizabeth II,0.0,0.4,1,2,2,1.0,2,2,1.0,2,repeated_query,12,38,1409,3,0.358,1.807,88.6,4866.2,0,0
+5a8add4c5542992d82986fb4,bridge,hard,span,Daniel Sturridge,Daniel Sturridge,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,53,1632,3,0.355,2.117,82.7,4874.4,0,0
+5ab9ba6855429970cfb8eb87,bridge,hard,span,Ready Player One,Ready Player One,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,14,48,1727,3,0.391,2.101,88.4,4928.8,0,0
+5abb7ea4554299642a094a96,comparison,hard,span,1968,High School: 1968,0.0,0.5,0,4,3,0.75,2,2,1.0,3,max_hops,16,48,1624,3,0.325,2.027,69.4,4888.2,0,0
+5ab94cca554299753720f7dd,bridge,hard,span,2006,2006,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,29,1820,3,0.345,1.893,82.2,4938.2,0,0
+5a83438955429966c78a6b61,bridge,hard,span,Bill McCutcheon,Bill McCutcheon,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,33,2463,4,0.393,2.48,82.7,4917.7,1,1
+5a7dff595542997cc2c474eb,bridge,hard,span,Charles Reed Bishop,Bernice Pauahi Bishop,0.0,0.3333,0,2,1,0.5,2,1,0.5,1,repeated_query,10,23,1170,2,0.422,1.298,77.4,4940.8,0,0
+5ac401bb55429919431738f4,bridge,hard,span,Ub Iwerks,Ub Iwerks and Walt Disney,0.0,0.5714,1,2,2,1.0,2,2,1.0,1,done,10,10,1105,2,0.421,1.037,76.0,4892.2,0,0
+5a77846f5542995d83181187,bridge,hard,span,Duke Cunningham,Duke Cunningham,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,41,2235,3,0.42,2.272,87.2,5042.5,0,0
+5aba6d4b5542994dbf019906,bridge,hard,span,English-language,English,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,44,1450,3,0.36,1.885,132.6,4870.9,0,0
+5a7da0915542990b8f5039d4,bridge,hard,span,Wilderness Road,exploration and settlement of what is now Kentucky,0.0,0.0,0,3,1,0.3333,2,2,1.0,1,done,10,12,941,2,0.362,0.976,74.1,4833.7,0,0
+5a7499eb55429929fddd8470,bridge,hard,span,2004 Nokia Sugar Bowl,Sugar Bowl,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,5,1267,2,0.458,1.097,99.3,4928.8,0,0
+5a7331705542991f9a20c67a,bridge,hard,span,Emad Hashim,Emad Hashim,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,45,1467,3,0.361,1.893,82.9,4881.1,0,0
+5a7d7d895542995f4f402281,bridge,hard,span,"score 1,000 points with two different teams","score 1,000 points with two different teams",1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,47,2975,4,0.42,2.894,71.1,4962.7,1,1
+5a873ec75542996432c57244,bridge,hard,span,"5,112 feet",5112,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,15,22,1800,3,0.421,1.833,82.6,4906.0,0,0
+5adf3ab95542992d7e9f92f3,bridge,hard,span,Boston Celtics,Boston Celtics,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,68,2265,4,0.389,2.832,99.4,4974.1,1,1
+5aba85335542994dbf01992d,comparison,hard,yesno,yes,American Civil War and World War II,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,34,2034,4,0.394,2.196,76.0,4883.4,1,1
+5adbe1c5554299438c868cc4,comparison,hard,yesno,yes,yes,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,40,1611,3,0.391,1.923,133.6,4924.8,0,0
+5abd6a7455429933744ab7c5,bridge,hard,span,The Panther,Panther tank,0.0,0.6667,1,3,3,1.0,2,2,1.0,2,done,14,33,2411,3,0.492,2.295,87.3,5025.6,0,0
+5adec62a55429975fa854f89,bridge,hard,span,"""Talk That Talk""",Talk That Talk,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,18,36,2152,3,0.392,2.188,87.4,4991.0,0,0
+5abcf5ec55429959677d6b76,bridge,hard,span,"Cleveland, Ohio","Washington, D.C.",0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,16,30,1804,3,0.39,1.885,79.3,4965.7,0,0
+5a80a7f6554299485f598680,bridge,hard,span,Dallas,Dallas,1.0,1.0,1,5,5,1.0,2,2,1.0,1,done,10,4,1270,2,0.45,1.058,132.9,4946.5,0,0
+5ab281ec554299449642c8d1,bridge,hard,span,"Forbes in the Central West region of New South Wales, Australia",Forbes,0.0,0.1818,0,4,3,0.75,2,2,1.0,2,repeated_query,11,51,1572,3,0.394,2.016,100.0,4894.4,0,0
+5a7643675542994ccc918747,comparison,hard,span,David Ross Lederman,D. Ross Lederman,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,12,30,2351,4,0.397,2.256,79.4,4978.5,1,1
+5a88696b554299206df2b25b,comparison,hard,span,musician,singer-songwriter,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,35,1594,3,0.363,1.835,83.1,4942.1,0,0
+5a712af15542994082a3e614,bridge,hard,span,My Cat from Hell,My Cat from Hell,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,43,1896,3,0.395,2.153,82.0,4959.3,0,0
+5a7b43735542992d025e67cb,bridge,hard,span,video game,video game,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,36,1602,3,0.392,1.875,99.6,4944.8,0,0
+5ac25fa955429951e9e6858c,bridge,hard,span,"design, development, manufacture","design, development, manufacture and sale of vehicles",0.0,0.6,1,3,3,1.0,2,2,1.0,2,repeated_query,12,69,2316,4,0.398,2.843,73.7,4960.8,1,1
+5a8077ca5542992bc0c4a729,bridge,hard,span,Scotland,Scotland,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,1135,2,0.418,1.0,132.8,4915.0,0,0
+5ac397fe554299218029dbe2,bridge,hard,span,Norman,Lowell,0.0,0.0,0,2,1,0.5,2,2,1.0,1,done,10,5,788,2,0.318,0.8,99.9,4856.5,0,0
+5ab9aed855429970cfb8eb6d,comparison,hard,yesno,no,No,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,30,2005,3,0.421,1.938,132.6,4910.1,0,0
+5ac23f9555429951e9e684db,bridge,hard,span,Seldom Jackson,Seldom Jackson,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,43,2155,3,0.49,2.32,87.7,4976.8,0,0
+5ae76c625542997ec272763e,bridge,hard,span,John Morgan,John Morgan,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,47,1545,3,0.396,1.961,99.5,4872.5,0,0
+5ac3e0ab554299204fd21eae,bridge,hard,span,Brad Wilk,Brad Wilk,1.0,1.0,0,3,2,0.6667,2,2,1.0,3,max_hops,20,40,2272,3,0.418,2.3,87.2,5076.6,0,0
+5a8e69565542990e94052afb,bridge,hard,span,5,5,1.0,1.0,0,5,4,0.8,2,2,1.0,1,done,10,4,985,2,0.395,0.972,120.7,4862.7,0,0
+5ae65c925542992ae0d162f9,bridge,hard,span,Don Hahn,Don Hahn,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,39,2008,3,0.39,2.127,86.7,4977.5,0,0
+5a9068f85542990a98493623,bridge,hard,span,The Process,Joel Embiid,0.0,0.0,0,2,1,0.5,2,2,1.0,3,max_hops,13,59,1684,3,0.356,2.257,82.8,4904.6,0,0
+5ae238375542994d89d5b39a,bridge,hard,span,Terry Crews,Terry Crews,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,16,17,1627,3,0.318,1.572,82.3,4924.7,0,0
+5a80e4b255429938b6142239,bridge,hard,span,100 Greatest Artists of Hard Rock,List of songs recorded by Guns N' Roses,0.0,0.1429,0,4,3,0.75,2,2,1.0,3,max_hops,18,48,2516,3,0.45,2.55,72.2,5007.8,0,0
+5a8e40f65542995a26add498,bridge,hard,span,mountain ranges,mountain ranges,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,17,30,1632,3,0.358,1.781,88.3,4881.7,0,0
+5a7e1cad55429965cec5ea75,comparison,hard,yesno,yes,yes,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,4,944,2,0.389,0.912,134.1,4835.8,0,0
+5a7560585542992d0ec05f76,bridge,hard,span,Maurice Ravel,Maurice Ravel,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,64,1810,3,0.397,2.346,79.3,4949.1,0,0
+5ae35e8c5542990afbd1e120,bridge,hard,span,"Don Jeffrey ""Jeff"" Meldrum (born May 24, 1958) is a Professor of Anatomy and Anthropology",Jeff Meldrum,0.0,0.25,1,2,2,1.0,2,2,1.0,3,max_hops,14,44,1792,3,0.392,2.101,82.7,4906.0,0,0
+5a8210f355429926c1cdae24,bridge,hard,span,BAFTA TV Award Best Actor,CableACE Award for Best Actress in a Dramatic Series,0.0,0.3077,1,2,2,1.0,2,2,1.0,3,max_hops,13,43,2284,3,0.487,2.4,71.0,4991.4,0,0
+5a868ca055429960ec39b6be,bridge,hard,span,Tim Whelan,Tim Whelan,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,47,1975,3,0.449,2.253,87.9,4979.0,0,0
+5abdaa0f55429965af743dad,bridge,hard,span,2nd Armored Division,2nd Armored Division,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,45,1841,3,0.416,2.089,79.5,4937.7,0,0
+5ae0613d5542993d6555eb22,bridge,hard,span,Monticello,Monticello,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,28,2293,3,0.448,2.126,87.2,5037.5,0,0
+5add3b035542997545bbbcce,bridge,hard,span,November 2017,November,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,15,32,1499,3,0.317,1.731,132.8,4944.3,0,0
+5a85db6e5542994c784ddb96,bridge,hard,span,"37,776","37,776",1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,25,1985,4,0.353,2.032,77.7,4882.4,1,1
+5a7a88e455429941d65f268c,bridge,hard,span,First Street,"Dayton, Ohio",0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,22,2158,3,0.453,1.956,82.0,4952.7,0,0
+5a8b120755429949d91db4a4,bridge,hard,span,American,American,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,27,2517,4,0.393,2.335,132.4,4924.2,1,1
+5ac4f9dc55429924173fb533,bridge,hard,span,Louisiana.,"New Orleans, Louisiana",0.0,0.5,1,2,2,1.0,2,2,1.0,2,done,14,18,1646,3,0.356,1.585,83.0,4972.8,0,0
+5a8eb51655429917b4a5bdb5,bridge,hard,span,Graffiti,graffiti,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,45,2126,4,0.354,2.416,88.6,4931.5,1,1
+5ae446fc5542995ad6573d24,bridge,hard,span,Gloria Trevi,Gloria Trevi,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,8,1067,2,0.397,0.985,79.9,4883.0,0,0
+5a905d085542995651fb5147,bridge,hard,span,Over forty,Over forty,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,39,1893,3,0.361,2.052,98.6,4940.3,0,0
+5a8327fd5542990548d0b1a3,bridge,hard,span,Fort Worth,Fort Worth,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,27,1444,3,0.32,1.59,99.5,4965.7,0,0
+5a80522b5542996402f6a4c1,bridge,hard,span,fifth-largest,fifth-largest city,0.0,0.6667,0,5,4,0.8,2,2,1.0,3,max_hops,16,43,1739,3,0.359,2.03,82.7,4908.1,0,0
+5ab67c3f55429954757d32f9,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,32,1760,3,0.42,1.88,132.5,4967.8,0,0
+5a7da0de5542990b8f5039d7,comparison,hard,span,Robert Patrick Mulligan,Robert Mulligan,0.0,0.8,1,2,2,1.0,2,2,1.0,1,done,10,6,991,2,0.395,0.952,88.6,4861.8,0,0
+5ae2295c554299495565da13,bridge,hard,span,Edward Robert Martin Jr.,Ed Martin,0.0,0.3333,1,3,3,1.0,2,2,1.0,3,max_hops,13,45,1484,3,0.355,1.942,99.7,4926.1,0,0
+5adf24155542992d7e9f92af,bridge,hard,span,Oberkommando der Wehrmacht,Alfred Jodl,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,81,2803,4,0.458,3.272,79.3,4958.9,1,1
+5ab2a54b554299295394678e,bridge,hard,span,400 MW,400 MW,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,23,1443,3,0.357,1.581,82.9,4883.4,0,0
+5a7f85505542995d8a8dde95,bridge,hard,span,Point of Entry,Point of Entry,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,49,1766,3,0.362,2.093,88.4,4960.3,0,0
+5ae60ea9554299546bf8304e,bridge,hard,span,August 2011,August,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,18,32,1512,3,0.321,1.717,131.9,4882.2,0,0
+5a77253455429972597f1449,bridge,hard,span,Ian Paisley,Ivan Foster,0.0,0.0,0,4,3,0.75,2,2,1.0,2,repeated_query,12,20,1686,3,0.397,1.651,88.1,4962.5,0,0
+5abaee845542996606241696,bridge,hard,span,Maryland,Maryland,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,47,6735,3,1.409,5.118,95.1,5105.4,0,0
+5ac13e195542994ab5c67cc5,bridge,hard,span,Kramer's caddy Stan,Kramer's caddy Stan,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,38,2185,3,0.418,2.252,76.3,5017.1,0,0
+5a7e283655429965cec5eaab,bridge,hard,span,8-track,no,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,18,35,1768,3,0.359,1.943,131.7,4934.7,0,0
+5a8baf4b5542996e8ac889c5,comparison,hard,span,Multinational Monitor,Multinational Monitor,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,16,35,2031,3,0.421,2.068,82.1,4950.5,0,0
+5ae5b99a5542993aec5ec1ce,bridge,hard,span,Drowning Pool,Drowning Pool,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,16,20,1513,3,0.325,1.563,88.0,4935.0,0,0
+5abf08985542997719eab625,comparison,hard,span,Magic Dirt,Circus Diablo,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,12,23,1343,3,0.314,1.48,83.1,4883.6,0,0
+5a8bb7f95542996e8ac889ff,bridge,hard,span,Korea,Korea,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,10,35,1669,3,0.42,1.87,97.3,4924.7,0,0
+5a7b1a225542992d025e6770,bridge,hard,span,"""Baa, Baa, Black Sheep""","Baa, Baa, Black Sheep",1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,56,1525,3,0.356,2.092,74.6,4946.5,0,0
+5ac0d5cf554299294b219026,bridge,hard,span,"David Naughton, Jenny Agutter and Griffin Dunne",David Naughton,0.0,0.4444,1,2,2,1.0,2,2,1.0,3,max_hops,14,38,2198,3,0.449,2.191,82.0,4970.3,0,0
+5a8a756555429970aeb702f2,bridge,hard,span,Wildwood,Wildwood,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,21,1624,3,0.358,1.617,105.7,4956.8,0,0
+5a77b5c255429967ab10523c,bridge,hard,span,Edward Trowbridge Collins Sr.,Eddie Collins,0.0,0.3333,0,2,1,0.5,2,2,1.0,3,max_hops,12,45,1661,3,0.395,2.0,88.6,4960.3,0,0
+5ab6c5be55429954757d336c,bridge,hard,span,1953,1960,0.0,0.0,0,2,0,0.0,2,2,1.0,3,max_hops,13,38,2740,4,0.45,2.616,82.6,4915.0,1,1
+5a78f26055429970f5fffdeb,bridge,hard,span,Max Rufus Mosley,Max Mosley,0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,14,32,2308,3,0.489,2.178,87.4,4986.5,0,0
+5ae5e8c85542996de7b71a69,bridge,hard,span,Jeremy Renner,Jeremy Renner,1.0,1.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,12,70,1754,3,0.4,2.449,88.2,4917.1,0,0
+5adf27775542993344016c00,bridge,hard,span,281,30,0.0,0.0,0,3,2,0.6667,2,1,0.5,3,max_hops,18,48,3766,4,0.451,3.381,97.2,5067.9,1,1
+5ade450b5542997c77adedc5,bridge,hard,span,"Boston, Providence, Hartford, New York City, Philadelphia, Wilmington, Baltimore, and Washington, D.C.","Norfolk, Philadelphia, Newark, New York City, Hartford, Providence, Boston",0.0,0.6667,0,2,1,0.5,2,2,1.0,1,done,10,42,1538,3,0.391,1.929,70.8,4868.2,1,1
+5abbcba05542992ccd8e7fa3,bridge,hard,span,Margarine Unie,Margarine Unie,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,13,52,1738,3,0.399,2.148,79.6,4892.7,0,0
+5a75a0725542992d0ec05fc9,bridge,hard,span,"Edward Leonard ""Ed"" O'Neill",Ed O'Neill,0.0,0.6667,1,4,4,1.0,2,2,1.0,3,max_hops,17,29,2131,3,0.42,2.036,87.6,4967.6,0,0
+5ac2a23a55429967731025cc,bridge,hard,span,David Michael Bautista Jr.,Dave Bautista,0.0,0.3333,1,2,2,1.0,2,2,1.0,2,repeated_query,11,29,1635,3,0.39,1.737,83.0,4926.9,0,0
+5a7b66135542997c3ec97145,comparison,hard,span,I.O.U.S.A.,I.O.U.S.A.,1.0,1.0,0,3,2,0.6667,2,2,1.0,1,done,10,9,737,2,0.316,0.844,78.3,4829.0,0,0
+5a72a9ac5542991f9a20c55f,bridge,hard,span,the fourth hour of the TODAY Show,TODAY Show,0.0,0.5714,1,2,2,1.0,2,2,1.0,1,done,10,7,989,2,0.398,0.956,82.1,4869.1,0,0
+5ae0819155429924de1b70ea,comparison,hard,span,The Memory of Justice,The Memory of Justice,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,26,1628,3,0.354,1.719,81.4,4970.3,0,0
+5ab7ee895542995dae37e9f6,bridge,hard,span,Venice,"Venice, Florida",0.0,0.6667,0,2,1,0.5,2,2,1.0,1,done,10,7,821,2,0.315,0.816,83.4,4883.6,0,0
+5a8f791c5542992414482ad9,bridge,hard,span,death metal band,touring together,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,12,56,1646,4,0.316,2.305,88.9,4866.0,1,1
+5a712e895542994082a3e636,bridge,hard,span,anabolic–androgenic steroid (AAS),Nandrolone,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,45,1610,3,0.42,1.983,83.1,4899.7,0,0
+5a8398405542993344746050,bridge,hard,span,Limerick,Limerick,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,40,1252,3,0.291,1.691,88.9,4840.9,0,0
+5ab5e8935542997d4ad1f23b,bridge,hard,span,Dr. Alberto Taquini,Dr. Alberto Taquini,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,16,33,1612,3,0.352,1.812,77.4,4963.0,0,0
+5ae74818554299572ea547ad,bridge,hard,span,Boston and Maine Railroad's Southern Division,Boston and Maine Railroad's Southern Division,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,10,64,1692,3,0.418,2.312,74.3,4915.5,0,0
+5a739323554299623ed4abff,comparison,hard,span,Kanichee Mine,Salmita Mine,0.0,0.5,1,2,2,1.0,2,2,1.0,2,repeated_query,16,31,1798,3,0.394,1.921,82.7,4965.2,0,0
+5abc7bf75542993a06baf8f0,comparison,hard,span,Laurus,Laurus,1.0,1.0,1,3,3,1.0,2,2,1.0,2,repeated_query,14,35,1587,3,0.354,1.815,99.6,4953.7,0,0
+5a72125055429971e9dc9241,bridge,hard,span,Eucritta melanolimnetes,Eucritta melanolimnetes,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,10,50,1741,3,0.422,2.132,73.4,4942.9,0,0
+5a7e1a5455429965cec5ea5f,bridge,hard,span,Steve McGarrett,Alex O'Loughlin,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,44,1716,3,0.385,2.001,79.4,4894.9,0,0
+5ab576c4554299637185c5a4,bridge,hard,span,Mako,Mako,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,15,31,1617,3,0.364,1.778,99.0,4849.0,0,0
+5a8466a75542993344746108,bridge,hard,span,"""Alceste""",Alceste,1.0,1.0,1,3,3,1.0,2,2,1.0,3,max_hops,15,37,2042,3,0.39,2.108,87.5,4972.8,0,0
+5a75f32055429976ec32bcb7,bridge,hard,span,Jim Davis,Jim Davis,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,31,1678,3,0.391,1.819,99.1,4888.2,0,0
+5a8762205542996e4f3087b8,comparison,hard,yesno,no,no,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,30,1673,3,0.392,1.788,132.2,4866.7,0,0
+5ac1d4ad5542994d76dccef7,bridge,hard,span,Figaro,Figaro,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,29,2420,3,0.489,2.259,98.3,5014.8,0,0
+5a7150c75542994082a3e7be,bridge,hard,span,"86,112","86,112",1.0,1.0,0,4,3,0.75,2,2,1.0,1,done,10,9,1124,2,0.418,1.052,77.6,4926.9,0,0
+5a9072dd5542990a98493656,comparison,hard,span,rock,punk rock,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,15,43,1931,3,0.395,2.115,98.4,4963.5,0,0
+5a8d0be85542994ba4e3dbb2,bridge,hard,span,Prince George's County,Prince George's,0.0,0.8,1,2,2,1.0,2,2,1.0,1,done,10,6,861,2,0.354,0.902,89.1,4854.9,0,0
+5a7f924c55429969796c1aba,bridge,hard,span,Eric Banadinović,Ricky Gervais,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,11,64,1700,3,0.419,2.305,79.6,4940.8,0,0
+5adca5eb5542994d58a2f693,bridge,hard,span,Bishop's Stortford,Poole Town F.C.,0.0,0.0,0,2,1,0.5,2,2,1.0,3,max_hops,15,44,1504,3,0.315,1.926,77.3,4976.8,0,0
+5a77474855429972597f14e4,comparison,hard,span,Daisy Chainsaw,Daisy Chainsaw,1.0,1.0,1,4,4,1.0,2,2,1.0,3,max_hops,15,31,1740,3,0.392,1.854,82.5,4894.9,0,0
+5a86edcc55429960ec39b6da,bridge,hard,span,Jennifer Aniston,Jennifer Aniston,1.0,1.0,0,2,1,0.5,2,2,1.0,1,done,10,6,1089,2,0.421,0.996,88.6,4888.7,0,0
+5a80762a5542996402f6a536,bridge,hard,span,Scottish Premiership club Hibernian,Celtic F.C.,0.0,0.0,1,3,3,1.0,2,2,1.0,3,max_hops,16,53,2049,3,0.422,2.435,76.6,4986.5,0,0
+5a8bf6cf5542995e66a47525,bridge,hard,span,"""The Simpsons""' thirteenth season",Thirteenth season,0.0,0.8,1,2,2,1.0,2,2,1.0,2,repeated_query,12,35,1411,3,0.359,1.77,96.3,4869.1,0,0
+5ae6545f5542991bbc9760c2,bridge,hard,span,Dylan O'Brien,Maurice Costello,0.0,0.0,1,4,4,1.0,2,2,1.0,2,repeated_query,14,38,1945,3,0.424,2.065,79.3,4898.9,0,0
+5a736aa95542991f29ee2dfa,bridge,hard,span,Lismore,Lismore,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,34,1835,3,0.391,1.952,87.9,4947.5,0,0
+5abeb1925542994516f453f0,bridge,hard,span,Osaka International Airport,Tokyo International Airport,0.0,0.6667,1,2,2,1.0,2,2,1.0,3,max_hops,19,32,2439,3,0.426,2.258,81.4,5081.3,0,0
+5a8b5b1c5542995d1e6f1387,comparison,hard,yesno,yes,no,0.0,0.0,1,2,2,1.0,2,2,1.0,2,repeated_query,16,22,2199,3,0.453,1.986,131.6,4974.6,0,0
+5adf076f5542992d7e9f9277,bridge,hard,span,John Faso,John Faso,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,13,52,1743,3,0.392,2.189,88.3,4906.7,0,0
+5abc091555429965836003f6,bridge,hard,span,Swan Lake,Black Swan,0.0,0.5,0,3,2,0.6667,2,2,1.0,3,max_hops,12,34,1875,3,0.419,1.961,99.2,4956.2,0,0
+5a7f95685542995d8a8ddeaa,bridge,hard,span,German,French,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,15,37,1814,3,0.394,2.022,131.7,4943.0,0,0
+5ab8903555429916710eb08e,bridge,hard,span,Clark County,"Creech Air Force Base, Nevada",0.0,0.0,0,3,1,0.3333,2,1,0.5,1,done,10,11,978,2,0.392,1.005,74.9,4850.6,0,0
+5ae454355542996836b02c77,bridge,hard,span,4 albums,4,0.0,0.6667,1,2,2,1.0,2,2,1.0,1,done,10,4,942,2,0.393,0.893,133.5,4878.1,0,0
+5abc095c5542993f40c73c5d,comparison,hard,span,Fazoli's,Fazoli's,1.0,1.0,1,2,2,1.0,2,2,1.0,1,done,10,7,779,2,0.32,0.84,83.4,4867.1,0,0
+5ade9545554299728e26c741,bridge,hard,span,Swiss made,Backlight,0.0,0.0,0,2,1,0.5,2,1,0.5,1,done,10,5,902,2,0.358,0.859,100.0,4859.4,0,0
+5ab8179f5542990e739ec817,bridge,hard,span,Dana Fox,Dana Fox,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,14,44,1853,3,0.391,2.115,88.2,4979.0,0,0
+5ae01fcf554299025d62a411,bridge,hard,span,girls aged 11 to 18,younger students,0.0,0.0,0,3,2,0.6667,2,1,0.5,2,repeated_query,14,28,1554,3,0.315,1.673,88.3,4967.8,0,0
+5ac1b8cd55429963665198fc,comparison,hard,span,Brothers Quay,Jake Kasdan,0.0,0.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,10,30,1335,3,0.358,1.605,88.9,4861.8,0,0
+5a83d0845542996488c2e4e6,bridge,hard,span,The Longest Yard,Robert Aldrich,0.0,0.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,42,2370,4,0.399,2.463,88.2,4974.1,1,1
+5ae72b96554299572ea5474e,bridge,hard,span,Mezzanine,Mezzanine,1.0,1.0,0,3,2,0.6667,2,2,1.0,3,max_hops,15,46,2334,4,0.361,2.509,88.2,4895.4,1,1
+5ae4d15255429908b6326483,bridge,hard,span,Scribner,Scribner,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,11,49,1589,3,0.389,2.013,82.8,4897.6,0,0
+5a7d2aa05542995f4f40221f,bridge,hard,span,The War of '04,UFC 50: The War of '04,0.0,0.75,1,2,2,1.0,2,2,1.0,1,done,10,15,1017,2,0.391,1.081,72.1,4877.3,0,0
+5a906c795542990a98493640,bridge,hard,span,mastered recordings,mastered recordings,1.0,1.0,0,2,1,0.5,2,2,1.0,2,repeated_query,12,30,1348,3,0.316,1.612,88.7,4861.5,0,0
+5ade914b55429939a52fe8f9,bridge,hard,span,"""Discover Pure Energy""",Discover Pure Energy,1.0,1.0,0,3,2,0.6667,2,2,1.0,3,max_hops,15,38,1348,3,0.355,1.79,88.7,4879.7,0,0
+5aba6f3e55429955dce3ee21,bridge,hard,span,Dragon TV,Dragon TV,1.0,1.0,0,4,3,0.75,2,2,1.0,2,repeated_query,13,40,2430,4,0.392,2.479,99.5,4919.0,1,1
+5a8dad37554299068b959d94,comparison,hard,span,genus,genus,1.0,1.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,40,2021,3,0.393,2.133,98.9,4952.7,0,0
+5ae00de055429906c02daab5,bridge,hard,span,Philip K. Dick,Ridley Scott,0.0,0.0,0,3,1,0.3333,2,2,1.0,3,max_hops,12,34,1855,3,0.424,1.969,82.7,4931.5,0,0
+5aba902455429901930fa834,bridge,hard,span,Gene Serdena,None,0.0,0.0,0,3,2,0.6667,2,2,1.0,2,repeated_query,11,72,2718,4,0.46,3.129,132.7,4965.7,1,1
+5adea83b55429975fa854f53,bridge,hard,span,Tharangambadi,Tharangambadi,1.0,1.0,1,2,2,1.0,2,2,1.0,2,done,13,25,2141,3,0.463,1.984,79.0,4965.7,0,0
+5abbe4c0554299642a094bc0,bridge,hard,span,65 mi,65 mi,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,20,1700,3,0.392,1.661,88.3,4901.6,0,0
+5a893f305542993b751ca91e,bridge,hard,span,St.George,St. George,0.0,0.0,1,2,2,1.0,2,2,1.0,3,max_hops,17,37,1907,3,0.42,2.029,87.7,4959.3,0,0
+5abef8fd5542990832d3a111,bridge,hard,span,seven,7,0.0,0.0,0,5,4,0.8,2,2,1.0,2,repeated_query,16,34,2662,4,0.364,2.475,131.0,4915.5,1,1
+5adfc9a555429906c02daa42,bridge,hard,span,Yorgos Lanthimos,Yorgos Lanthimos,1.0,1.0,1,2,2,1.0,2,2,1.0,2,repeated_query,14,31,1921,3,0.396,1.953,77.1,4906.9,0,0
+5ae7954b554299540e5a5620,bridge,hard,span,Piaggio,Piaggio & Co.,0.0,0.6667,1,2,2,1.0,2,2,1.0,2,repeated_query,10,38,1322,3,0.355,1.724,80.3,4856.4,0,0
