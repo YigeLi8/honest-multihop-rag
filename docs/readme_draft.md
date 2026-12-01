@@ -10,9 +10,9 @@ MuSiQue, 2WikiMultihopQA), not an open corpus; one generator,
 Qwen2.5-7B-Instruct at 4 bits through MLX; every run on one Apple M5 Pro.
 Every difference below is paired on identical question ids (exact McNemar and
 a paired bootstrap, Holm across the primary tests). The confirmation folds
-(n=1000 per dataset) were read once, under criteria written first
-(`docs/preregistration.md`, `docs/preregistration_2.md`). Nothing here is a
-new method.
+(n=1000 per dataset, 2000 for the agent on hotpot) were read once, under
+criteria written first (`docs/preregistration.md`, `docs/preregistration_2.md`,
+`docs/preregistration_3.md`). Nothing here is a new method.
 
 ## The cell, on the confirmation folds
 
@@ -192,14 +192,61 @@ own; the row above is the answer-level side, read from the two runs. The
 memory runs on the agent (gates 4 and 5) are exploration only: the
 confirmation run was not made for a version that is level on exploration.
 
-## The agent (exploration only)
+## The agent
 
 A main agent that plans lookups and hands each to a subagent that searches,
 keeps sentences and answers; the final read is over the kept sentences. It
-has been changed one measured step at a time against a matched control
-(`docs/plan.md`, Stage 6b). Every number in this section was chosen on the
-folds it is measured on (hotpot explore, positions 0-499 of dev, and
-train_hard); none is a result until the confirmation run in preregistration 3.
+was changed one measured step at a time against a matched control on the
+development folds (`docs/plan.md`, Stage 6b), frozen after four rounds, and
+read once on 2000 held-out hotpot questions: hotpot_confirm and the next
+thousand dev questions, hotpot_confirm2 (`docs/preregistration_3.md`). P1 is
+the one primary test at 0.05; P2 and P3 are Holm-corrected over the two.
+
+On the confirmation folds (`results/agent_confirm_hotpot_pooled_paired.csv`,
+with the exact p recomputed from the runs' `_qa.csv` files):
+
+| test | comparison | n | EM | diff [95% CI] | lost / won | p | F1 diff [95% CI] | calls |
+|---|---|---|---|---|---|---|---|---|
+| P1 | round 4 agent vs ircot G+titles+B6 (IT) | 2000 | 0.531 -> 0.553 | +0.022 [+0.003, +0.041] | 170 / 214 | p 0.028 | +0.013 [-0.005, +0.030] | 2.9 -> 7.8 |
+| P2 | round 4 agent vs ircot G+B6, its answer step (IB6) | 2000 | 0.491 -> 0.553 | +0.061 [+0.043, +0.080] | 119 / 242 | Holm p 9e-11 | +0.058 [+0.041, +0.075] | 2.9 -> 7.8 |
+| P3 | round 4 agent vs the 4 Nov agent (A0) | 2000 | 0.514 -> 0.553 | +0.039 [+0.028, +0.051] | 28 / 106 | Holm p 1.4e-11 | +0.046 [+0.035, +0.057] | 7.3 -> 7.8 |
+
+P1, apart:
+
+| P1, part | n | EM | diff [95% CI] | lost / won | p | file |
+|---|---|---|---|---|---|---|
+| hotpot_confirm | 1000 | 0.509 -> 0.544 | +0.035 [+0.010, +0.062] | 70 / 105 | 0.010 | `agent_confirm_hotpot_confirm_paired.csv` |
+| hotpot_confirm2 | 1000 | 0.553 -> 0.562 | +0.009 [-0.020, +0.038] | 100 / 109 | 0.580 | `agent_confirm_hotpot_confirm2_paired.csv` |
+| bridge questions, both | 1588 |  | +0.032 [+0.010, +0.053] |  | 0.006 | `agent_confirm_hotpot_pooled_paired.csv` |
+| comparison questions, both | 412 |  | -0.015 [-0.053, +0.027] |  | 0.550 | `agent_confirm_hotpot_pooled_paired.csv` |
+
+The agent answers more questions exactly right than the ircot chosen for it,
+by a narrow margin, at about 2.7 times the model calls. The margin is exact
+match only (F1 does not separate), it is on bridge questions, and it is
+mostly the first thousand: on hotpot_confirm2 alone the two are level. Of its
+lead over ircot with the same answer step (P2), about two thirds is what
+paragraph titles in ircot's read close (P1). Not shown: a gain at equal
+compute, on comparison questions, beyond hotpot, or with another reader.
+
+| descriptive, both folds | n | EM | diff [95% CI] | lost / won | p | calls |
+|---|---|---|---|---|---|---|
+| 4 Nov agent vs ircot as first run (A0 vs I) | 2000 | 0.478 -> 0.514 | +0.036 [+0.017, +0.056] | 162 / 234 | 0.0003 | 2.8 -> 7.3 |
+| ircot: titles and B6 vs the guard alone (IT vs IG) | 2000 | 0.490 -> 0.531 | +0.041 [+0.025, +0.057] | 86 / 168 | < 1e-4 | 2.8 -> 2.9 |
+| ircot: B6 alone vs the guard alone (IB6 vs IG) | 2000 | 0.490 -> 0.491 | +0.002 [-0.001, +0.004] | 2 / 5 | 0.453 | 2.8 -> 2.9 |
+
+Where the wrong answers are, by where the gold string was (an exact
+per-sentence string test, so "read" is a lower bound):
+
+| fold | run | n | EM | wrong | string read | retrieved, not kept | never retrieved | yes/no gold | yes/no reply, span gold | calls | file |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hotpot_confirm | round 4 agent | 1000 | 0.544 | 456 | 316 | 72 | 59 | 9 | 4 | 7.8 | `agent_confirm_hotpot_confirm_losses.csv` |
+| hotpot_confirm | 4 Nov agent | 1000 | 0.502 | 498 | 321 | 111 | 57 | 9 | 81 | 7.3 | `agent_confirm_hotpot_confirm_losses.csv` |
+| hotpot_confirm2 | round 4 agent | 1000 | 0.562 | 438 | 306 | 78 | 43 | 11 | 3 | 7.7 | `agent_confirm_hotpot_confirm2_losses.csv` |
+| hotpot_confirm2 | 4 Nov agent | 1000 | 0.526 | 474 | 292 | 127 | 45 | 10 | 76 | 7.2 | `agent_confirm_hotpot_confirm2_losses.csv` |
+
+How it was chosen (development folds: hotpot explore, positions 0-499 of
+dev, and train_hard; every number here was chosen on the folds it is
+measured on, so these are not results):
 
 | comparison | folds | n | EM | diff [95% CI] | lost / won | p | calls | file |
 |---|---|---|---|---|---|---|---|---|
@@ -207,9 +254,6 @@ train_hard); none is a result until the confirmation run in preregistration 3.
 | round 4 agent vs round 3 agent | explore + train_hard | 1000 | 0.548 -> 0.556 | +0.008 [+0.000, +0.016] | 4 / 12 | 0.077 | 7.8 -> 7.8 | `agent_dev4_both_hotpot_pooled_paired.csv` |
 | round 4 agent vs ircot G+titles+B6 (the confirmation's ircot) | explore + train_hard | 1000 | 0.527 -> 0.556 | +0.029 [+0.001, +0.056] | 83 / 112 | 0.045 | 2.9 -> 7.8 | `agent_dev4_vs_ircot_hotpot_pooled_paired.csv` |
 | round 4 agent vs ircot G+B6 (same answer step) | explore + train_hard | 1000 | 0.498 -> 0.556 | +0.058 [+0.033, +0.083] | 51 / 109 | < 1e-4 | 2.9 -> 7.8 | `agent_dev4_vs_ircot_hotpot_pooled_paired.csv` |
-
-Where the round 4 agent's wrong answers are, by where the gold string was
-(an exact per-sentence string test, so "read" is a lower bound):
 
 | fold | n | EM | wrong | string read | retrieved, not kept | never retrieved | yes/no gold | calls | file |
 |---|---|---|---|---|---|---|---|---|---|
@@ -266,12 +310,14 @@ results only.
   report F1 and containment beside EM.
 - The memory gates are negative results for the memories as built, on one
   model; they do not show that no memory could help.
-- The agent numbers are chosen on the folds they are reported on, and the
-  agent makes several times ircot's model calls (the calls column above);
-  its confirmation run has not been made.
+- The agent's confirmed margin is narrow (the lower end of its interval is
+  under a point), on exact match only, mostly on one of the two thousands, and
+  bought with about 2.7 times ircot's model calls; nothing here compares the
+  two at equal compute. Its development rows were chosen on the folds they
+  are reported on.
 - MuSiQue and 2wiki have no agent runs; 2wiki has no ircot run on its
   confirmation fold.
 
 Author: Yige Li
 
-<!-- files read: hotpot_confirm_decomposition.csv, 2wiki_confirm_decomposition.csv, interventions_hotpot_confirm_paired.csv, interventions_musique_confirm_paired.csv, interventions_2wiki_confirm_paired.csv, agent_dev_hotpot_explore_paired.csv, agent_dev4_both_hotpot_pooled_paired.csv, agent_dev4_vs_ircot_hotpot_pooled_paired.csv, agent_dev4_both_hotpot_explore_losses.csv, agent_dev4_both_hotpot_train_hard_losses.csv, musique_confirm_decomposition.csv, confirm_prereg.csv, interventions_hotpot_confirm_summary.csv, interventions_musique_confirm_summary.csv, interventions_2wiki_confirm_summary.csv, hotpot_stop_audit_summary.csv, musique_stop_audit_summary.csv, hotpot_arms_routed.csv, musique_mac_arms_routed.csv, 2wiki_arms_routed.csv, arms_foldsplit/musique_mac_arms_routed.csv, hybrid_ircot_hotpot_confirm_qa.csv, hybrid_ircot_k20_hotpot_confirm_qa.csv, reader_ctx_hotpot_confirm_paired.csv, orchestrator_mem_hotpot_explore_paired.csv, orchestrator_mem2_hotpot_explore_paired.csv, agent_memory/build_summary2.csv -->
+<!-- files read: hotpot_confirm_decomposition.csv, 2wiki_confirm_decomposition.csv, interventions_hotpot_confirm_paired.csv, interventions_musique_confirm_paired.csv, interventions_2wiki_confirm_paired.csv, agent_dev_hotpot_explore_paired.csv, agent_dev4_both_hotpot_pooled_paired.csv, agent_dev4_vs_ircot_hotpot_pooled_paired.csv, agent_dev4_both_hotpot_explore_losses.csv, agent_dev4_both_hotpot_train_hard_losses.csv, agent_confirm_hotpot_pooled_paired.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm2_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm2_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm2_qa.csv, orchestrator_hotpot_confirm_qa.csv, orchestrator_hotpot_confirm2_qa.csv, agent_confirm_hotpot_confirm_paired.csv, agent_confirm_hotpot_confirm2_paired.csv, agent_confirm_hotpot_confirm_losses.csv, agent_confirm_hotpot_confirm2_losses.csv, musique_confirm_decomposition.csv, confirm_prereg.csv, interventions_hotpot_confirm_summary.csv, interventions_musique_confirm_summary.csv, interventions_2wiki_confirm_summary.csv, hotpot_stop_audit_summary.csv, musique_stop_audit_summary.csv, hotpot_arms_routed.csv, musique_mac_arms_routed.csv, 2wiki_arms_routed.csv, arms_foldsplit/musique_mac_arms_routed.csv, hybrid_ircot_hotpot_confirm_qa.csv, hybrid_ircot_k20_hotpot_confirm_qa.csv, reader_ctx_hotpot_confirm_paired.csv, orchestrator_mem_hotpot_explore_paired.csv, orchestrator_mem2_hotpot_explore_paired.csv, agent_memory/build_summary2.csv -->

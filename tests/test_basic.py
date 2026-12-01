@@ -586,6 +586,23 @@ def test_readme_draft():
         pass
     assert m.table(["a", "b"], [[1, 2]]).splitlines() == ["| a | b |", "|---|---|", "| 1 | 2 |"]
     assert (m.sd("0.0291"), m.ci("-0.0001", "0.056"), m.pv("0.0")) == ("+0.029", "[-0.000, +0.056]", "< 1e-4")
+    # the confirmation's runs are pooled over both folds by id, and an id
+    # in both folds stops the script
+    with tempfile.TemporaryDirectory() as d:
+        rows = {"a_confirm": "id,em\nq1,1.0\nq2,0.0\nq3,1.0\n", "a_confirm2": "id,em\nq4,0.0\n",
+                "b_confirm": "id,em\nq1,0.0\nq2,1.0\nq3,1.0\n", "b_confirm2": "id,em\nq4,1.0\n"}
+        for run, text in rows.items():
+            (Path(d) / f"{run}_qa.csv").write_text(text)
+        R = m.Results(d)
+        assert m.pooled("a") == "a_confirm+a_confirm2"
+        n, lost, won, p = m.exact_p(R, "a", "b")
+        assert (n, lost, won) == (4, 1, 2) and abs(p - 1.0) < 1e-9
+        (Path(d) / "a_confirm2_qa.csv").write_text("id,em\nq1,0.0\n")
+        try:
+            m.pooled_column(R, "a", "em")
+            raise AssertionError("an id in both folds must stop")
+        except SystemExit:
+            pass
 
 
 if __name__ == "__main__":

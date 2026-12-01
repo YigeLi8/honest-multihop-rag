@@ -10,8 +10,11 @@ rewrites the tables instead of leaving copied numbers behind. The prose is
 fixed text; where it states a direction (lower, level, above) it is checked
 against the numbers it sits on and the script stops if one no longer holds.
 
-Nothing here needs the model, and no agent run on a confirmation fold is
-read: the agent section is exploration only until preregistration 3 lands.
+Nothing here needs the model. The agent's confirmation runs are read since
+preregistration 3 landed (1 Dec); its Holm step over P2 and P3 is redone here
+from the per-question files, since the scoring files' p_holm column holds each
+test's raw p (preregistration 3, Deviations). The development rows stay in
+the draft, labelled as chosen on the folds they are measured on.
 """
 import argparse
 import csv
@@ -22,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src.eval.stats import mcnemar, paired_bootstrap  # noqa: E402
+from src.eval.stats import holm, mcnemar, paired_bootstrap  # noqa: E402
 
 DATASETS = ("hotpot", "musique", "2wiki")
 
@@ -311,6 +314,125 @@ def agent_tables(R):
     return paired, losses
 
 
+# The runs of preregistration 3, by its names.
+A4 = "orchestrator_guard_wide_unsup_keepans_thin_hotpot"
+A0 = "orchestrator_hotpot"
+IT = "hybrid_ircot_guard_titles_unsup_hotpot"
+IB6 = "hybrid_ircot_guard_unsup_hotpot"
+IG = "hybrid_ircot_guard_hotpot"
+I = "hybrid_ircot_hotpot"
+CONFIRM_FOLDS = ("confirm", "confirm2")
+
+
+def pooled(run):
+    return "+".join(f"{run}_{f}" for f in CONFIRM_FOLDS)
+
+
+def pooled_column(R, run, col):
+    """One run's per-question column over both confirmation folds."""
+    out = {}
+    for fold in CONFIRM_FOLDS:
+        part = qa_column(R, f"{run}_{fold}_qa.csv", col)
+        check(not set(part) & set(out), f"{run}: the two confirmation folds share no id")
+        out.update(part)
+    return out
+
+
+def exact_p(R, base, arm):
+    """Exact McNemar p of arm against base on EM, pooled over both folds,
+    with the lost / won counts it rests on."""
+    xa, xb = pooled_column(R, base, "em"), pooled_column(R, arm, "em")
+    check(set(xa) == set(xb), f"{base} and {arm} answer the same ids")
+    ids = sorted(xa)
+    lost, won, p = mcnemar([int(xa[i]) for i in ids], [int(xb[i]) for i in ids])
+    return len(ids), lost, won, p
+
+
+def calls(r):
+    return f"{float(r['gen_calls_base']):.1f} -> {float(r['gen_calls_arm']):.1f}"
+
+
+def agent_confirm_tables(R):
+    """Preregistration 3: the three tests, P1 by fold and by question type,
+    the descriptive rows, and where the wrong answers are."""
+    name = "agent_confirm_hotpot_pooled_paired.csv"
+    tests = (("P1", "round 4 agent vs ircot G+titles+B6 (IT)", IT, A4),
+             ("P2", "round 4 agent vs ircot G+B6, its answer step (IB6)", IB6, A4),
+             ("P3", "round 4 agent vs the 4 Nov agent (A0)", A0, A4))
+    got = {}
+    for key, what, base, arm in tests:
+        r = R.row(name, base=pooled(base), arm=pooled(arm))
+        n, lost, won, p = exact_p(R, base, arm)
+        check((n, lost, won) == (int(r["n"]), int(r["lost"]), int(r["won"])),
+              f"{key}: the per-question files give the scoring file's n and lost / won")
+        check(abs(p - float(r["p"])) < 1e-3, f"{key}: the exact p matches the scoring file")
+        got[key] = (what, r, p)
+    adj = dict(zip(("P2", "P3"), holm([got["P2"][2], got["P3"][2]])))
+    rows = []
+    for key in ("P1", "P2", "P3"):
+        what, r, p = got[key]
+        pval = f"p {pv(p)}" if key == "P1" else f"Holm p {pv(adj[key])}"
+        rows.append([key, what, r["n"], f"{f3(r['em_base'])} -> {f3(r['em_arm'])}",
+                     f"{sd(r['d_em'])} {ci(r['d_em_lo'], r['d_em_hi'])}", f"{r['lost']} / {r['won']}", pval,
+                     f"{sd(r['d_f1'])} {ci(r['d_f1_lo'], r['d_f1_hi'])}", calls(r)])
+    p1 = got["P1"][1]
+    check(float(p1["d_em_lo"]) > 0 and got["P1"][2] < 0.05, "P1 passes: the CI excludes 0 and p < 0.05")
+    check(all(float(got[k][1]["d_em_lo"]) > 0 and adj[k] < 0.05 for k in ("P2", "P3")),
+          "P2 and P3 pass under Holm")
+    check(float(p1["d_f1_lo"]) <= 0 <= float(p1["d_f1_hi"]), "P1 on F1 does not separate")
+    check(float(p1["d_em_lo"]) < 0.01, "P1's interval starts under a point")
+    p2 = got["P2"][1]
+    check(0.55 < 1 - float(p1["d_em"]) / float(p2["d_em"]) < 0.75,
+          "about two thirds of P2's lead is the gap between IB6 and IT")
+    check(2.5 < float(p1["gen_calls_arm"]) / float(p1["gen_calls_base"]) < 3.0,
+          "the agent makes about 2.7 times ircot's calls")
+    primary = table(["test", "comparison", "n", "EM", "diff [95% CI]", "lost / won", "p", "F1 diff [95% CI]",
+                     "calls"], rows)
+
+    # P1 apart: each thousand, and bridge against comparison
+    srows = []
+    for fold in CONFIRM_FOLDS:
+        fname = f"agent_confirm_hotpot_{fold}_paired.csv"
+        r = R.row(fname, base=f"{IT}_{fold}", arm=f"{A4}_{fold}")
+        srows.append([f"hotpot_{fold}", r["n"], f"{f3(r['em_base'])} -> {f3(r['em_arm'])}",
+                      f"{sd(r['d_em'])} {ci(r['d_em_lo'], r['d_em_hi'])}", f"{r['lost']} / {r['won']}",
+                      pv(r["p"]), f"`{fname}`"])
+    first = R.row("agent_confirm_hotpot_confirm_paired.csv", base=f"{IT}_confirm", arm=f"{A4}_confirm")
+    second = R.row("agent_confirm_hotpot_confirm2_paired.csv", base=f"{IT}_confirm2", arm=f"{A4}_confirm2")
+    check(float(first["d_em_lo"]) > 0 and float(second["d_em_lo"]) <= 0 <= float(second["d_em_hi"]),
+          "P1 clears zero on hotpot_confirm and not on hotpot_confirm2")
+    for qt in ("bridge", "comparison"):
+        srows.append([f"{qt} questions, both", p1[f"n_{qt}"], "",
+                      f"{sd(p1[f'd_em_{qt}'])} {ci(p1[f'd_em_{qt}_lo'], p1[f'd_em_{qt}_hi'])}", "",
+                      pv(p1[f"p_{qt}"]), f"`{name}`"])
+    check(float(p1["d_em_bridge_lo"]) > 0 >= float(p1["d_em_comparison_lo"]),
+          "P1 is on bridge questions; comparison does not separate")
+    split = table(["P1, part", "n", "EM", "diff [95% CI]", "lost / won", "p", "file"], srows)
+
+    drows = []
+    for what, base, arm in (("4 Nov agent vs ircot as first run (A0 vs I)", I, A0),
+                            ("ircot: titles and B6 vs the guard alone (IT vs IG)", IG, IT),
+                            ("ircot: B6 alone vs the guard alone (IB6 vs IG)", IG, IB6)):
+        r = R.row(name, base=pooled(base), arm=pooled(arm))
+        drows.append([what, r["n"], f"{f3(r['em_base'])} -> {f3(r['em_arm'])}",
+                      f"{sd(r['d_em'])} {ci(r['d_em_lo'], r['d_em_hi'])}", f"{r['lost']} / {r['won']}",
+                      pv(r["p"]), calls(r)])
+    desc = table(["descriptive, both folds", "n", "EM", "diff [95% CI]", "lost / won", "p", "calls"], drows)
+
+    lrows = []
+    for fold in CONFIRM_FOLDS:
+        fname = f"agent_confirm_hotpot_{fold}_losses.csv"
+        for who, run in (("round 4 agent", A4), ("4 Nov agent", A0)):
+            r = R.row(fname, run=f"{run}_{fold}")
+            parts = [int(r[c]) for c in ("in_context", "dropped", "not_retrieved", "yesno_gold")]
+            check(sum(parts) == int(r["wrong"]), f"{fname}: the places add up to the wrong answers")
+            lrows.append([f"hotpot_{fold}", who, r["n"], f3(r["em"]), r["wrong"], *parts, r["reply_yesno"],
+                          f"{float(r['gen_calls']):.1f}", f"`{fname}`"])
+    losses = table(["fold", "run", "n", "EM", "wrong", "string read", "retrieved, not kept", "never retrieved",
+                    "yes/no gold", "yes/no reply, span gold", "calls", "file"], lrows)
+    return primary, split, desc, losses
+
+
 def plots(R):
     want = ["hybrid_ircot_hotpot_confirm_2x2.png", "bm25_hotpot_confirm_2x2.png",
             "hotpot_confirm_decomposition.png", "hybrid_ircot_hotpot_confirm_per_hop.png",
@@ -334,9 +456,9 @@ MuSiQue, 2WikiMultihopQA), not an open corpus; one generator,
 Qwen2.5-7B-Instruct at 4 bits through MLX; every run on one Apple M5 Pro.
 Every difference below is paired on identical question ids (exact McNemar and
 a paired bootstrap, Holm across the primary tests). The confirmation folds
-(n=1000 per dataset) were read once, under criteria written first
-(`docs/preregistration.md`, `docs/preregistration_2.md`). Nothing here is a
-new method.
+(n=1000 per dataset, 2000 for the agent on hotpot) were read once, under
+criteria written first (`docs/preregistration.md`, `docs/preregistration_2.md`,
+`docs/preregistration_3.md`). Nothing here is a new method.
 
 ## The cell, on the confirmation folds
 
@@ -417,19 +539,45 @@ own; the row above is the answer-level side, read from the two runs. The
 memory runs on the agent (gates 4 and 5) are exploration only: the
 confirmation run was not made for a version that is level on exploration.
 
-## The agent (exploration only)
+## The agent
 
 A main agent that plans lookups and hands each to a subagent that searches,
 keeps sentences and answers; the final read is over the kept sentences. It
-has been changed one measured step at a time against a matched control
-(`docs/plan.md`, Stage 6b). Every number in this section was chosen on the
-folds it is measured on (hotpot explore, positions 0-499 of dev, and
-train_hard); none is a result until the confirmation run in preregistration 3.
+was changed one measured step at a time against a matched control on the
+development folds (`docs/plan.md`, Stage 6b), frozen after four rounds, and
+read once on 2000 held-out hotpot questions: hotpot_confirm and the next
+thousand dev questions, hotpot_confirm2 (`docs/preregistration_3.md`). P1 is
+the one primary test at 0.05; P2 and P3 are Holm-corrected over the two.
+
+On the confirmation folds (`results/agent_confirm_hotpot_pooled_paired.csv`,
+with the exact p recomputed from the runs' `_qa.csv` files):
+
+{agent_confirm}
+
+P1, apart:
+
+{agent_split}
+
+The agent answers more questions exactly right than the ircot chosen for it,
+by a narrow margin, at about 2.7 times the model calls. The margin is exact
+match only (F1 does not separate), it is on bridge questions, and it is
+mostly the first thousand: on hotpot_confirm2 alone the two are level. Of its
+lead over ircot with the same answer step (P2), about two thirds is what
+paragraph titles in ircot's read close (P1). Not shown: a gain at equal
+compute, on comparison questions, beyond hotpot, or with another reader.
+
+{agent_desc}
+
+Where the wrong answers are, by where the gold string was (an exact
+per-sentence string test, so "read" is a lower bound):
+
+{agent_confirm_losses}
+
+How it was chosen (development folds: hotpot explore, positions 0-499 of
+dev, and train_hard; every number here was chosen on the folds it is
+measured on, so these are not results):
 
 {agent_paired}
-
-Where the round 4 agent's wrong answers are, by where the gold string was
-(an exact per-sentence string test, so "read" is a lower bound):
 
 {agent_losses}
 
@@ -478,9 +626,11 @@ results only.
   report F1 and containment beside EM.
 - The memory gates are negative results for the memories as built, on one
   model; they do not show that no memory could help.
-- The agent numbers are chosen on the folds they are reported on, and the
-  agent makes several times ircot's model calls (the calls column above);
-  its confirmation run has not been made.
+- The agent's confirmed margin is narrow (the lower end of its interval is
+  under a point), on exact match only, mostly on one of the two thousands, and
+  bought with about 2.7 times ircot's model calls; nothing here compares the
+  two at equal compute. Its development rows were chosen on the folds they
+  are reported on.
 - MuSiQue and 2wiki have no agent runs; 2wiki has no ircot run on its
   confirmation fold.
 
@@ -516,9 +666,12 @@ def main():
     R = Results(args.results)
     prose_checks(R)
     agent_paired, agent_losses = agent_tables(R)
+    agent_confirm, agent_split, agent_desc, agent_confirm_losses = agent_confirm_tables(R)
     page = TEMPLATE.format(confirm=confirm_tables(R), prereg=prereg_table(R),
                            decomposition=decomposition_table(R), interventions=interventions_table(R),
                            stop=stop_table(R), stop_note=stop_note(R), gates=gates_table(R), agent_paired=agent_paired,
+                           agent_confirm=agent_confirm, agent_split=agent_split, agent_desc=agent_desc,
+                           agent_confirm_losses=agent_confirm_losses,
                            agent_losses=agent_losses, plots=plots(R), used="")
     page = page.replace("<!-- files read:  -->", "<!-- files read: " + ", ".join(R.used) + " -->")
     Path(args.out).write_text(page)
