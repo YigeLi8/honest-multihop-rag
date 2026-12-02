@@ -3354,3 +3354,23 @@ names and asks only the first hop.
       five tables came out byte-identical. The manifest is not rebuilt: the
       60 files are in no row until the next recorded pass (`agent_losses`
       has no by-name rule, so its tables need to be observed).
+      2 Dec, the recorded pass for preregistration 3 (`run_all.sh --only
+      data,analyses --record`, 19 minutes on linux). The folds come out
+      byte-identical, `hotpot_confirm2` included, and every table of the
+      analyses stage is byte-identical to the committed one, the five
+      `agent_confirm_hotpot_*` tables among them; the four decomposition
+      plots differ in bytes only, as before, and stay the committed ones.
+      Manifest (`--keep-observed`): 622 committed files, 61 more than on 30
+      Nov and none of the earlier rows dropped. The 61 are the five
+      `agent_confirm` tables and `folds/hotpot_confirm2.txt` observed, and
+      the 55 files of the eleven confirmation runs (qa, trace, per-hop json
+      and both plots each) by name under the agents stage: 272 rows
+      observed, 417 by name, 47 written by no command (unchanged). The
+      notebook has the confirmation as section 5: P1 to P3 recomputed from
+      the eight `_qa.csv` files on the 2000 paired ids (lost and won, EM
+      difference and the exact two-sided p asserted equal to
+      `agent_confirm_hotpot_pooled_paired.csv`; the interval is read from
+      that file, it is a bootstrap), Holm over P2 and P3 done in the
+      notebook, P1 by fold (`hotpot_confirm` +0.035 [+0.010, +0.062], 70 /
+      105; `hotpot_confirm2` +0.009 [-0.020, +0.038], 100 / 109) and both
+      agents' losses on each fold. Section 4 stays marked exploration only.
