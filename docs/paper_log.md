@@ -3,6 +3,55 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-02
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 725 distinct ids,
+replacements not read; none already logged); every title screened, 11
+abstracts read, one body.
+
+- 2026, Select Sentences, Not Reasoning Chains: Efficient Evidence
+  Completion via Selective Feedback Retrieval (arXiv 2612.02064). A second
+  search with no generation: a distilled TinyBERT scores the sentences of
+  the top 16 first-pass documents, the top 3 are encoded with the question
+  and nudge the query vector, and 20 more documents are fetched. On hotpot
+  (a 509k-document corpus, not the distractor pools) all supporting
+  documents are in the top 70 for 87.3% against 76.4% one-pass, and above
+  Search-R1 capped at two rounds (84.6%), at 42 ms a query. The selector is
+  trained on probes labelled by whether question plus sentence retrieves a
+  missing gold document. No reader and no answer metric; the authors say
+  it cannot chain two missing hops. For this work: it is the agent's
+  second search done without the model, and "what the second search asks"
+  (the never-retrieved item of Stage 6b's Next, 20 Nov) has a cheap
+  control in it: one sentence-fed query vector against the lookup's own
+  rewritten query, on the same questions. Its completeness is a retrieval
+  number at k=70, so it says nothing about whether the found paragraph
+  would be kept or read; the dropped and read losses here are exactly that
+  gap. Cite beside IRCoT as the model-free form of feedback retrieval.
+- 2026, Knowing Where Is Not Enough: Evaluating Multimodal Evidence
+  Acquisition in Search Agents (arXiv 2612.02456). 802 tasks on 145 sites,
+  each with a start URL and a boundary, so that finding the source is
+  held fixed and only acquisition within it is scored; trajectories show
+  agents reaching the right resource and not inspecting the view that
+  answers. For this work: the same split as agent_losses' "dropped"
+  (retrieved by some search and not kept) against "never retrieved", on
+  web pages instead of a distractor pool, and the same conclusion that
+  selection after discovery is where answers go. Cite for the dropped
+  category; it has no matched control for a change.
+- 2026, Benchmarking Continual Learning in Orchestration Agents (arXiv
+  2612.00604). 128 repeated cross-service requests in eight workflow
+  families, with service policies changed partway. Memory over the agent's
+  own past requests (in-context and external) closes at most 30% of the
+  gap from the memoryless agent to maximum reward; a privileged control
+  that is handed the most relevant past success closes more than half;
+  after a policy change even that control drops and does not recover. For
+  this work: their privileged control is the memory study's best-arm
+  ceiling (Stage 1b: hotpot oracle 0.735 against hybrid 0.634, routing
+  learned from the arms log reaching 0.632-0.638), and the gap they find
+  between the oracle and the agent's own selection is the gap the five
+  closed gates did not close. Cite with the negative results as agreement
+  on where memory fails: choosing from one's own history, not using a
+  record that is handed over.
+
 ## 2026-12-01
 
 New and cross listings read (cs.IR 37, cs.CL 220, cs.AI 600 entries,
