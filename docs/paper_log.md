@@ -3,6 +3,40 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-03
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 305 distinct ids,
+replacements not read; none already logged); every title screened, 10
+abstracts read, two bodies. LEAN (2612.03679, a separate compressor over
+an open Wikipedia corpus) and E2SG (2612.02997, experience guidance built
+and scored on the same math problems) read and left out.
+
+- 2026, What Survives Preregistered Testing in Multi-Agent Handoffs?
+  (arXiv 2612.04274). An orchestrator splits a request with conditional
+  requirements across parallel subagents and a merger joins their parts,
+  scored exactly with no judge. Crossed: subagents see the whole request
+  or a brief, hand back summaries or structured records, and the merger
+  rereads the request or not. Seven preregistered layers, over 8,000
+  workflows, nine models. Rereading at merge helped Qwen3-8B on the
+  original tasks (+5.6 points, Holm p 0.028) and not on fresh ones (+2.4,
+  p 0.44); visibility and handoff-form effects varied across the three
+  task sets (I^2 86% and 87%). A single agent reading the whole request
+  was the cheapest design for every model, under a fifth of any parallel
+  design's cost with GPT-6.1. For this work: their single context is the
+  single agent here, and the confirmation states the main agent's +0.022
+  over ircot at 2.7 times the calls and leaves equal compute out. Their
+  quality and cost frontier (an arm is dominated when another is both
+  better and cheaper) is the form that sentence should take: ircot, the
+  single agent and the main agent on one plot of EM against calls per
+  question. The merger reread is what B1 and B5 varied here (what the
+  final read is given), and their gain chosen on the original tasks and
+  gone on fresh ones is the same caution as P1 being mostly the first
+  thousand. What it does not show: retrieval, QA, or lookups whose answers
+  fill later ones; their fan-out is parallel, so error carried down a
+  chain of sub-questions is outside it. Cite in the confirmation's cost
+  statement, as the case that a decomposing agent has to beat a single
+  context on quality and cost together.
+
 ## 2026-12-02
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 725 distinct ids,
