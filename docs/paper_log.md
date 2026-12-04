@@ -3,6 +3,47 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-04
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 367 distinct ids,
+replacements not read; none already logged); every title screened, 18
+abstracts read, three bodies. MESH (2612.05915, a checklist agent that
+searches until every missing item is supported, on a pool built from the
+first 500 hotpot dev distractor sets with a frontier model; the checklist
+and its stop rule are never ablated, and its EM 0.64 against 0.62 for
+LLM-Wiki is unpaired with no intervals) and EDGAR (2612.05065, rollback
+after early errors with a trained controller, on WebShop, ALFWorld, GAIA
+and FRAMES) read and left out.
+
+- 2026, Learning to Learn Experiential Knowledge (arXiv 2612.06319). A
+  notebook model rewrites a persistent free-text notebook after each task,
+  and a separate, frozen task model reads it, so the writer can be changed
+  with the reader fixed. Streams of 40 tasks from AppWorld, ALFWorld and
+  MiniGrid, each from an empty notebook, Qwen3.5-9B as the task model. On
+  AppWorld held out (Test-Normal / Test-Challenge) the task model scores
+  1.0 / 0.2 with no notebook, 3.2 / 0.0 when the base 9B writes it, and
+  36.5 / 23.0 when a frontier model writes it; the 9B writer after SFT and
+  then RL (each update credited with the later tasks it can influence)
+  reaches 34.0 / 25.8, and average held-out success goes from 33.6 to
+  53.8. AWM, ReasoningBank and ACE on the untrained 9B stay near zero on
+  AppWorld; on ALFWorld the untrained harnesses do help (50.7 without
+  memory, 62.8 to 68.8 with one). Means over the first 10 streams per
+  split, no intervals; the credit ablation on two seeds. For this work: in
+  all five closed gates the same 7B model wrote the memory and read it,
+  so a null there cannot tell a store written badly from one written well
+  and not used. Swapping only the writer separates the two, and on AppWorld
+  nearly all of the failure is in the writing. The gates' write-up should
+  say which role each gate tested and not read the nulls as "memory does
+  not help a 7B reader". If a memory question is ever reopened, the first
+  control is notes written by a stronger model and read by the same 7B, as
+  a ceiling and not a deployable arm. Nothing in Stage 6b changes. What it
+  does not show: QA, retrieval, or distractor evidence; its tasks give
+  feedback on every task within one environment, and its gain comes from
+  training the writer, which is outside a one-model, no-training setup.
+  Cite in the memory gates' write-up beside 2611.26361 and 2611.11342, as
+  the writer-swap evidence that a small model's own memory fails at the
+  writing step.
+
 ## 2026-12-03
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 305 distinct ids,
