@@ -3646,6 +3646,65 @@ def test_keep_answer_sentence_and_thin_notebook():
     assert res.notebook == ["Film::0"] and res.stop_reason == "subs=2+fallback"
 
 
+def test_agent_heldout():
+    from src.eval import agent_heldout as ah
+
+    q = "Where was the director of Film X born?"
+    texts = {"Ann::0": "Ann directed Film X.", "Ann::1": "She was born in Paris.",
+             "Bob::0": "Bob was born in Rome."}
+
+    def trace(plan, subs, notebook, retrieved=("Ann::0", "Ann::1", "Bob::0")):
+        steps = [{"role": "planner", "question": q, "plan": plan, "reply": ""}]
+        for k, (a, ans) in enumerate(subs):
+            steps.append({"role": "subagent", "sub": k, "sub_question": a, "planned": plan[k],
+                          "sub_answer": ans, "kept": []})
+        return {"id": "x", "hops": [{"hop": 0, "query": "q", "retrieved": list(retrieved)}],
+                "steps": steps, "notebook": notebook, "guards": [], "stop_reason": "subs=1"}
+
+    chain = ["Who directed Film X?", "Where was #1 born?"]
+    traces = {
+        # right, chain, the last lookup's answer
+        "q1": trace(chain, [("Who directed Film X?", "Ann"), ("Where was Ann born?", "Paris")],
+                    ["Ann::0", "Ann::1"]),
+        # wrong with the string read: the bridge entity while the last lookup had the gold
+        "q2": trace(chain, [("Who directed Film X?", "Ann"), ("Where was Ann born?", "Paris")],
+                    ["Ann::0", "Ann::1"]),
+        # wrong, dropped, a bridge question planned as one lookup
+        "q3": trace([q], [(q, "Rome")], ["Bob::0"]),
+        # wrong, never retrieved
+        "q4": trace([q], [(q, "Rome")], ["Bob::0"], retrieved=("Bob::0",)),
+    }
+    rows = {"q1": {"qtype": "bridge", "em": "1.0", "answer_pred": "Paris"},
+            "q2": {"qtype": "bridge", "em": "0.0", "answer_pred": "Ann"},
+            "q3": {"qtype": "bridge", "em": "0.0", "answer_pred": "Rome"},
+            "q4": {"qtype": "bridge", "em": "0.0", "answer_pred": "Rome"}}
+    gold = {i: (["Paris"], texts) for i in rows}
+    titles = {i: {"Ann"} for i in rows}
+    f = ah.facts(rows, traces, gold, titles, {i: q for i in rows})
+    assert [f[i]["place"] for i in rows] == [None, "in_context", "dropped", "not_retrieved"]
+    assert f["q2"]["kind"] == "bridge_entity" and f["q2"]["sub_gold"]
+    assert f["q3"]["break"] == "no_chain" and f["q4"]["break"] is None
+    assert [f[i]["shape"] for i in rows] == ["chain", "chain", "one", "one"]
+    assert [f[i]["source"] for i in rows] == ["last", "earlier", "last", "last"]
+    c = {(s, it): (k, n) for s, it, _, k, n in ah.counts(f)}
+    assert c[("all", "em")] == (1, 4) and c[("place", "dropped")] == (1, 3)
+    assert c[("read", "bridge_entity")] == (1, 1) and c[("read", "stop_short")] == (1, 1)
+    assert c[("read", "not_credited")] == (0, 1) and c[("break", "no_chain")] == (1, 1)
+    assert c[("shape", "chain")] == (1, 2) and c[("shape", "one")] == (0, 2)
+    assert c[("source", "last")] == (1, 3) and c[("lookup", "sub_gold")] == (1, 3)
+
+    # shares: the held-out groups pooled against the first, Newcombe interval
+    g1 = [("all", "em", "all questions", 50, 100), ("place", "dropped", "wrong", 0, 0)]
+    g2 = [("all", "em", "all questions", 30, 100), ("place", "dropped", "wrong", 2, 10)]
+    g3 = [("all", "em", "all questions", 40, 100), ("place", "dropped", "wrong", 3, 10)]
+    t = ah.shares([("explore", g1), ("confirm", g2), ("confirm2", g3)], ["confirm", "confirm2"])
+    assert t[0]["heldout_k"] == 70 and t[0]["heldout_n"] == 200 and t[0]["diff"] == -0.15
+    assert t[0]["diff_lo"] < -0.15 < t[0]["diff_hi"] < 0
+    assert t[1]["explore_share"] == "" and t[1]["diff"] == "" and t[1]["heldout_share"] == 0.25
+    d, lo, hi = ah.newcombe(5, 10, 5, 10)
+    assert d == 0 and lo < 0 < hi and abs(lo + hi) < 1e-9
+
+
 if __name__ == "__main__":
     test_feature_schema()
     test_feature_schema_is_pinned()
@@ -3694,6 +3753,7 @@ if __name__ == "__main__":
     test_agent_plans()
     test_agent_moves()
     test_agent_echoes()
+    test_agent_heldout()
     test_experience_memory()
     test_memory_in_the_loop()
     test_memory_v2()

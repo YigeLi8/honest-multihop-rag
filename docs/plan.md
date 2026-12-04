@@ -2976,6 +2976,83 @@ question again (23 Nov). The restate test is wording only and sees
 neither a paraphrased question nor a lookup that copies the question's
 names and asks only the first hop.
 
+4 Dec, the explore counts on held-out questions. Every count above was read
+on the fold the Stage 6b changes were chosen on. Preregistration 3 has
+landed, so the frozen agent's traces on hotpot_confirm and hotpot_confirm2
+(2000 questions, 894 wrong) are fresh questions for the same counts.
+`python -m src.eval.agent_heldout --out agent_heldout_hotpot --group
+explore=... --group confirm=... --group confirm2=... --heldout confirm
+confirm2` (the call is in `scripts/run_all.sh`) writes
+`results/agent_heldout_hotpot_shares.csv` (`test_agent_heldout`): each count
+with its Wilson interval on each fold, then the two held-out folds pooled
+against explore, with a Newcombe interval (different questions, so not
+paired). `agent_plans` on the pooled held-out run against the 4 Nov agent
+writes `results/agent_plans_hotpot_heldout_{shape,source,restate}.csv`; the
+plans are the same in both agents on all 2000 questions. The explore column
+reproduces the 20 to 25 Nov numbers exactly.
+
+- Where the wrong answers are (share of wrong, explore against held out):
+  read 149/212 0.703 against 622/894 0.696, dropped 0.151 against 0.168,
+  never retrieved 0.132 against 0.114. Some lookup came back with the gold
+  on 0.127 against 0.125 of the wrong answers. No difference is outside
+  its interval.
+- The read with the string there (share of those wrong): the gold under
+  another form or a span of it (`not_credited`) 72/149 0.483 against
+  289/622 0.465, difference -0.019 [-0.107, +0.070]; the other compared
+  thing 0.087 against 0.071; a gold paragraph's title 0.107 against 0.088,
+  of which with some lookup right (`stop_short`) 6 against 13 (0.040 against
+  0.021); another entity in the gold's sentence 0.107 against 0.109, in
+  another sentence read 0.134 against 0.138. The one count outside its
+  interval is a reply in no retrieved sentence (`nowhere`): 2 against 44,
+  +0.057 [+0.019, +0.082]. All 44 are final reads the B6 guard sent to a
+  second read as unsupported, and on 32 the second read gave the same
+  reply. The guard runs on the final read about as often (46 of 500
+  against 162 of 2000) and repeats the reply about as often (16 against
+  69); on explore the repeated replies fell into other kinds (1 nowhere),
+  held out 32 of 69 are nowhere. I read 16 of the 44: about half are the
+  gold or its neighbour in a form the text does not write ("4" for four,
+  "Australia" for Australian, "United States" for American, "15" for 15th
+  consecutive), the rest plain misses ("88" for 87, "Canadian" for
+  American, "Hindu" for Hindi).
+- The dropped ones by first break (of the dropped): no chain 15/32 0.47
+  against 73/150 0.49, off path 0.28 against 0.25, intact 0.25 against
+  0.25; the cap of three 0 against 2, a non-answer pasted on 0 against 0,
+  a last non-answer 0 against 1. The chain failures the Next item names
+  are 3 of 150 held out.
+- The plan's shape, bridge questions, EM: one lookup 72/127 0.567 against
+  235/504 0.466, -0.101 [-0.194, -0.003]; parallel 0.510 against 0.537
+  (389); chain 0.554 against 0.578 (695). On explore one-lookup plans were
+  the highest of the three; held out they are the lowest, 0.112 below
+  chains. Against the 4 Nov agent on the same plans (`_shape.csv`) rounds
+  1 to 4 moved one lookup +0.038 (27 won / 8 lost), parallel +0.033 (21 /
+  8), chain +0.055 (45 / 7). Of the 99 bridge answers never retrieved held
+  out, 70 are on one-lookup plans (504 of the 1588 bridge questions; 12 of
+  28 on explore). One-lookup plans that restate the question are 0.488
+  (n 326) against 0.427 (n 178) for those that do not, the other way round
+  from explore (0.544 against 0.604).
+- Whose answer the bridge reply repeats: the last lookup's 0.657 against
+  0.638 (870), an earlier one's 0.623 against 0.534 (204), none 0.351
+  against 0.358 (509).
+
+What this suggests, not decided here: on 2000 fresh questions the explore
+picture of the wrong answers holds in nearly every count: about two thirds
+read with the string there, about half of those the gold under another
+form, the chain failures named in Next a handful, the final reply from no
+lookup the weak one. Two counts do not hold. Final replies written
+in no retrieved sentence are 44 held out against 2 on explore, all of them
+replies the B6 guard flagged; on 32 its second read repeated the first, so
+the guard neither made nor mended them, and about half of the ones read
+are the gold or its neighbour in a form the text does not write. Explore
+(1 such repeat in 500) did not show this. And one-lookup bridge plans, which 16 and 25
+Nov found no worse than chains, are 0.112 below them held out, with most of
+the never-retrieved answers. That reopens the plan item, with the 25 Nov
+caveat intact: the model chooses the shape on different questions, so the
+gap is not what a chain would have done on them. Both counts are on the
+folds preregistration 3 has spent, so a change chosen from them would need
+questions in no run yet for its own confirmation (hotpot dev beyond
+position 2499, or train), and the 0.112 is one of 33 counts read here, so
+some difference this size was to be expected by chance.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

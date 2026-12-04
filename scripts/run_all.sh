@@ -439,6 +439,13 @@ if stage analyses cpu; then
       --runs orchestrator$E orchestrator_notes$E orchestrator_guard$E orchestrator_notes_guard$E \
       orchestrator_guard_wide_unsup_keepans_thin$E \
       --compare orchestrator$E=orchestrator_notes$E --compare orchestrator_guard$E=orchestrator_notes_guard$E
+  # From the traces, held out (after preregistration 3): the explore counts
+  # on the two confirmation folds
+  $PY -m src.eval.agent_heldout --results "$RES" --out agent_heldout_hotpot \
+      --group explore=$KT$E --group confirm=${KT}_hotpot_confirm --group confirm2=${KT}_hotpot_confirm2 \
+      --heldout confirm confirm2
+  $PY -m src.eval.agent_plans --results "$RES" --run ${KT}_hotpot_confirm+${KT}_hotpot_confirm2 \
+      --base orchestrator_hotpot_confirm+orchestrator_hotpot_confirm2 --out agent_plans_hotpot_heldout
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py
