@@ -3512,3 +3512,12 @@ from them is chosen there and needs fresh questions for its confirmation.
       notebook, P1 by fold (`hotpot_confirm` +0.035 [+0.010, +0.062], 70 /
       105; `hotpot_confirm2` +0.009 [-0.020, +0.038], 100 / 109) and both
       agents' losses on each fold. Section 4 stays marked exploration only.
+      5 Dec, the recorded pass for the held-out trace tables of 4 and 5 Dec
+      (`run_all.sh --only data,analyses --record`, 15 minutes on linux).
+      The folds and every table of the analyses stage come out
+      byte-identical, the four decomposition plots in bytes only, as
+      before. Manifest (`--keep-observed`): 630 committed files, 8 more
+      than on 2 Dec, all observed (`agent_heldout_hotpot_shares.csv`, the
+      three `agent_plans_hotpot_heldout_*`, the four new `agent_misses`
+      tables); the explore `agent_misses` rows now carry `--shape`. 280
+      rows observed, 417 by name, 47 written by no command (unchanged).
