@@ -3053,6 +3053,67 @@ questions in no run yet for its own confirmation (hotpot dev beyond
 position 2499, or train), and the 0.112 is one of 33 counts read here, so
 some difference this size was to be expected by chance.
 
+5 Dec, the never-retrieved answers by plan shape, explore and held out
+(the plan and never-retrieved items of Next, on the gap 4 Dec reopened).
+`python -m src.eval.agent_misses --run ... --shape` also writes
+`results/agent_misses_hotpot_{explore,heldout}_shape.csv` (`shape_rows`,
+`test_agent_misses`), bridge questions by plan shape, the held-out one on
+hotpot_confirm+hotpot_confirm2 pooled; the call for each is in
+`scripts/run_all.sh`. The explore `_never` and `_restate` tables come out
+byte-identical, and `agent_misses_hotpot_heldout_never.csv` is the 20 Nov
+table on the 2000 held-out questions. The MISS kinds and NAMED are 20 Nov's
+(title words, so rough). Shares and the Newcombe intervals below are mine,
+from the table's counts.
+
+- Where the one-lookup gap sits. Held out, bridge answers never retrieved
+  are 70 of 504 one-lookup plans (0.139) against 14 of 695 chains (0.020),
+  chains -0.119 [-0.153, -0.088]; every other wrong answer is 199 of 504
+  (0.395) against 279 of 695 (0.401), +0.007 [-0.050, +0.062]. So the
+  0.112 EM gap of 4 Dec is the never-retrieved answers, all of it, and
+  outside them the two shapes lose about as often. Parallel plans: 15 of
+  389 never retrieved. On explore the same split is 12 of 127 against 8 of
+  175 (-0.049 [-0.116, +0.009]) and 43 against 70 for the rest (0.339
+  against 0.400), which is why explore saw no gap.
+- What the 70 are: 32 para_unseen (the paragraph with the answer has no
+  sentence retrieved), 32 para_partly, 5 a title, 1 in no pool sentence.
+  Chains held out have no para_unseen at all (12 partly, 2 not in pool);
+  on explore one-lookup plans had 4 unseen of 12. In all 64 located
+  one-lookup misses the other gold paragraph was retrieved, so the first
+  hop was found every time.
+- Whether anything asked for the answer's paragraph (its title first
+  named, one-lookup, 64): never 40, in a lookup's answer only 15, in a
+  search query 7, in the question 2, in the planned lookup 0. A second
+  search was made on 57 of the 64 and named the answer paragraph on 8.
+  For chains (12 located) the planned lookup names it on 8 and nothing
+  ever names it on 3. 34 of the 64 lone lookups restate the question (the
+  0.8 test).
+- Read by hand, 10 of the 64 at random (seed 5): the first hop found and
+  the second never searched, 2 (the BAFTA 2009 host, where the lookup came
+  back "The British Academy Hall in London"; Thoughts of Machiavelli, where
+  Leo Strauss was found and his birthplace never asked); the first hop
+  answered with the wrong entity and searched on from it, 2 (Larry
+  Siemering for Rosey Grier, Larry Kelley for Magic Johnson); a lookup
+  that copies the question and searches stay on its first entity, 4
+  (Dread Pirate Roberts answered "He", Favre-Leuba, the Maryland brewery,
+  Blues Traveler's trademark); a lookup answered "She" and a final reply
+  from elsewhere (La Heredera); and the gold's longer form, England for
+  North West England.
+
+What this suggests, not decided here: held out, the one-lookup plans lose
+on retrieval and on nothing else, and the retrieval they miss is the
+second hop's paragraph, which no lookup asked for in 55 of 64 (never named,
+or named only in a lookup's answer, as a chain would have pasted it on). A
+change that gave a one-lookup bridge plan a lookup for the entity its
+answer names would aim at about 70 of 2000 held-out questions (55 by the
+naming test), with the 235 right answers of the held-out one-lookup plans
+(72 on explore) to keep, most of them the lone lookup answering the whole
+question (25 Nov). Two things the count cannot show: what a chain
+would have done on these same questions (the model picks the shape on
+different questions, and the one-lookup ones may be those whose second hop
+is harder to state), and why explore had a third of the rate (12 of 127).
+These are counts on the folds preregistration 3 spent, so a change chosen
+from them is chosen there and needs fresh questions for its confirmation.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

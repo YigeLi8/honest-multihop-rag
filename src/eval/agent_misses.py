@@ -6,7 +6,7 @@ the traces).
         --run orchestrator_guard_wide_unsup_keepans_thin_hotpot_explore \
         --out agent_misses_hotpot_explore
 
-Writes two tables:
+Writes two tables (three with --shape):
 
   results/<out>_never.csv    the wrong answers whose gold string is in no
                              retrieved sentence (agent_losses.place_of says
@@ -18,6 +18,10 @@ Writes two tables:
                              split by whether some planned lookup restates the
                              question (restates, below), with EM and the
                              wrong answers by place
+  results/<out>_shape.csv    (--shape) bridge questions by plan shape: the
+                             never retrieved by MISS kind, where the answer
+                             paragraph was named, and whether a second search
+                             was made and named it (shape_rows)
 
 MISS, the first that holds:
 
@@ -141,17 +145,9 @@ def answer_sentence(trace, golds, texts, para):
     return j > 0, any(f"{para}::{k}" in got for k in (j - 1, j + 1))
 
 
-def tables(rows, traces, gold, titles):
-    ids = list(rows)
-    place = {i: place_of(traces[i], *gold[i]) for i in ids}
-    right = {i: bool(float(rows[i]["em"])) for i in ids}
-    question = {i: plan_step(traces[i]).get("question", "") for i in ids}
-
-    never = [i for i in ids if not right[i] and place[i] == "not_retrieved"]
-    per = {}
-    for i in never:
-        kind, para = miss_kind(traces[i], gold[i][0], gold[i][1], titles[i])
-        per[i] = (kind, para)
+def never_rows(never, per, rows, traces, gold, titles, question):
+    """One row per MISS kind over the questions in never (per: {id: (kind,
+    answer paragraph)}), then a row "all" with the sums."""
     ntab = []
     for kind in MISS:
         qs = [i for i in never if per[i][0] == kind]
@@ -178,6 +174,67 @@ def tables(rows, traces, gold, titles):
             vals = [r[k] for r in ntab if r[k] != ""]
             total[k] = sum(vals)
     ntab.append(total)
+    return ntab
+
+
+def second_queries(trace):
+    """The queries of every search after a lookup's first one (the keep steps
+    of one subagent after its first, in order)."""
+    seen, out = set(), []
+    for st in trace.get("steps", []):
+        if st.get("role") != "subagent" or "sub_answer" in st or "query" not in st:
+            continue
+        if st.get("sub") in seen:
+            out.append(st["query"])
+        seen.add(st.get("sub"))
+    return out
+
+
+def shape_rows(rows, traces, gold, titles, qtype="bridge"):
+    """The never-retrieved answers of one question type by plan shape: one
+    row per shape (and "all") with the questions, EM, the wrong ones, the
+    never retrieved by MISS kind, and for those with an answer paragraph
+    (para_partly, para_unseen: "located") where its title was first named,
+    whether every other gold paragraph was retrieved, whether some lookup
+    searched a second time, and whether such a second search named the
+    answer paragraph."""
+    ids = [i for i in rows if rows[i]["qtype"] == qtype]
+    out = []
+    for shape in ("one", "parallel", "chain", "all"):
+        qs = [i for i in ids if shape == "all" or plan_shape(plan_step(traces[i])["plan"]) == shape]
+        if not qs:
+            continue
+        right = {i: bool(float(rows[i]["em"])) for i in qs}
+        never = [i for i in qs if not right[i] and place_of(traces[i], *gold[i]) == "not_retrieved"]
+        per = {i: miss_kind(traces[i], gold[i][0], gold[i][1], titles[i]) for i in never}
+        loc = [i for i in never if per[i][0] in ("para_partly", "para_unseen")]
+        question = {i: plan_step(traces[i]).get("question", "") for i in loc}
+        row = {"qtype": qtype, "shape": shape, "n": len(qs),
+               "em": round(sum(right.values()) / len(qs), 4),
+               "wrong": sum(not v for v in right.values()), "never": len(never)}
+        for kind in MISS:
+            row[f"miss_{kind}"] = sum(per[i][0] == kind for i in never)
+        row["located"] = len(loc)
+        for w in NAMED:
+            row[f"named_{w}"] = sum(where_named(traces[i], per[i][1], question[i]) == w for i in loc)
+        row["other_gold_all"] = sum(other_gold_seen(traces[i], per[i][1], titles[i]) in ("all", "n/a")
+                                    for i in loc)
+        row["second_search"] = sum(bool(second_queries(traces[i])) for i in loc)
+        row["second_names_para"] = sum(any(names(q, per[i][1]) for q in second_queries(traces[i]))
+                                       for i in loc)
+        out.append(row)
+    return out
+
+
+def tables(rows, traces, gold, titles):
+    ids = list(rows)
+    place = {i: place_of(traces[i], *gold[i]) for i in ids}
+    right = {i: bool(float(rows[i]["em"])) for i in ids}
+    question = {i: plan_step(traces[i]).get("question", "") for i in ids}
+
+    never = [i for i in ids if not right[i] and place[i] == "not_retrieved"]
+    per = {i: miss_kind(traces[i], gold[i][0], gold[i][1], titles[i]) for i in never}
+    ntab = never_rows(never, per, rows, traces, gold, titles, question)
 
     rtab = []
     for qt in sorted({rows[i]["qtype"] for i in ids}):
@@ -204,12 +261,17 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--data", nargs="+", default=["data/processed/hotpotqa_dev.jsonl"])
     ap.add_argument("--results", default="results")
+    ap.add_argument("--shape", action="store_true",
+                    help="also write <out>_shape.csv (shape_rows, bridge questions)")
     args = ap.parse_args(argv)
     rows, traces = load_run(args.results, args.run)
     gold = load_gold(args.data, rows)
     titles = load_titles(args.data, rows)
     out = Path(args.results) / args.out
-    for name, t in zip(("never", "restate"), tables(rows, traces, gold, titles)):
+    out_tables = list(zip(("never", "restate"), tables(rows, traces, gold, titles)))
+    if args.shape:
+        out_tables.append(("shape", shape_rows(rows, traces, gold, titles)))
+    for name, t in out_tables:
         write(f"{out}_{name}.csv", t)
         print(f"== {name}")
         w = csv.DictWriter(sys.stdout, fieldnames=list(t[0]))

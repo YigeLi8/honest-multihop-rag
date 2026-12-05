@@ -2910,6 +2910,26 @@ def test_agent_misses():
     assert r[("one", 1)]["n"] == 1 and r[("one", 1)]["em"] == 1.0
     assert r[("chain", 0)]["wrong_not_retrieved"] == 1 and r[("all", 0)]["n"] == 1
 
+    # by plan shape: q1 (chain, para_partly, named never), q3 (one lookup,
+    # para_unseen, a second search that names B), q2 right, q4 comparison
+    t4 = trace([["A::0"], ["A::0"]], ["Where was the director of Film X born?"],
+               [("Where was the director of Film X born?", "Lyon")],
+               queries=["director Film X", "B birthplace"])
+    t4["steps"][1:1] = [{"role": "subagent", "sub": 0, "query": "director Film X", "kept": []},
+                        {"role": "subagent", "sub": 0, "query": "B birthplace", "kept": []}]
+    assert am.second_queries(t4) == ["B birthplace"] and am.second_queries(t) == []
+    rows4 = dict(rows, q3={"qtype": "bridge", "em": "0.0", "answer_pred": "Lyon"},
+                 q4={"qtype": "comparison", "em": "0.0", "answer_pred": "x"})
+    tr4 = {"q1": t, "q2": t2b, "q3": t4, "q4": t3}
+    sh = {x["shape"]: x for x in am.shape_rows(rows4, tr4, {i: (["Paris"], texts) for i in rows4},
+                                               {i: gold_titles for i in rows4})}
+    assert set(sh) == {"one", "chain", "all"} and sh["all"]["n"] == 3 and sh["all"]["never"] == 2
+    assert sh["one"]["n"] == 2 and sh["one"]["em"] == 0.5 and sh["one"]["miss_para_unseen"] == 1
+    assert sh["one"]["second_search"] == 1 and sh["one"]["second_names_para"] == 1
+    assert sh["one"]["named_query"] == 1 and sh["chain"]["named_never"] == 1
+    assert sh["chain"]["miss_para_partly"] == 1 and sh["chain"]["second_search"] == 0
+    assert sh["all"]["other_gold_all"] == 2 and sh["all"]["located"] == 2
+
 
 def test_agent_drops():
     from src.eval import agent_drops as ad

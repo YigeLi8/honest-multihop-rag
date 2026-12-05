@@ -1,0 +1,5 @@
+qtype,shape,n,em,wrong,never,miss_title,miss_not_in_pool,miss_para_partly,miss_para_unseen,located,named_question,named_lookup,named_query,named_answer_only,named_never,other_gold_all,second_search,second_names_para
+bridge,one,504,0.4663,269,70,5,1,32,32,64,2,0,7,15,40,64,57,8
+bridge,parallel,389,0.5373,180,15,3,1,9,2,11,3,0,1,4,3,11,11,3
+bridge,chain,695,0.5784,293,14,0,2,12,0,12,1,8,0,0,3,12,12,7
+bridge,all,1588,0.5327,742,99,8,4,53,34,87,6,8,8,19,46,87,80,18

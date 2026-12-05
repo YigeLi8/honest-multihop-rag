@@ -1,0 +1,6 @@
+miss,n,bridge,comparison,named_question,named_lookup,named_query,named_answer_only,named_never,other_gold_all,other_gold_some,other_gold_none,other_gold_n/a,answer_para_gold,sentence_not_first,neighbour_retrieved,plan_one,plan_parallel,plan_chain
+title,9,8,1,,,,,,,,,,,,,5,4,0
+not_in_pool,4,4,0,,,,,,,,,,,,,1,1,2
+para_partly,55,53,2,8,8,8,11,20,55,0,0,0,55,41,42,32,11,12
+para_unseen,34,34,0,0,0,0,8,26,34,0,0,0,34,9,0,32,2,0
+all,102,99,3,8,8,8,19,46,89,0,0,0,89,50,42,70,18,14
