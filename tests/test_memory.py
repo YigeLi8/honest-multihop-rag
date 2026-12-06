@@ -3045,6 +3045,75 @@ def test_agent_plans():
     assert rs[("all", "whole")]["source_last"] == 1 and rs[("all", "part")]["source_none"] == 1
 
 
+def test_agent_comparisons():
+    from src.eval import agent_comparisons as ac
+
+    q_named = "Who is older, Ann Lee or Bob Ray?"
+    assert ac.kind_of(["yes"], "Were Ann and Bob both American?") == "yesno"
+    assert ac.kind_of(["Ann Lee"], q_named) == "named"
+    assert ac.kind_of(["Ann Mary Lee"], q_named) == "long"
+    assert ac.kind_of(["American"], "What nationality were Ann Lee and Bob Ray?") == "other"
+    assert ac.reply_kind("no", ["yes"], "Were they?", "yesno") == "flip"
+    assert ac.reply_kind("Paris", ["yes"], "Were they?", "yesno") == "not_yesno"
+    assert ac.reply_kind("Bob Ray", ["Ann Lee"], q_named, "named") == "other_named"
+    assert ac.reply_kind("Ann Lee", ["Ann Mary Lee"], q_named, "long") == "gold_form"
+    assert ac.reply_kind("film director", ["director"], "Same job?", "other") == "gold_form"
+    assert ac.reply_kind("yes", ["Ann Lee"], q_named, "named") == "yesno"
+    assert ac.reply_kind("writer", ["director"], "Same job?", "other") == "outside"
+
+    def trace(notebook, retrieved, plan=None, subs=(), stop="subs=2"):
+        steps = []
+        if plan is not None:
+            steps.append({"role": "planner", "question": q_named, "plan": plan, "reply": ""})
+            steps += [{"role": "subagent", "sub": k, "sub_question": p, "planned": p,
+                       "sub_answer": a, "kept": []} for k, (p, a) in enumerate(zip(plan, subs))]
+        return {"id": "x", "hops": [{"hop": 0, "query": "q", "retrieved": retrieved}],
+                "notebook": notebook, "steps": steps, "stop_reason": stop}
+
+    ret = ["Ann Lee::0", "Bob Ray::0", "Cat::0"]
+    titles = ["Ann Lee", "Bob Ray"]
+    # the agent reads its notebook, or everything retrieved under +thin; ircot reads everything
+    assert ac.paras_read(trace(["Ann Lee::0"], ret), titles, agent=True) == 1
+    assert ac.paras_read(trace(["Ann Lee::0"], ret, stop="subs=2+thin"), titles, agent=True) == 2
+    assert ac.paras_read(trace(["Ann Lee::0"], ret), titles, agent=False) == 2
+
+    plan = ["How old is Ann Lee?", "How old is Bob Ray?"]
+    gold = {"q1": (["Ann Lee"], {}), "q2": (["Ann Mary Lee"], {}), "q3": (["yes"], {})}
+    qs = {"q1": q_named, "q2": q_named, "q3": "Were Ann Lee and Bob Ray both American?"}
+    tl = {i: titles for i in gold}
+
+    def row(pred, right, qtype="comparison"):
+        return {"qtype": qtype, "em": "1.0" if right else "0.0", "answer_pred": pred}
+    agent_rows = {"q1": row("Bob Ray", False), "q2": row("Ann Lee", False), "q3": row("yes", True),
+                  "q4": row("Paris", True, "bridge")}
+    agent_tr = {"q1": trace(["Ann Lee::0"], ret, plan, ("50", "not specified")),
+                "q2": trace(["Ann Lee::0", "Bob Ray::0"], ret, plan, ("50", "60")),
+                "q3": trace(["Ann Lee::0", "Bob Ray::0"], ret, plan, ("yes", "yes"))}
+    af = ac.facts(agent_rows, agent_tr, gold, tl, qs, agent=True)
+    assert set(af) == {"q1", "q2", "q3"}                    # comparison questions only
+    assert [af[i]["kind"] for i in ("q1", "q2", "q3")] == ["named", "long", "yesno"]
+    assert [af[i]["reply"] for i in ("q1", "q2", "q3")] == ["other_named", "gold_form", None]
+    assert af["q1"]["non_answer"] and not af["q2"]["non_answer"]
+    assert af["q1"]["shape"] == "parallel" and af["q1"]["paras"] == 1
+    it_rows = {"q1": row("Ann Lee", True), "q2": row("Ann Lee", False), "q3": row("no", False)}
+    it_tr = {i: trace([], ret) for i in it_rows}
+    itf = ac.facts(it_rows, it_tr, gold, tl, qs, agent=False)
+    assert "shape" not in itf["q1"] and itf["q3"]["reply"] == "flip"
+
+    k = {(r["kind"], r["run"]): r for r in ac.kinds_table("agent", af, {"it": itf})}
+    a, i = k[("all", "agent")], k[("all", "it")]
+    assert (a["n"], a["right"], a["paras2"], a["em_paras2"], a["em_paras_lt2"]) == (3, 1, 2, 0.5, 0.0)
+    assert "won" not in a and (i["won"], i["lost"]) == (1, 1)    # q3 won, q1 lost
+    assert i["lost_fewer_paras"] == 1 and i["d_em"] == 0.0 and i["paras2_share"] == 1.0
+    assert k[("named", "it")]["lost"] == 1 and ("other", "agent") not in k
+
+    w = {(r["run"], r["kind"], r["reply"]): r for r in ac.wrong_table([("agent", af), ("it", itf)])}
+    assert w[("agent", "all", "all")]["n"] == 2 and w[("agent", "all", "all")]["non_answer"] == 1
+    assert w[("agent", "named", "other_named")]["paras2"] == 0
+    assert w[("agent", "long", "gold_form")]["parallel"] == 1
+    assert w[("it", "yesno", "flip")]["n"] == 1 and "parallel" not in w[("it", "all", "all")]
+
+
 def test_agent_moves():
     from src.eval import agent_moves as mv
 
@@ -3771,6 +3840,7 @@ if __name__ == "__main__":
     test_agent_misses()
     test_agent_drops()
     test_agent_plans()
+    test_agent_comparisons()
     test_agent_moves()
     test_agent_echoes()
     test_agent_heldout()

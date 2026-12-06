@@ -3114,6 +3114,66 @@ is harder to state), and why explore had a third of the rate (12 of 127).
 These are counts on the folds preregistration 3 spent, so a change chosen
 from them is chosen there and needs fresh questions for its confirmation.
 
+6 Dec, the comparison questions (the comparison item of Next). The main
+agent was built for them (4 Nov: +0.104 over the single agent on the 96
+explore comparisons, one notebook holding both compared things), and
+preregistration 3 found the round 4 agent level with ircot on the 412
+held-out ones. `python -m src.eval.agent_comparisons` (`test_agent_comparisons`;
+both calls in `scripts/run_all.sh`) writes `results/agent_comparisons_
+hotpot_{explore,heldout}_{kinds,wrong}.csv`: comparison questions by what
+the gold is (yes/no; named, the gold string is in the question; long, the
+gold is not in the question but shares a word with it, nearly always a
+compared thing written out in full, "Darren Stanley Hayes" for "Darren
+Hayes"; other, a shared attribute), each run paired against the agent on
+the same ids, whether what each run read held a sentence of both gold
+paragraphs, and every run's wrong replies by kind. Held out is
+hotpot_confirm+hotpot_confirm2 pooled; gold read only to place and score.
+The kinds are a word test, and a paragraph counts as read when any of its
+sentences was, not the one with the compared value.
+
+- The level result is level in every kind. Held out, agent against ircot
+  G+titles+B6: all -0.015 [-0.053, +0.027], 32 won / 38 lost, p 0.55 (the
+  preregistration's row); yes/no (121) 0.835 against 0.860, 6 / 9; named
+  (175) 0.754 against 0.766, 21 / 23; long (47) 0.043 against 0.043, no
+  discordant pair; other (69) 0.362 against 0.377, 5 / 6. Against the 4 Nov
+  agent +0.019 [+0.000, +0.039], 13 / 5, most of it in other (+0.072, 5 / 0)
+  and the yes/no replies the guard removed (27 to span comparisons in the
+  4 Nov agent, 2 now).
+- The notebook does lose a compared thing, and it costs little. Both gold
+  paragraphs are in what the agent read on 339 of 412 (0.823; 4 Nov agent
+  0.733), in ircot's on 408 (0.990). The agent's EM is 0.643 with both and
+  0.575 without; of the 38 it lost to ircot, 9 had fewer gold paragraphs
+  in its read than ircot's.
+- The wrong answers are the same kinds in both, often on the same
+  questions (agent 152, ircot 146): the other compared thing to a named
+  question 34 against 34, 16 of them the same question with the same reply,
+  and 28 of the agent's 34 with both gold paragraphs read; yes for no or
+  no for yes 18 against 15 (9 shared); the gold in another form 56 against
+  58, 30 of the agent's on long questions.
+- Long questions are a floor for every run: 47 of the 412 held-out
+  comparisons (0.114), EM 0.043 for the agent, ircot G+titles+B6, ircot as
+  first run and the 4 Nov agent alike (0.085 for ircot G+B6); on explore 12
+  of the 96, with at most 1 right in any run. 30 of the agent's
+  45 wrong ones there end in a word of the gold ("Michael McKean" for
+  "Michael John McKean"), 10 name the other compared thing.
+- On explore the round 4 agent is +0.115 [+0.052, +0.188] over the single
+  agent (12 / 1, p 0.003), spread over all four kinds, and +0.021 [-0.052,
+  +0.094] over ircot (7 / 5). The single agent was never run on the
+  confirmation folds, so its gap cannot be read held out.
+
+What this suggests, not decided here: on held-out comparisons the agent
+and ircot fail in the same places and mostly on the same questions, so the
+4 Nov gain was over the single agent's one notebook and not over ircot,
+and what is left is in the answer read, not in the plan or the searches:
+picking the other compared thing with both paragraphs read, and flipping a
+yes/no. A change there would sit in the read that ircot shares, so it is a
+change to both sides of the comparison, as B2 was. About a ninth of the
+comparisons cannot be won under EM by any run here (the long kind); F1 and
+capped containment credit some of them, and nothing in the agent should
+chase them. The counts cannot say which compared value the read got wrong
+(the dates or numbers are not parsed), or whether the 16 shared wrong picks
+are hard questions or a shared bias of the one reader.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

@@ -448,6 +448,14 @@ if stage analyses cpu; then
       --base orchestrator_hotpot_confirm+orchestrator_hotpot_confirm2 --out agent_plans_hotpot_heldout
   $PY -m src.eval.agent_misses --results "$RES" --run ${KT}_hotpot_confirm+${KT}_hotpot_confirm2 \
       --out agent_misses_hotpot_heldout --shape
+  # comparison questions by what the gold is, against ircot and the 4 Nov
+  # agent (and the single agent, which only ran on explore)
+  $PY -m src.eval.agent_comparisons --results "$RES" --out agent_comparisons_hotpot_explore --agent $KT$E \
+      --runs single=agent$E a0=orchestrator$E it=hybrid_ircot_guard_titles_unsup$E ib6=hybrid_ircot_guard_unsup$E
+  HO() { echo "$1_hotpot_confirm+$1_hotpot_confirm2"; }
+  $PY -m src.eval.agent_comparisons --results "$RES" --out agent_comparisons_hotpot_heldout --agent "$(HO $KT)" \
+      --runs a0="$(HO orchestrator)" it="$(HO hybrid_ircot_guard_titles_unsup)" \
+      ib6="$(HO hybrid_ircot_guard_unsup)" i="$(HO hybrid_ircot)"
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py
