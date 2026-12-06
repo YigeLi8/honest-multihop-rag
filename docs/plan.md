@@ -3581,3 +3581,11 @@ are hard questions or a shared bias of the one reader.
       three `agent_plans_hotpot_heldout_*`, the four new `agent_misses`
       tables); the explore `agent_misses` rows now carry `--shape`. 280
       rows observed, 417 by name, 47 written by no command (unchanged).
+      6 Dec, the recorded pass for the comparison tables of 6 Dec
+      (`run_all.sh --only data,analyses --record`, 23 minutes on linux). The
+      folds and every table of the analyses stage come out byte-identical,
+      the four `agent_comparisons_hotpot_*` tables among them, and the four
+      decomposition plots in bytes only, as before. Manifest
+      (`--keep-observed`): 634 committed files, 4 more than on 5 Dec, all
+      observed; 284 rows observed, 417 by name, 47 written by no command
+      (unchanged).
