@@ -3,6 +3,49 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-07
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 277 distinct ids,
+replacements not read; none already logged); every title screened, 16
+abstracts read, one body. Reasoning on Demand (2612.06883, upfront plans
+against ReAct in an advertising assistant, where static plans fail by
+carrying on past what the retrieved context supports) and S-Code
+Experiences (2612.07455, a positive, Holm-corrected experience-memory
+result for coding agents, not QA) read and left out; the second may be
+worth a line beside the five closed gates.
+
+- 2026, Reranking Misses the Bridge: Diagnosing Multi-Hop RAG Failures
+  with Grounded-Bridge Reranking (arXiv 2612.06892). Selection from a
+  top-50 pool into the reader's top 5 is where the later-hop gold is lost:
+  on MuSiQue the first-hop gold is in the top 5 83.5% of the time (median
+  rank 1), the last-hop gold 60.9% (median rank 4), because that passage is
+  relevant to the bridge entity and not to the question's words. A causal
+  probe (MuSiQue, n=768): appending the annotated bridge entity to the
+  query lifts last-hop gold in the top 5 from 54.2% to 74.6%, and a
+  control entity matched on length, type and frequency gives 51.3% (2wiki,
+  n=247: 43.7% to 98.8%). The method is one zero-shot call that writes a
+  short chain naming the bridge, then an entity index that promotes at
+  most one rare-entity passage; the ablation puts the gain in naming the
+  bridge (+3.1 to +3.5 recall@5), the grounding step adds 0.3. Open-corpus
+  splits of about 6k-12k passages, not per-question distractor pools;
+  Qwen2.5-14B as reranker and reader, with a 7B check (best in 9 of 9
+  cells); paired bootstrap intervals and sign tests. Even with every gold
+  passage in the top 5 the 14B reader reaches only 64-72 F1, the 7B 14-20
+  lower. IRCoT appears as one appendix line (an IRCoT-style loop lowers
+  recall@5 by 0.7), not as a paired QA baseline. For this work: it is the
+  same failure as the agent's one-lookup bridge plans held out (5 Dec: 70
+  of 504 never retrieved, and no lookup named the answer's paragraph in 55
+  of 64), seen at the reranker instead of the planner: the second hop's
+  paragraph is not found because the bridge is never stated. Its probe is
+  the design the plan says its counts lack: inject the bridge (here, a
+  lookup naming the entity the first answer gives) against a matched
+  control entity, on the same questions, so the gap is not left to the
+  model's choice of plan shape. It does not test a planner, a keep step or
+  a stop, and on distractor pools the candidate set is ten paragraphs, so
+  the size of its selection loss does not carry over. Cite in the agent
+  write-up for the query-invisible bridge and the matched-entity control,
+  and in the measurement study beside the reader gap with all gold present.
+
 ## 2026-12-04
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 367 distinct ids,
