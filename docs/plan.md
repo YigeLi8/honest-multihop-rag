@@ -3646,3 +3646,11 @@ chosen from them needs fresh questions for its confirmation.
       (`--keep-observed`): 634 committed files, 4 more than on 5 Dec, all
       observed; 284 rows observed, 417 by name, 47 written by no command
       (unchanged).
+      7 Dec, the recorded pass for the held-out drop tables of 7 Dec
+      (`run_all.sh --only data,analyses --record`, 15 minutes on linux). The
+      folds and every table of the analyses stage come out byte-identical,
+      the three `agent_drops_hotpot_heldout_*` tables and the shares table
+      with its new `drop` rows among them; the four decomposition plots in
+      bytes only, as before. Manifest (`--keep-observed`): 637 committed
+      files, 3 more than on 6 Dec, all observed; 287 rows observed, 417 by
+      name, 47 written by no command (unchanged).
