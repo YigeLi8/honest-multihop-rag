@@ -29,6 +29,12 @@ one run (or a+b, as agent_losses reads it); every question gets the facts of
                      repeats (agent_echoes.ECHO), of that source
            lookup    wrong answers where some lookup came back with the gold,
                      of all wrong
+           drop      the dropped ones by their deciding lookup (agent_drops,
+                     24 Nov), of the dropped: it is the last lookup, what it
+                     asked (agent_drops.ASKED), what it kept (KEPT), where its
+                     answer string is (FROM), and a holder at the top of a
+                     list it was shown (pos1); none when no keep step was
+                     shown a holder
 
 with k, n, the share and its Wilson interval for every group, then the
 held-out groups pooled against the first group: the difference and a
@@ -43,10 +49,11 @@ import math
 import sys
 from pathlib import Path
 
+from src.eval.agent_drops import ASKED, FROM, KEPT, answer_from, asked, deciding, holder_place, kept_kind
 from src.eval.agent_echoes import ECHO, echo_of, sub_right
 from src.eval.agent_losses import PLACES, load_gold, load_run, place_of, write
 from src.eval.agent_reads import READS, load_questions, read_kind
-from src.eval.agent_traces import CHAIN, first_break, load_titles, plan_shape, plan_step
+from src.eval.agent_traces import CHAIN, first_break, holders, load_titles, lookups, plan_shape, plan_step
 from src.eval.stats import wilson_ci
 
 SHAPES = ("one", "parallel", "chain")
@@ -55,12 +62,14 @@ NOT_CREDITED = ("inside_gold", "around_gold", "gold_words")
 
 def facts(rows, traces, gold, titles, questions):
     """{id: dict}: qtype, right, place (wrong only), read kind (wrong with the
-    string read), break (dropped only), plan shape, source, sub_gold."""
+    string read), break and drop (dropped only), plan shape, source,
+    sub_gold."""
     out = {}
     for i, r in rows.items():
         t, (golds, texts) = traces[i], gold[i]
         right = bool(float(r["em"]))
         f = {"qtype": r["qtype"], "right": right, "place": None, "kind": None, "break": None,
+             "drop": None,
              "shape": plan_shape(plan_step(t)["plan"]), "source": echo_of(r["answer_pred"], t),
              "sub_gold": sub_right(t, golds)}
         if not right:
@@ -71,8 +80,23 @@ def facts(rows, traces, gold, titles, questions):
             elif f["place"] == "dropped":
                 f["break"] = first_break(t, r["qtype"], titles[i],
                                          plan_step(t).get("question", ""))[0]
+                f["drop"] = drop_facts(t, golds, texts, titles[i])
         out[i] = f
     return out
+
+
+def drop_facts(trace, golds, texts, gold_titles):
+    """The deciding lookup of a dropped question (agent_drops.deciding):
+    {last, asked, kept, from, pos1}, or None when no keep step was shown a
+    holder."""
+    k, seen = deciding(trace, holders(trace, golds, texts))
+    if k is None:
+        return None
+    question = plan_step(trace).get("question", "")
+    return {"last": k == len(lookups(trace)) - 1,
+            "asked": asked(lookups(trace)[k]["sub_question"], question, seen, golds),
+            "kept": kept_kind(trace, k, seen), "from": answer_from(trace, k, texts),
+            "pos1": holder_place(trace, k, seen, gold_titles)[2] == 1}
 
 
 def counts(f):
@@ -100,6 +124,13 @@ def counts(f):
         qs = [i for i in bridge if f[i]["source"] == s]
         out.append(("source", s, "bridge, EM", sum(f[i]["right"] for i in qs), len(qs)))
     out.append(("lookup", "sub_gold", "wrong", sum(f[i]["sub_gold"] for i in wrong), len(wrong)))
+    d = [f[i]["drop"] for i in dropped if f[i]["drop"]]
+    n = len(dropped)
+    out += [("drop", "last", "dropped", sum(x["last"] for x in d), n)]
+    out += [("drop", f"asked_{a}", "dropped", sum(x["asked"] == a for x in d), n) for a in ASKED]
+    out += [("drop", f"kept_{k}", "dropped", sum(x["kept"] == k for x in d), n) for k in KEPT]
+    out += [("drop", f"from_{w}", "dropped", sum(x["from"] == w for x in d), n) for w in FROM]
+    out.append(("drop", "pos1", "dropped", sum(x["pos1"] for x in d), n))
     return out
 
 

@@ -3174,6 +3174,63 @@ chase them. The counts cannot say which compared value the read got wrong
 (the dates or numbers are not parsed), or whether the 16 shared wrong picks
 are hard questions or a shared bias of the one reader.
 
+7 Dec, the dropped ones held out (the dropped item of Next, read on 24 Nov
+on explore only). On the 2000 held-out questions the frozen agent has 150
+dropped answers (129 bridge, 21 comparison), against 32 on explore.
+`python -m src.eval.agent_drops --run <agent>_hotpot_confirm+<agent>_
+hotpot_confirm2 --out agent_drops_hotpot_heldout` writes `results/agent_
+drops_hotpot_heldout_{rows,asked,dangling}.csv` (the call is in
+`scripts/run_all.sh`), and `agent_heldout` now carries the deciding
+lookup's counts as a `drop` section of `results/agent_heldout_hotpot_
+shares.csv` (`drop_facts`, `test_agent_heldout`; the rows before it are
+unchanged, and its explore column is 24 Nov's table). Gold read only to
+place and score; ASKED is the same word test on titles as on 24 Nov.
+
+- The deciding lookup, explore against held out (of the dropped): the last
+  lookup 27/32 0.844 against 133/150 0.887; asked about something else
+  (`other`) 0.719 against 98/150 0.653, about the holder's paragraph 4
+  against 19 (0.127), the holder's paragraph has the gold for its title 5
+  against 27 (0.180; 13 of the 21 comparisons); kept only other paragraphs
+  0.594 against 90/150 0.600, another sentence of the holder's paragraph
+  11 against 41 (0.273), nothing 2 against 19 (0.127); answered from a
+  sentence it kept 23 against 108 (0.720); a holder first in a list it was
+  shown 8 against 40 (0.267). No difference is outside its interval.
+- The bridge ones by first break: no chain 73 of 129, off path 37, intact
+  17, the cap of three 1, a last non-answer 1; by plan shape one lookup 47,
+  parallel 28, chain 54; a dangling lookup on 2.
+- Read by hand, 20 of the 129 bridge ones at random (seed 7), in 24 Nov's
+  groups: 11 plans that never ask the last hop (9 a lone lookup that asks
+  the question whole or skips its first hop, "Where is the Red Setter breed
+  originally from?" for where its descendant originates; 1 that stops at
+  the bridge entity, Moses Harman found and his occupation never asked; 1
+  parallel plan that asks for the producer before the song); 5 the gold
+  under another form (Xcel Energy, Roy Scheider, Maria Augusta von Trapp,
+  Gary Johnson, "10" for the tenth season); 4 a wrong entity upstream
+  pasted on (Jesse Bushyhead as his own faction's chief, Robert Young for
+  the Marcus Welby star who married Barbra Streisand, Joan Collins, Rob
+  Cohen); none that asked the right lookup and answered it wrong from what
+  it was shown (explore: 13, 7, 8 and 4 of 32).
+
+What this suggests, not decided here: held out, the dropped answers look
+as they did on explore after round 4. The keep step of the last lookup
+decides nearly all of them, but in about two of three it was asking about
+something else, and by hand the larger part is again a plan that never
+asks the last hop, now mostly a lone lookup restating the question. That
+is the same planner failure 5 Dec found under the never-retrieved answers
+(70 of the 504 one-lookup bridge plans); the 47 dropped on one-lookup plans
+sit beside them, so a change giving a one-lookup bridge plan a lookup for
+the entity its first answer names would aim at about 117 of 2000 held-out
+questions by place, fewer than that by the hand reading, with the 235
+right answers of those plans to keep. The gold under another form (about
+a quarter of the sample) is nothing the agent should chase, and the chain
+failures Next names stay at a handful. 2612.06892 (paper log, 7 Dec)
+gives the design such a change would want before it is run: the bridge
+named against a matched control entity on the same questions. What the
+count cannot show: the hand groups are one reading of 20 questions, ASKED
+is a word test that calls a lookup naming the entity in another form
+"other", and these are the folds preregistration 3 spent, so a change
+chosen from them needs fresh questions for its confirmation.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

@@ -1,0 +1,151 @@
+id,qtype,shape,break,lookups,dangling,deciding,asked,kept,answer_from,is_last,holder_gold,holder_first,holder_pos,lookup,lookup_answer,reply
+5a8ac4085542992d82986f74,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,2,What was the film about which Kim Dae-woo directed his debut?,Forbidden Quest,Forbidden Quest
+5a8026a05542992e7d278df8,bridge,chain,off_path,2,0,2,other,other,kept,1,1,0,2,Who provided vocals on the song released on 3 June 2016?,Iselin Solheim,3 June 2016
+5ae3d8415542992f92d8239a,bridge,chain,off_path,2,0,2,other,other,kept,1,1,0,1,What is considered a greater level of education than Special Education and Curriculum & Instruction?,Bachelor's degrees,Associate degrees
+5a88a19a5542997e5c09a64b,bridge,one,no_chain,1,0,1,other,holder_para,added,1,1,1,1,What kind of bug is the hostplant of the American Sweetgum?,Datronia scutellata,Datronia scutellata
+5a8ca7d4554299240d9c21b8,bridge,one,no_chain,1,0,1,other,other,kept,1,1,0,7,"Under what pen name was the novel that ""El Ardiente Secreto"" was based on published?",Colin Falconer,Pauline Réage
+5ae09ce855429924de1b7113,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,0,6,Who is the English multi-instrumentalist?,Mike Oldfield,number one
+5abaf4535542996cc5e49f35,bridge,chain,intact,2,0,2,answer_para,holder_para,added,1,1,0,3,Who was the coach of the football team that Bob Simmons was hired by in 2013?,Mike Gundy,"Boulder, Colorado"
+5a70f1685542994082a3e40f,bridge,chain,intact,2,0,2,title_answer,holder_para,kept,1,1,1,7,"Which of The Violin Sonata No. 4 in A minor, Op. 23 was dedicated to Count Moritz von Fries?",Count Moritz von Fries,"The Violin Sonata No. 4 in A minor, Opus 23"
+5ae4a2b25542995ad6573de0,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,3,What group of Civil War rangers does the film Red Mountain center on?,Terry's Texas Rangers,Terry Rangers
+5add98985542990dbb2f7e82,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,4,Who published an individualist anarchist journal?,Moses Harman,editor
+5ae1465855429920d5234373,bridge,chain,off_path,2,0,2,other,nothing,shown,1,1,1,8,For which team does Mario Eduardo Lemus Hollands play?,a free agent,Robinson Canó
+5a88c68d55429938390d3fba,bridge,chain,off_path,2,0,2,other,other,added,1,1,1,2,What is the nationality of Laura Prepon and the Masterson brothers?,American,American
+5adf430e5542993a75d2645e,comparison,parallel,intact,2,0,2,title_answer,nothing,nowhere,1,1,1,1,What does the Dundee Canal supply?,The Dundee Canal does not supply anything in the given context.,Miami Canal
+5a85ae455542997175ce1ff0,bridge,one,no_chain,1,0,1,other,other,added,1,1,0,2,What is Rachelle Amy Beinart's role in the film that follows a group of rebels on a mission?,Sandy Hobbs,Sandy Hobbs
+5a8b8f5b55429949d91db5e1,bridge,parallel,no_chain,2,0,2,answer_para,other,kept,1,1,1,1,What form of play does Activision produce?,music rhythm games,multiplayer modes
+5a887f5c554299206df2b2c0,bridge,one,no_chain,1,0,1,other,other,kept,1,1,0,1,Who were the musicians heavily influenced by Davey Graham besides the founder of Led Zeppelin and Bert Jansch?,"Jackson C. Frank, Al Stewart, Marc Brierley, Davey Graham, Bert Jansch, John Renbourn, Sandy Denny, John Martyn, Alexis Korner, The Strawbs, Roy Harper, The Young Tradition and Paul Simon",John Renbourn
+5ac2efd65542990b17b154c7,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,2,In which season of Big Boss did Lopamundra Raut compete?,10,10
+5ae3e2455542994393b9e78c,comparison,one,intact,1,0,1,answer_para,other,added,1,1,1,2,What are Scout Tufankjian and Daron Malakian both?,Armenian-American,Armenian-American
+5ac1a3fa5542991316484b7d,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,5,What can a dependent territory contain besides being politically outside of the controlling state's integral area?,local autonomy and some independence,autonomy and some independence
+5abe86365542993f32c2a14d,bridge,parallel,no_chain,2,1,2,other,other,kept,1,1,0,2,Who has this younger brother written for besides The Simpsons?,"Saturday Night Live, Suddenly Susan",Saturday Night Live
+5a8bae135542996e8ac889b6,bridge,chain,intact,2,0,2,answer_para,nothing,shown,1,1,1,1,What amateur boxing achievements does Roy Scheider have?,Nathan Hale Bridger,Roy Scheider
+5ab1d983554299340b52540a,bridge,chain,intact,3,0,2,other,holder_para,kept,0,1,0,4,What attraction at Universal Studios replaced the attraction based on the movie you mentioned in Race Through New York Starring Jimmy Fallon?,Twister...Ride It Out,Twister
+5a8ec7cc5542995a26add518,comparison,parallel,intact,2,0,2,title_answer,holder_para,kept,1,1,1,1,How often is Girlfriends published?,monthly,Popular Science
+5a82e25555429954d2e2ebbf,bridge,parallel,no_chain,2,0,2,other,holder_para,kept,1,1,1,4,Who dedicated a 2009 romance novel to the author of the 1985 novel and wrote under the pen name Gwyneth Moore?,Patricia Veryan,Danielle Steel
+5a722fae55429971e9dc9343,bridge,chain,intact,2,0,2,other,holder_para,kept,1,1,1,4,What is the name of the daughter of Adèle King?,Chloë Agnew,Chloë Agnew
+5a7f3f7c55429934daa2fd45,comparison,parallel,intact,2,0,1,title_answer,holder_para,nowhere,0,1,1,1,How many members does The Futureheads have?,4,Marcy Playground
+5a7f5ab65542995d8a8dde43,bridge,one,no_chain,1,0,1,title_answer,other,kept,1,1,1,6,What place located on the Las Vegas strip began the Cheek to Cheek tour?,The Colosseum at Caesars Palace,The Colosseum at Caesars Palace
+5ab2b8fe5542991669774070,bridge,one,no_chain,1,0,1,title_answer,other,kept,1,1,1,4,Which American car rental companies are members of the Association of Car Rental Industry Sytems Standards?,Avis,"Avis Budget Group, Inc."
+5a73b2cb55429908901be31a,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,0,4,Which woman are the members of the von Trapp musical group related to?,Maria Augusta von Trapp,Maria Augusta von Trapp
+5a84b4005542991dd0999d99,bridge,chain,off_path,2,0,2,other,other,kept,1,1,1,4,When did Dog with a Blog end?,"September 25, 2015","September 25, 2015"
+5ae207a65542994d89d5b317,comparison,parallel,intact,2,0,2,title_answer,holder_para,kept,1,1,1,1,How many species are in the genus Oplismenus?,7,Lavatera
+5ac26eed55429951e9e685bf,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,8,In which county is Purcell located?,McClain County,McClain County
+5a876b265542993e715abf33,comparison,parallel,cut,3,0,2,answer_para,nothing,nowhere,0,1,1,1,How many guitar albums has Joe Gooch released?,0,Stephen Christian
+5a77ddb855429967ab1052d8,bridge,parallel,no_chain,2,0,1,other,holder_para,kept,0,1,1,3,"Who is the artist whose debut album was ""She's So Unusual""?",Cyndi Lauper,Cyndi Lauper
+5a8bc03d5542996e8ac88a0b,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,2,What was the code name of the landing barge primarily used to provide hot meals to the landing crew?,"Landing Barge, Kitchen or LBK",LBK
+5a776ac75542993569682d9b,bridge,parallel,last_non_answer,2,0,2,question_only,nothing,nowhere,1,1,1,7,How many times was Dennis Kux elected?,not specified,Daniel Patrick Moynihan
+5adfda5255429942ec259b5e,bridge,one,no_chain,1,0,1,other,holder_para,kept,1,1,1,3,Where is the 202 lb slab of greywacke covered in runes located in Minnesota?,"Alexandria, Minnesota","Alexandria, Minnesota"
+5adca8375542990d50227cd4,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,1,"What year was the song ""Fading"" released?",2010,2005
+5add4f3a5542997545bbbd2c,bridge,one,no_chain,1,0,1,other,holder_para,kept,1,1,0,4,What is another name for the LRA featured in A Brilliant Genocide?,Lord's Resistance Army,Lord's Resistance Army
+5a73cad5554299623ed4ac5e,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,1,5,Who starred in the film Powwow Highway?,"A Martinez, Gary Farmer, Joanelle Romero and Amanda Wyss",Amanda Wyss
+5a724ba25542990c210a40c7,bridge,chain,off_path,2,0,2,other,other,kept,1,1,1,2,What is the English translation of Marmakhel Tribe?,Marmakhel Tribe,Marmakhel Tribe
+5a7b60605542995eb53be931,bridge,parallel,no_chain,2,0,1,question_only,other,kept,0,1,0,7,When was Beecher's Handmade Cheese founded?,2003,2003
+5a76a0005542993569682c64,comparison,one,intact,1,0,1,answer_para,holder_para,kept,1,1,1,4,Who is an advisor for Disney between Rick Ray and John Lasseter?,John Lasseter,John Lasseter
+5ac4ec9955429924173fb4da,bridge,chain,off_path,2,0,2,other,nothing,added,1,1,1,9,What genre was One Tree Hill?,drama,Drama
+5ac270025542990b17b15390,bridge,one,no_chain,1,0,1,other,holder_para,kept,1,1,0,7,At which complex was the event Night of Joy held?,ESPN Wide World of Sports Complex,9
+5a863d2d5542991e771815d2,bridge,chain,off_path,2,0,2,other,other,kept,1,1,1,2,"What utility holding companies did American author and the Edson Spencer Professor of Strategy and Technology Leadership at the Carlson School of Management, University of Minnesota and the Technological Leadership Institute. work as a consultant for?",Xcel Energy,Xcel Energy
+5ac036b95542992a796deccd,bridge,one,no_chain,1,0,1,other,holder_para,kept,1,1,0,9,What award has Matt James as a winner in 2012?,ENnie Award,EN World
+5abbd7985542992ccd8e7fb8,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,1,1,What type of rental properties became known in Soho?,"Some of these homes were built as rental properties, while others became so in later years.",residential
+5a8ee6145542990e94052bab,bridge,chain,intact,2,0,1,other,other,kept,0,1,0,10,"Which publicly owned corporation provided suburban train, tram and bus services in Adelaide, South Australia starting in July 1994?",TransAdelaide,Fiat
+5a82efe355429966c78a6aa1,bridge,chain,off_path,2,0,2,other,other,kept,1,1,0,8,Which mall is located in the city mentioned in Lakeland?,Lakeland Square Mall,Lakeland Square Mall
+5abc32cb55429959677d6a40,bridge,one,no_chain,1,0,1,other,other,kept,1,1,0,8,Who was recorded by Modular Recordings?,Tame Impala,Ladyhawke
+5a82817555429954d2e2eb5a,bridge,one,no_chain,1,0,1,other,other,kept,1,1,0,1,"Which film is the second part of the ""Naked"" series?",The Naked Gun 2½: The Smell of Fear,The Naked Gun 2½: The Smell of Fear
+5ac21bac5542991316484bf2,bridge,parallel,no_chain,2,0,2,title_answer,other,kept,1,1,1,2,Which casino in Las Vegas was developed by William G. Bennett?,Sahara Hotel and Casino,Sahara Hotel and Casino
+5ab209ec554299722f9b4ca2,bridge,chain,off_path,2,0,2,other,other,kept,1,1,0,5,What video game character does Kate Higgins voice?,"Miles ""Tails"" Prower","Miles ""Tails"" Prower"
+5ab27389554299722f9b4d2f,bridge,one,no_chain,1,0,1,other,holder_para,kept,1,1,1,2,"Who trains extensively under striking coach Ray Bronx Longo in Garden City, New York in Brazilian Jiu Jitsu?",Sell,Sell
+5a72908f5542994cef4bc33b,comparison,parallel,intact,3,0,3,answer_para,holder_para,nowhere,1,1,1,1,Is Brett Scallions among the members of Fuel?,yes,Brett Scallions
+5ac199955542994ab5c67d8c,bridge,one,no_chain,1,0,1,other,other,kept,1,0,0,2,What is the name of the magazine after 1970?,Harper's & Queen,Harper's & Queen
+5a8f54165542992414482a52,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,0,4,What is the population of the community as of the 2010 census?,293,293
+5a7c68575542996dd594b91c,bridge,chain,intact,2,0,2,title_answer,holder_para,kept,1,1,1,7,What was the sequel of the game from Flashback: The Quest for Identity?,Flashback,Flashback: The Quest for Identity
+5a7bd791554299683c1c62c2,bridge,chain,off_path,2,0,2,question_only,holder_para,kept,1,1,0,4,Where is Basia Bulat from?,Canadian,Basia Bulat
+5a8a0cb75542992d82986e7d,bridge,one,no_chain,1,0,1,other,holder_para,kept,1,1,0,1,How long is the tidal estuary in which Branford is a shoreline town?,8 mi,8 mi
+5ae2cbc9554299495565db36,bridge,parallel,no_chain,2,0,2,answer_para,other,kept,1,1,0,9,"In what character did Tamzin Outhwaite first appear on ""EastEnders""?","Melanie Jane ""Mel"" Owen","Melanie Owen (""EastEnders"")"
+5a7fa08d55429969796c1af7,comparison,parallel,intact,2,0,2,answer_para,nothing,nowhere,1,1,1,1,Was the board game Drunter und Drüber created by Leo Colovini?,no,no
+5a80b8845542992bc0c4a7de,bridge,parallel,no_chain,3,0,3,other,holder_para,nowhere,1,1,0,5,Is the singer from Barbados?,yes,Rihanna
+5a8b595855429949d91db563,bridge,chain,off_path,2,0,1,other,nothing,added,0,1,0,8,Who is the bassist who joined Arvas in 1996?,Jennifer Finch,1993
+5ab808b85542991d3222380d,bridge,chain,off_path,2,0,2,other,other,kept,1,1,0,8,What belief corresponds to the authority described in religious authority?,Faith,Hawaiian religion
+5a8d0e4e5542994ba4e3dbbf,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,1,1,What is their political affiliation?,Libertarian,Gary Johnson
+5a7faa215542995d8a8ddee8,bridge,chain,intact,2,0,2,other,holder_para,kept,1,1,0,3,Who is the mother of Princess Anne?,Queen Elizabeth II,Queen Elizabeth II
+5a7499eb55429929fddd8470,bridge,chain,intact,2,0,2,other,holder_para,nowhere,1,1,1,1,What was the record of the team that played in the Sugar Bowl game?,11-1,Sugar Bowl
+5abcf5ec55429959677d6b76,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,10,Which band played alongside the band of the film Clone of Clones?,Clones of Clones,"Washington, D.C."
+5a8210f355429926c1cdae24,bridge,chain,off_path,2,0,2,other,other,kept,1,1,1,4,What award did Joan Collins win?,CableACE Award for Best Actress in a Dramatic Series,Best Actress in a Dramatic Series
+5a7f95685542995d8a8ddeaa,bridge,chain,off_path,2,0,2,other,other,kept,1,1,1,1,What is the nationality of Ned Scott?,American,American
+5a733d5d5542991f29ee2d71,bridge,chain,off_path,2,0,2,title_answer,other,kept,1,1,1,8,Which magazine has been contributed to by Nikki Giovanni?,Clarkesworld,Clarkesworld
+5ae7ff745542994a481bbe6e,bridge,chain,off_path,2,0,1,other,other,kept,0,1,0,8,"From which track was a sample featured in the song ""Take Me to the Clouds Above""?",How Will I Know by Whitney Houston,"October 21, 2003"
+5a77c3d55542995d831812af,bridge,parallel,no_chain,2,0,1,title_answer,other,kept,0,1,1,1,Who was the head of the Imperial Family in Japan in 1945?,General Prince Naruhiko Higashikuni,Emperor Hirohito
+5ae47df15542996836b02cba,bridge,chain,off_path,2,0,2,other,other,kept,1,1,0,5,Who directed the film that Luke Damon Goss played in?,Ryan Little,Denzel Washington
+5ac538025542996feb3fea41,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,8,Who stars in the comedy film Where's Officer Tuba?,Sammo Hung,Joey Wong
+5a713f3c5542994082a3e6eb,bridge,one,no_chain,1,0,1,title_answer,other,kept,1,1,1,4,Where does the train that runs from NYC to Miami station in Florida?,Miami,Miami
+5ac34ed0554299741d48a248,bridge,chain,intact,2,0,2,other,nothing,shown,1,1,1,1,Who was the Sultan of the Ottoman Empire during Suleiman the Magnificent's lifetime?,Suleiman the Magnificent,Selim III
+5a7d3cbb5542995f4f402243,bridge,chain,off_path,2,0,2,other,other,kept,1,1,1,2,On what network did Doug appear?,Cartoon Network,Cartoon Network
+5a8d0940554299585d9e379e,bridge,parallel,no_chain,2,0,2,answer_para,other,nowhere,1,1,0,1,Which American politician who served as United States Senator from 1971 to 1989 was the Governor of Florida before Buddy MacKay?,Lawton Chiles Jr.,Lawton Chiles Jr.
+5a72b8de5542994cef4bc3df,bridge,chain,off_path,2,0,2,question_only,other,kept,1,1,1,8,"Which runner-up from ""American Idol"" wrote the song mentioned in Jaden Michaels, Joleen Belle and Harry Sommerdahl?",Bo Bice,Bo Bice
+5aded04755429975fa854fa7,bridge,chain,intact,2,0,2,other,other,shown,1,1,1,4,In what year did New York Giants complete their 48th season?,2007,New York Giants
+5a825a9d55429940e5e1a870,bridge,chain,off_path,2,0,2,other,nothing,nowhere,1,1,0,2,What years did Tommy Tuberville lead the team to winning seasons?,Not provided,2010 to 2015
+5a7cd72055429909bec7683b,bridge,one,no_chain,1,0,1,other,other,nowhere,1,1,1,1,What years was the auto racing series held that was followed by the 2016 Blancpain GT Series Sprint Cup?,"2013, 2014, 2015",2013-2015
+5ae544d75542990ba0bbb249,bridge,one,no_chain,1,0,1,other,other,kept,1,0,0,7,What was the site of Arena Essex Raceway before it was developed into a shopping centre?,Foleshill Gasworks,gasworks
+5ae14b5c55429920d52343aa,bridge,parallel,no_chain,2,0,2,other,holder_para,nowhere,1,1,0,10,Who was the first MMA fighter to win against the champion in the UFC?,Luke Rockhold,Chris Weidman
+5adfb698554299603e418385,bridge,one,no_chain,1,0,1,title_answer,holder_para,kept,1,1,1,3,Who created the manga series originally serialized from 1994-1995?,Mohiro Kitoh,Mohiro Kitoh
+5a774e415542994aec3b7280,bridge,chain,intact,2,0,2,title_answer,holder_para,kept,1,1,1,6,Who fills in occasionally for Rob Marciano?,Ginger Zee,Rob Marciano
+5abb189e5542996cc5e49fa4,comparison,parallel,intact,2,0,2,title_answer,holder_para,kept,1,1,1,1,How much did the film My Favorite Martian gross domestically?,$36.8 million,Remember the Titans
+5ae0ba15554299603e41844d,comparison,parallel,intact,2,0,1,title_answer,holder_para,kept,0,1,1,2,How many species are native to Asia for Manglietia?,40,Abronia
+5a7d26bd554299452d57bb28,bridge,parallel,no_chain,2,0,2,title_answer,other,kept,1,0,0,1,When was Jim Kelly born?,"February 14, 1960",Johnny Lujack
+5a82edae55429966c78a6a9f,bridge,one,no_chain,1,0,1,other,other,kept,1,1,0,2,"In what year did the Swiss music duo Double release their best known single ""The Captain of Her Heart""?",1985,1985
+5ab3f6935542992339550019,bridge,one,no_chain,1,0,1,other,other,kept,1,0,1,1,What type of game was MadMaze developed as by Eric Goldberg?,online video game,online video game
+5adc368155429944faac2468,bridge,chain,off_path,2,0,2,question_only,nothing,shown,1,1,0,7,Who did Roberto Suárez Goméz partner with to provide drugs to the United States?,Medellin Cartel,Roberto Suárez Goméz
+5ae60d36554299546bf8303e,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,1,7,What year was that?,2005,2013
+5ae5d63b5542996de7b71a2d,bridge,chain,off_path,2,0,2,other,other,kept,1,1,0,9,What is the basketball position of shooting guard?,He played the position of shooting guard.,Shooting Guard
+5ade1c9e55429939a52fe822,bridge,one,no_chain,1,0,1,other,holder_para,kept,1,1,1,2,Where did the uprising from 1791 to 1804 led by Henri Christophe take place?,Haiti,Haiti
+5a8f9dca55429918e830d295,bridge,chain,off_path,2,0,2,other,nothing,added,1,1,0,7,"What role did Sir Alfred Daniel Hall, FRS play on ""Switched at Birth""?",Bay Kennish,Bay Kennish
+5a803ed45542996402f6a496,bridge,chain,off_path,2,0,1,title_answer,holder_para,kept,0,1,1,10,"Which song was released on December 7, 2008?",Fearless,Love Story
+5a7e6c725542991319bc94a4,comparison,parallel,intact,2,0,2,title_answer,holder_para,kept,1,1,1,1,When was The Contortionist formed?,2007,Fitz and The Tantrums
+5a78caa955429970f5fffd83,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,1,3,Which civilization instigated a war with Rome?,Veii,Etruscan
+5ae22f4e5542996483e6492f,bridge,chain,off_path,2,0,2,other,other,kept,1,1,0,2,"Who launched the cable and television station that October 12, 2008 mentions?",Sky Radio Group,Cartoon Network
+5a9064c755429916514e74a6,bridge,one,no_chain,1,0,1,answer_para,other,kept,1,1,1,4,What is the first name of Jack Benny Binion?,Jack,Benny
+5adf39765542993a75d26435,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,2,Who was Henry Beauclerc's son and heir?,Henry II,Henry II
+5ab972485542996be20204f6,bridge,chain,off_path,2,0,1,other,other,added,0,1,1,4,Who was the chief of the Cherokee faction led by Reverend Jesse Bushyhead?,Jesse Bushyhead,1804
+5a7dacff5542991319bc93e0,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,1,To whom does the term Pietro Colonna Galatino is sometimes referred to as the inventor of?,Jehovah,Jehovah
+5adf6f075542993344016c91,bridge,one,no_chain,1,0,1,answer_para,other,kept,1,1,0,3,What game is High Rollers Casino a type of?,casino video game,PlayStation 2 and Xbox
+5ab53bee554299637185c526,bridge,chain,intact,2,0,2,answer_para,nothing,added,1,1,0,7,What action made Christopher Hitchens a martyr?,"Shouting ""fire"" in a crowded theater","shouting ""fire"" in a crowded theater"
+5abcff225542993a06baf9ea,bridge,chain,off_path,2,0,2,other,other,kept,1,1,1,2,Who is the current head coach of the team that acquired Jason Terry?,Tyronn Lue,Tyronn Lue (Cleveland Cavaliers)
+5a7ddd565542997cc2c474b2,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,1,4,Who is known as the founder of nursing?,Florence Nightingale,Florence Nightingale
+5ae00a27554299025d62a3bb,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,1,5,What aircraft preceded the Chengdu J-7?,Mikoyan-Gurevich MiG-21,Chengdu State Aircraft Factory No.132 Aircraft Plant
+5ab9379a554299753720f79d,comparison,parallel,intact,2,0,2,title_answer,other,kept,1,1,1,3,When was Purbanchal University established?,1993,Purbanchal University
+5adc861c5542994d58a2f62c,bridge,chain,off_path,2,0,2,question_only,other,kept,1,1,0,5,What is the main base of LATAM Airlines Group?,Jorge Chávez International Airport,Jorge Chávez International Airport
+5ab527205542996a3a96a03d,bridge,one,no_chain,1,0,1,answer_para,holder_para,kept,1,1,0,7,"On what album is Samuel ""Sam"" Ervin Beam's cover of ""Such Great Heights"" featured?",Such Great Heights,Such Great Heights
+5adf5cd25542992d7e9f9320,bridge,chain,off_path,2,0,2,other,other,kept,1,0,0,1,In what city is Robinsons Place Manila located in the Philippines?,Manila,Manila
+5abebb8f5542994516f4540a,bridge,chain,intact,2,0,2,answer_para,other,nowhere,1,1,1,1,Has Marianne Faithfull ever released an album entitled Dangerous Acquaintances in 1981?,yes,Marianne Faithfull
+5abefa5b5542997ec76fd3a3,bridge,chain,intact,2,0,2,other,other,kept,1,1,1,1,"What is the name of the town linked by rail to Kendal, named after Windermere?",Windermere,Windermere
+5a8de7c65542995085b37353,bridge,parallel,no_chain,2,0,2,other,other,kept,1,1,0,1,What company is that brand now a subsidiary of?,Nestlé,Nestlé
+5a734f4455429901807dafba,bridge,parallel,no_chain,2,0,2,other,holder_para,kept,1,1,1,10,Why was Prussian Generalleutnant Traugott von Sauberzweig replaced as Military Governor of Brussels in 1915?,The Cavell case was the reason that von Sauberzweig was supplanted.,Edith Cavell
+5abde4595542991f66106095,bridge,one,no_chain,1,0,1,other,other,nowhere,1,1,1,4,Where is the Red Setter breed originally from?,Ireland,"First Presbyterian Church in Ballynahinch, County Down"
+5ae6a5d15542991bbc97615d,bridge,one,no_chain,1,0,1,other,holder_para,nowhere,1,1,0,3,How many miles long is the ancient road that Barranca de Yaco is a geographical feature along?,"162 kilometers, which is approximately 100.7 miles.",162 kilometers or about 100 miles
+5ae54c085542992663a4f1c4,bridge,chain,off_path,3,0,3,other,other,kept,1,1,0,7,Which other areas share the same deer species with red deer or Red deer?,"Australia, New Zealand, United States, Canada, Peru, Uruguay, Chile, and Argentina.",Australia
+5ae1467a554299422ee99659,bridge,one,no_chain,1,0,1,other,holder_para,kept,1,1,0,4,Who is Rebecca M. Bergman affiliated with as the President?,Gustavus Adolphus College,Evangelical Lutheran Church in America
+5ab2b666554299194fa934ca,bridge,chain,off_path,2,0,2,other,nothing,added,1,1,0,7,Who married Robert Young?,Nancy Nolan,Nancy Nolan
+5a812cd555429926c1cdacfc,comparison,parallel,intact,2,0,2,title_answer,other,kept,1,1,1,1,How large is the Flaming volcano?,over 100 km in diameter,Apple-Kneel
+5ab4147a5542996a3a969f1e,bridge,chain,off_path,2,0,2,other,other,nowhere,1,0,0,8,How many players are in Warriors?,5,11
+5a716a9b5542994082a3e821,bridge,parallel,no_chain,2,0,1,other,holder_para,kept,0,1,1,4,Who starred in the film Willow?,Chazz Palminteri,Chazz Palminteri
+5a88016b5542997e5c09a58a,bridge,parallel,no_chain,2,1,2,other,other,kept,1,1,1,4,Among which ethnic group did this religion develop?,Assyrians,Afro-Caribbean
+5ab985eb554299131ca42360,comparison,parallel,intact,2,0,1,title_answer,holder_para,nowhere,0,1,1,1,How many species does the genus Greyia contain?,3,Calibanus
+5ab2958c554299449642c912,bridge,one,no_chain,1,0,1,other,holder_para,added,1,1,0,6,"In which county in the USA with a population of 9,298 in 2010 was the only long-term psychiatric hospital operated founded?",Deer Lodge County,1877
+5abe9f7d5542997ec76fd331,bridge,chain,intact,2,0,2,other,other,kept,1,1,1,2,What football league does Hong Kong Makélélé play and work at?,Happy Valley,Happy Valley
+5a7d1c525542995ed0d165f2,bridge,chain,off_path,2,0,2,other,other,kept,1,1,1,9,Where is Les Stroud originally from?,"Huntsville, Ontario",Canadian
+5a7e59c855429934daa2fc0f,comparison,parallel,intact,2,0,2,title_answer,nothing,nowhere,1,1,1,1,How many positions has Justin David Swibel held in the film industry?,3,Donald Cammell
+5a735bae55429901807dafef,bridge,one,no_chain,1,0,1,title_answer,other,kept,1,1,1,4,Which indigenous people of the Ryukyu Islands were massacred in the Mudan incident of 1871?,Ryūkyūan,Ryūkyūan
+5a80e468554299260e20a1a9,bridge,one,no_chain,1,0,1,other,holder_para,kept,1,1,0,6,What chamber of the Hawaii State Legislature was Suzanne Chun Oakland a member of?,upper chamber,upper
+5a86265f55429960ec39b625,bridge,one,no_chain,1,0,1,other,other,kept,1,1,0,7,Where does the region where Jews supported by Kolel Chibas Jerusalem get its name?,Galicia,Galicia
+5adc99d95542994ed6169baa,bridge,chain,off_path,2,0,2,other,other,kept,1,1,1,2,"When did the American politician and attorney who was born in September 25, 1957 run for Governor of Maine in 1998?","November 3, 1998","September 25, 1957"
+5a8a5a1955429930ff3c0da7,bridge,one,no_chain,1,0,1,other,other,kept,1,1,0,1,"In what year was the Sayreville, New Jersey rock band that Frankie LaRocka played drums for formed?",1956,1956
+5a78a84d554299148911f8fd,bridge,parallel,cut,3,0,2,other,nothing,nowhere,0,1,1,1,When was the Detroit Lions founded?,1930,The Cleveland Browns
+5ae74baa5542997b22f6a68f,bridge,one,no_chain,1,0,1,other,other,kept,1,1,1,3,What city in Washington did the band that Davey Brozowski plays percussion for form in?,Seattle,Seattle
+5abc25b6554299700f9d77f9,comparison,parallel,intact,2,0,1,title_answer,nothing,nowhere,0,1,1,1,How many albums has Sick Puppies released with their original members?,3,Third Eye Blind
+5ae0bb2c5542993d6555ec27,bridge,one,no_chain,1,0,1,title_answer,other,kept,1,1,1,2,What 1932 American pre-Code dram film did the actor who starred in The King of Hollywood appear in?,A Passport to Hell,Red Dust
+5a8434445542996488c2e517,comparison,parallel,intact,2,0,1,answer_para,holder_para,nowhere,0,1,1,5,How many solo albums has Ozzy Osbourne released?,4,Curt Smith
+5a7b2144554299042af8f6f7,bridge,chain,off_path,2,0,2,other,other,kept,1,1,0,5,What geographic feature is named in the town from Swan's Island where James Swan was wounded?,Point Heathcote,Bunker Hill
+5ab8633c55429919ba4e22d6,comparison,parallel,intact,2,0,2,answer_para,holder_para,nowhere,1,1,1,2,How many solo albums has Greg Graffin released?,2,Greg Graffin
+5a7bd25a554299294a54ab13,comparison,parallel,intact,2,0,2,title_answer,nothing,nowhere,1,1,1,1,How long did Jonathan Kaplan live?,37 years,Lowell Sherman
+5a79ced45542994bb94570cb,bridge,chain,off_path,2,0,2,other,nothing,shown,1,1,1,4,What kind of ideology is Raksaza involved with?,Peruvian black metal,National Socialist
+5a7f33115542992e7d278c84,bridge,chain,intact,2,0,2,answer_para,other,kept,1,1,0,3,"Who is the mother of Frederik, Crown Prince of Denmark?","Mary, Crown Princess of Denmark",Cecilie Auguste Marie
+5ab925c755429919ba4e23d6,comparison,parallel,intact,2,0,2,answer_para,other,shown,1,1,1,1,What films did Ken Annakin direct?,149 films between 1907 and 1926,films

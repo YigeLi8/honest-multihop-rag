@@ -3781,6 +3781,34 @@ def test_agent_heldout():
     assert c[("read", "not_credited")] == (0, 1) and c[("break", "no_chain")] == (1, 1)
     assert c[("shape", "chain")] == (1, 2) and c[("shape", "one")] == (0, 2)
     assert c[("source", "last")] == (1, 3) and c[("lookup", "sub_gold")] == (1, 3)
+    # q3 has no keep step shown a holder: counted in the dropped, in no drop row
+    assert f["q3"]["drop"] is None and c[("drop", "last")] == (0, 1)
+    assert c[("drop", "asked_other")] == (0, 1) and c[("drop", "pos1")] == (0, 1)
+
+    # the deciding lookup of a dropped question: the last one, about Bob, shown
+    # the Paris sentence second in its list, kept Bob's other sentence and
+    # answered from it
+    texts2 = {"Ann::0": "Ann directed Film X.", "Bob::0": "Bob is a painter.",
+              "Bob::1": "He was born in Paris."}
+    steps = [{"role": "planner", "question": q, "plan": ["Who directed Film X?", "Where was #1 born?"]}]
+    for k, (a, p, ans, shown, kept) in enumerate([
+            ("Who directed Film X?", "Who directed Film X?", "Bob", ["Bob::1", "Ann::0"], ["Ann::0"]),
+            ("Where was Bob born?", "Where was #1 born?", "a painter", ["Bob::0", "Bob::1"], ["Bob::0"])]):
+        steps.append({"role": "subagent", "sub": k, "sub_question": a, "shown": shown, "kept": kept})
+        steps.append({"role": "subagent", "sub": k, "sub_question": a, "planned": p,
+                      "sub_answer": ans, "kept": kept})
+    t5 = {"id": "x", "steps": steps, "notebook": ["Ann::0", "Bob::0"],
+          "hops": [{"hop": 0, "query": "q", "retrieved": ["Ann::0", "Bob::0", "Bob::1"]}]}
+    d = ah.drop_facts(t5, ["Paris"], texts2, ["Ann", "Bob"])
+    assert d == {"last": True, "asked": "answer_para", "kept": "holder_para", "from": "kept",
+                 "pos1": False}
+    f5 = ah.facts({"q5": {"qtype": "bridge", "em": "0.0", "answer_pred": "a painter"}}, {"q5": t5},
+                  {"q5": (["Paris"], texts2)}, {"q5": {"Ann", "Bob"}}, {"q5": q})
+    assert f5["q5"]["place"] == "dropped" and f5["q5"]["drop"] == d
+    c5 = {(s, it): (k, n) for s, it, _, k, n in ah.counts(f5)}
+    assert c5[("drop", "last")] == (1, 1) and c5[("drop", "asked_answer_para")] == (1, 1)
+    assert c5[("drop", "kept_holder_para")] == (1, 1) and c5[("drop", "from_kept")] == (1, 1)
+    assert c5[("drop", "pos1")] == (0, 1)
 
     # shares: the held-out groups pooled against the first, Newcombe interval
     g1 = [("all", "em", "all questions", 50, 100), ("place", "dropped", "wrong", 0, 0)]

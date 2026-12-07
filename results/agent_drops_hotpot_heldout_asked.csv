@@ -1,0 +1,14 @@
+qtype,asked,n,is_last,kept_holder_para,kept_other,kept_nothing,from_added,from_kept,from_shown,from_nowhere,dangling,holder_gold,holder_first,holder_pos_1,break_off_path,break_no_chain,break_intact,break_else
+bridge,title_answer,14,12,5,9,0,0,14,0,0,0,13,13,2,2,9,3,0
+bridge,answer_para,11,11,2,7,2,2,6,1,2,0,11,4,4,0,6,5,0
+bridge,question_only,6,5,1,3,2,0,4,1,1,0,6,2,0,4,1,0,1
+bridge,other,98,90,22,67,9,9,76,4,9,2,93,53,19,31,57,9,1
+bridge,all,129,118,30,86,13,11,100,6,12,2,123,72,25,37,73,17,2
+comparison,title_answer,13,9,7,2,4,0,7,0,6,0,13,13,11,0,0,13,0
+comparison,answer_para,8,6,4,2,2,1,1,1,5,0,8,8,4,0,0,7,1
+comparison,all,21,15,11,4,6,1,8,1,11,0,21,21,15,0,0,20,1
+all,title_answer,27,21,12,11,4,0,21,0,6,0,26,26,13,2,9,16,0
+all,answer_para,19,17,6,9,4,3,7,2,7,0,19,12,8,0,6,12,1
+all,question_only,6,5,1,3,2,0,4,1,1,0,6,2,0,4,1,0,1
+all,other,98,90,22,67,9,9,76,4,9,2,93,53,19,31,57,9,1
+all,all,150,133,41,90,19,12,108,7,23,2,144,93,40,37,73,37,3

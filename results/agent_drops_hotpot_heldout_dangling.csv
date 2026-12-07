@@ -1,0 +1,7 @@
+shape,dangling,n,bridge,em,wrong,wrong_in_context,wrong_dropped,wrong_not_retrieved,wrong_yesno_gold
+parallel,1,29,26,0.5517,13,11,2,0,0
+parallel,0,743,363,0.5895,305,222,45,18,20
+chain,1,2,2,1.0,0,0,0,0,0
+chain,0,699,693,0.5751,297,229,54,14,0
+all,1,31,28,0.5806,13,11,2,0,0
+all,0,1969,1560,0.5526,881,611,148,102,20
