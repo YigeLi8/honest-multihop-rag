@@ -3,6 +3,81 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-08
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 1159 distinct ids
+with replacements, none already logged but 2612.02064); every title
+screened by keyword and by eye, 8 abstracts read, two bodies in part.
+Marginal-Utility Gating (2612.09200, admit a passage only when it moves
+the answer, medical QA, no multi-hop), DIVA (2610.32181, stop asking when
+no check can change the decision, not QA), sibling action values for
+search agents (2612.09357, trained 3B/7B policies) and CHASE (2612.09862,
+conformal pruning over knowledge-graph walks) read and left out.
+
+- 2026, When Evidence Metrics Disagree? Controlled Evaluation of Budgeted
+  Multi-Hop Question Answering (arXiv 2612.09880). A protocol (CEAP) that
+  ties every evidence annotation to its source occurrence, counts the
+  tokens actually shown to the reader, and varies one pipeline stage at a
+  time. On HotpotQA, with the predictions held fixed, the definition of a
+  match moves measured coverage: two retrievers level under whole-unit
+  equality (-0.01 points) are 2.01 [0.12, 3.89] apart when a slot counts
+  as matched by containment in a selectable passage; over the corpus exact
+  coverage is 21.35% and exact-or-contained 51.31%. On MuSiQue an expanded
+  proposal family's best-case headroom (25.89 against 17.02 F1) falls to
+  -0.04 [-0.91, 0.74] against the binary one once candidate counts and
+  lengths are matched. Paired question-level bootstrap, Qwen3.5-4B and
+  Qwen2.5-7B readers at 192-768 token caps. For this work: two things the
+  repo already says as caveats, measured. The "read / dropped / never
+  retrieved" placement of `agent_losses` is one match definition (exact
+  string per sentence), and its counts would move under containment or a
+  passage unit the way theirs do, which is a reason to report the
+  placement's definition beside every count and not to compare placements
+  across definitions. And the agent reads 3.7 sentences against ircot's
+  13.1: comparisons of what each "saw" are not length-matched, so "EM where
+  read" (0.618 against 0.500) mixes notebook length with notebook quality.
+  A length-matched control (ircot's read cut to the agent's sentence count
+  by its own order) is the form their matched alternatives suggest; the A2
+  control (the single agent's full context, 0.032 below its notebook) is
+  the other direction of the same question.
+
+- 2026, DAGent: Evaluate-then-Grow Planning for Deep Research Agents
+  (arXiv 2609.39154, NeurIPS 2026). A DAG multi-agent system whose
+  orchestrator grows the task graph one batch at a time, conditioned on
+  each finished node's answer, a self-reported confidence and a list of
+  uncertainties (Success / Uncertain / Not Found), instead of planning the
+  whole graph first and patching it after a failure. Each node, the answer
+  node included, gets only its direct dependencies' compact summaries, with
+  full transcripts on request. Same architecture, training-free, Qwen3-32B,
+  one greedy pass: grow-as-you-go 47.3 / 55.3 / 65.0 against plan-then-patch
+  42.0 / 50.5 / 61.0 on BrowseComp-Plus (150), GAIA text (103) and
+  xbench-DeepSearch (100), with 18-40% fewer tokens and 21-35% fewer tool
+  calls; no test, no paired counts, no multi-hop QA set, and no analysis
+  of a wrong node's answer carried downstream. For this work: it is the
+  planner question Stage 6b's counts keep landing on, run the other way.
+  The agent's plan is written before any lookup runs, and held out the
+  one-lookup bridge plans lose on the second hop no lookup asks for (5 Dec:
+  70 of 504 never retrieved; 7 Dec: most of the dropped ones by hand). A
+  plan grown after the first lookup's answer is the general form of the
+  change the plan already names (a lookup for the entity the first answer
+  names); their ablation says it can be cheaper, not dearer, than a fixed
+  plan, which matters at 2.7x ircot's calls. Their numbers are on deep
+  research tasks with a 32B model and unpaired, so they say nothing about
+  a 7B planner on hotpot; the change would still need its own matched
+  control and fresh questions.
+
+- 2026, WikiSetRisk: Bounded Graph-Conditioned Evidence-Set Retrieval for
+  LLM-Compiled Wikis (arXiv 2612.09466, AAAI-27). Before reading, choose a
+  jointly sufficient page set from a directory, then allow at most one
+  graph-aware proposal, accepted only when it is valid and has more
+  induced-edge support. On 350 frozen MuSiQue items, Page Complete@5 +4.57
+  [2.00, 7.43] over the primary policy, and +4.29 [2.00, 6.86] from the
+  graph input against a matched-call no-link self-refinement; 32% fewer
+  tokens than always refining. For this work: the matched-call no-link
+  control is the one the Stage 6-7 evidence-graph item already asks for
+  (the query-free degree control), here given as one bounded action
+  rather than a strategy a memory chooses. Retrieval-only (set
+  completeness), no QA accuracy.
+
 ## 2026-12-07
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 277 distinct ids,
