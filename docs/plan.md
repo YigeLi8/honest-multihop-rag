@@ -3654,3 +3654,17 @@ chosen from them needs fresh questions for its confirmation.
       bytes only, as before. Manifest (`--keep-observed`): 637 committed
       files, 3 more than on 6 Dec, all observed; 287 rows observed, 417 by
       name, 47 written by no command (unchanged).
+      8 Dec, the readme draft's agent section gets the held-out trace
+      counts of 4 to 7 Dec, read by `scripts/readme_draft.py` from
+      `agent_heldout_hotpot_shares.csv`, `agent_misses_hotpot_heldout_
+      shape.csv` and `agent_comparisons_hotpot_heldout_kinds.csv` (43 files
+      read, 40 before): where the wrong answers are on explore against held
+      out with Wilson and Newcombe intervals, the bridge plans by shape with
+      the never-retrieved split, and the comparison kinds against ircot
+      G+titles+B6. Marked as counts, not tests. Each sentence of prose under
+      them has a check against its file (only the no-retrieved-sentence
+      reply moves held out; one-lookup plans lowest, the gap in never
+      retrieved and level elsewhere; every comparison kind level, the long
+      kind a floor). The hand readings stay in this file and out of the
+      draft, which carries only numbers a results file holds. The rest of
+      the draft regenerates byte-identical.

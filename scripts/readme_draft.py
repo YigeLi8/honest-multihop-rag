@@ -433,6 +433,79 @@ def agent_confirm_tables(R):
     return primary, split, desc, losses
 
 
+def share(r, side):
+    return (f"{r[side + '_k']}/{r[side + '_n']} {f3(r[side + '_share'])} "
+            f"[{f3(r[side + '_lo'])}, {f3(r[side + '_hi'])}]")
+
+
+def agent_heldout_tables(R):
+    """The trace counts read after the confirmation landed: the same counts
+    on explore and on the 2000 held-out questions, the bridge questions by
+    plan shape, and the held-out comparison questions by kind. Descriptive:
+    none of these was a preregistered test."""
+    name = "agent_heldout_hotpot_shares.csv"
+    rows = []
+    picks = (("place", "in_context", "string read, of wrong"),
+             ("place", "dropped", "retrieved, not kept, of wrong"),
+             ("place", "not_retrieved", "never retrieved, of wrong"),
+             ("read", "not_credited", "the gold in another form or a span of it, of string read"),
+             ("read", "nowhere", "a reply in no retrieved sentence, of string read"),
+             ("drop", "last", "decided at the last lookup's keep step, of dropped"),
+             ("drop", "asked_other", "that lookup asked about something else, of dropped"),
+             ("lookup", "sub_gold", "some lookup came back with the gold, of wrong"))
+    outside = []
+    for sec, item, what in picks:
+        r = R.row(name, section=sec, item=item)
+        rows.append([what, share(r, "explore"), share(r, "heldout"),
+                     f"{sd(r['diff'])} {ci(r['diff_lo'], r['diff_hi'])}"])
+        if float(r["diff_lo"]) > 0 or float(r["diff_hi"]) < 0:
+            outside.append(item)
+    check(outside == ["nowhere"], "of these counts only the reply in no retrieved sentence moves held out")
+    places = table(["count (round 4 agent)", "explore, n=500", "held out, n=2000", "held out - explore [95% CI]"],
+                   rows)
+
+    miss = {r["shape"]: r for r in R.rows("agent_misses_hotpot_heldout_shape.csv") if r["qtype"] == "bridge"}
+    srows = []
+    for shape, what in (("one", "one lookup"), ("parallel", "parallel lookups"), ("chain", "a chain (#k)")):
+        r = R.row(name, section="shape", item=shape)
+        m = miss[shape]
+        check(int(m["n"]) == int(r["heldout_n"]), f"{shape}: the two held-out files count the same plans")
+        srows.append([what, share(r, "explore"), share(r, "heldout"),
+                      f"{m['never']}/{m['n']} {f3(int(m['never']) / int(m['n']))}",
+                      f"{int(m['wrong']) - int(m['never'])}/{m['n']} "
+                      f"{f3((int(m['wrong']) - int(m['never'])) / int(m['n']))}"])
+    one, chain = miss["one"], miss["chain"]
+    rest = lambda m: (int(m["wrong"]) - int(m["never"])) / int(m["n"])
+    check(int(one["never"]) / int(one["n"]) - int(chain["never"]) / int(chain["n"]) > 0.1
+          and abs(rest(one) - rest(chain)) < 0.02,
+          "held out, the one-lookup gap is in the never-retrieved answers and level elsewhere")
+    check(int(one["other_gold_all"]) == int(one["located"]), "the first hop was found in every located one-lookup miss")
+    check(int(one["named_never"]) + int(one["named_answer_only"]) > 0.8 * int(one["located"]),
+          "for most located one-lookup misses no lookup or search named the answer's paragraph")
+    held = {s: float(R.row(name, section="shape", item=s)["heldout_share"]) for s in ("one", "parallel", "chain")}
+    check(min(held, key=held.get) == "one", "held out, one-lookup bridge plans have the lowest EM")
+    shapes = table(["bridge plan", "EM, explore", "EM, held out", "never retrieved, held out",
+                    "other wrong, held out"], srows)
+
+    crows = []
+    kinds = "agent_comparisons_hotpot_heldout_kinds.csv"
+    for kind, what in (("yesno", "yes / no"), ("named", "the gold is a compared thing named in the question"),
+                       ("long", "the gold is a compared thing written out in full"), ("other", "another attribute")):
+        a = R.row(kinds, kind=kind, run="agent")
+        r = R.row(kinds, kind=kind, run="it")
+        check(float(r["d_em_lo"]) <= 0 <= float(r["d_em_hi"]), f"comparison {kind}: agent and IT are level")
+        # d_em, won and lost are the agent's, against the run on the row
+        check(abs(float(a["em"]) - float(r["em"]) - float(r["d_em"])) < 1e-3, f"comparison {kind}: d_em is agent - IT")
+        crows.append([what, a["n"], f"{f3(r['em'])} -> {f3(a['em'])}",
+                      f"{sd(r['d_em']) if float(r['d_em']) else '0.000'} {ci(r['d_em_lo'], r['d_em_hi'])}",
+                      f"{r['lost']} / {r['won']}", pv(r["p"]), f"{f3(a['paras2_share'])} / {f3(r['paras2_share'])}"])
+    check(all(float(R.row(kinds, kind="long", run=x)["em"]) < 0.1 for x in ("agent", "it")),
+          "the long comparison kind is a floor for both runs")
+    comps = table(["comparison kind", "n", "EM, IT -> agent", "diff [95% CI]", "lost / won", "p",
+                   "both gold paragraphs read, agent / IT"], crows)
+    return places, shapes, comps
+
+
 def plots(R):
     want = ["hybrid_ircot_hotpot_confirm_2x2.png", "bm25_hotpot_confirm_2x2.png",
             "hotpot_confirm_decomposition.png", "hybrid_ircot_hotpot_confirm_per_hop.png",
@@ -573,6 +646,44 @@ per-sentence string test, so "read" is a lower bound):
 
 {agent_confirm_losses}
 
+Where it loses, read from the same runs' traces after the confirmation
+landed (`docs/plan.md`, Stage 6b, "From the traces", 4 to 7 Dec). These are
+counts, not tests: none was preregistered, many were read, and some
+difference of this size was to be expected among them by chance. Shares are
+of the round 4 agent's wrong answers (Wilson intervals; the held-out column
+pools hotpot_confirm and hotpot_confirm2; explore and held out are different
+questions, so the difference has a Newcombe interval, not a paired one).
+From `results/agent_heldout_hotpot_shares.csv`:
+
+{agent_heldout_places}
+
+Held out the wrong answers sit where they sat on explore. The one count that
+moves is a final reply written in no retrieved sentence (the plan reads
+these by hand: replies the B6 guard sent to a second read, many of them the
+gold in a form the text does not write).
+
+Bridge questions by the shape of the plan the agent wrote before any lookup
+ran (EM with Wilson intervals from the shares file; never retrieved and the
+other wrong answers from `results/agent_misses_hotpot_heldout_shape.csv`):
+
+{agent_heldout_shapes}
+
+Held out, plans of a single lookup are the weakest shape, and the gap to
+chains is all in answers never retrieved; outside those the shapes lose
+about as often. In every located one-lookup miss the other gold paragraph
+was retrieved, and in most of them no lookup, search or question named the
+answer's paragraph (at most a lookup's answer did). The
+model picks the shape, so this is not what a chain would have done on the
+same questions.
+
+The comparison questions held out, by what the gold is, the agent against
+ircot G+titles+B6 on the same ids (`results/agent_comparisons_hotpot_heldout_kinds.csv`):
+
+{agent_heldout_comps}
+
+The agent and ircot are level in every kind, and the long kind is a floor
+for both under exact match.
+
 How it was chosen (development folds: hotpot explore, positions 0-499 of
 dev, and train_hard; every number here was chosen on the folds it is
 measured on, so these are not results):
@@ -667,11 +778,13 @@ def main():
     prose_checks(R)
     agent_paired, agent_losses = agent_tables(R)
     agent_confirm, agent_split, agent_desc, agent_confirm_losses = agent_confirm_tables(R)
+    heldout_places, heldout_shapes, heldout_comps = agent_heldout_tables(R)
     page = TEMPLATE.format(confirm=confirm_tables(R), prereg=prereg_table(R),
                            decomposition=decomposition_table(R), interventions=interventions_table(R),
                            stop=stop_table(R), stop_note=stop_note(R), gates=gates_table(R), agent_paired=agent_paired,
                            agent_confirm=agent_confirm, agent_split=agent_split, agent_desc=agent_desc,
-                           agent_confirm_losses=agent_confirm_losses,
+                           agent_confirm_losses=agent_confirm_losses, agent_heldout_places=heldout_places,
+                           agent_heldout_shapes=heldout_shapes, agent_heldout_comps=heldout_comps,
                            agent_losses=agent_losses, plots=plots(R), used="")
     page = page.replace("<!-- files read:  -->", "<!-- files read: " + ", ".join(R.used) + " -->")
     Path(args.out).write_text(page)

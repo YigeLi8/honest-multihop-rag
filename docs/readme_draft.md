@@ -244,6 +244,62 @@ per-sentence string test, so "read" is a lower bound):
 | hotpot_confirm2 | round 4 agent | 1000 | 0.562 | 438 | 306 | 78 | 43 | 11 | 3 | 7.7 | `agent_confirm_hotpot_confirm2_losses.csv` |
 | hotpot_confirm2 | 4 Nov agent | 1000 | 0.526 | 474 | 292 | 127 | 45 | 10 | 76 | 7.2 | `agent_confirm_hotpot_confirm2_losses.csv` |
 
+Where it loses, read from the same runs' traces after the confirmation
+landed (`docs/plan.md`, Stage 6b, "From the traces", 4 to 7 Dec). These are
+counts, not tests: none was preregistered, many were read, and some
+difference of this size was to be expected among them by chance. Shares are
+of the round 4 agent's wrong answers (Wilson intervals; the held-out column
+pools hotpot_confirm and hotpot_confirm2; explore and held out are different
+questions, so the difference has a Newcombe interval, not a paired one).
+From `results/agent_heldout_hotpot_shares.csv`:
+
+| count (round 4 agent) | explore, n=500 | held out, n=2000 | held out - explore [95% CI] |
+|---|---|---|---|
+| string read, of wrong | 149/212 0.703 [0.638, 0.760] | 622/894 0.696 [0.665, 0.725] | -0.007 [-0.072, +0.064] |
+| retrieved, not kept, of wrong | 32/212 0.151 [0.109, 0.205] | 150/894 0.168 [0.145, 0.194] | +0.017 [-0.042, +0.066] |
+| never retrieved, of wrong | 28/212 0.132 [0.093, 0.184] | 102/894 0.114 [0.095, 0.137] | -0.018 [-0.074, +0.027] |
+| the gold in another form or a span of it, of string read | 72/149 0.483 [0.404, 0.563] | 289/622 0.465 [0.426, 0.504] | -0.019 [-0.107, +0.070] |
+| a reply in no retrieved sentence, of string read | 2/149 0.013 [0.004, 0.048] | 44/622 0.071 [0.053, 0.094] | +0.057 [+0.019, +0.082] |
+| decided at the last lookup's keep step, of dropped | 27/32 0.844 [0.682, 0.931] | 133/150 0.887 [0.826, 0.928] | +0.043 [-0.064, +0.209] |
+| that lookup asked about something else, of dropped | 23/32 0.719 [0.546, 0.844] | 98/150 0.653 [0.574, 0.725] | -0.065 [-0.214, +0.121] |
+| some lookup came back with the gold, of wrong | 27/212 0.127 [0.089, 0.179] | 112/894 0.125 [0.105, 0.149] | -0.002 [-0.058, +0.043] |
+
+Held out the wrong answers sit where they sat on explore. The one count that
+moves is a final reply written in no retrieved sentence (the plan reads
+these by hand: replies the B6 guard sent to a second read, many of them the
+gold in a form the text does not write).
+
+Bridge questions by the shape of the plan the agent wrote before any lookup
+ran (EM with Wilson intervals from the shares file; never retrieved and the
+other wrong answers from `results/agent_misses_hotpot_heldout_shape.csv`):
+
+| bridge plan | EM, explore | EM, held out | never retrieved, held out | other wrong, held out |
+|---|---|---|---|---|
+| one lookup | 72/127 0.567 [0.480, 0.650] | 235/504 0.466 [0.423, 0.510] | 70/504 0.139 | 199/504 0.395 |
+| parallel lookups | 52/102 0.510 [0.414, 0.605] | 209/389 0.537 [0.488, 0.586] | 15/389 0.039 | 165/389 0.424 |
+| a chain (#k) | 97/175 0.554 [0.480, 0.626] | 402/695 0.578 [0.541, 0.615] | 14/695 0.020 | 279/695 0.401 |
+
+Held out, plans of a single lookup are the weakest shape, and the gap to
+chains is all in answers never retrieved; outside those the shapes lose
+about as often. In every located one-lookup miss the other gold paragraph
+was retrieved, and in most of them no lookup, search or question named the
+answer's paragraph (at most a lookup's answer did). The
+model picks the shape, so this is not what a chain would have done on the
+same questions.
+
+The comparison questions held out, by what the gold is, the agent against
+ircot G+titles+B6 on the same ids (`results/agent_comparisons_hotpot_heldout_kinds.csv`):
+
+| comparison kind | n | EM, IT -> agent | diff [95% CI] | lost / won | p | both gold paragraphs read, agent / IT |
+|---|---|---|---|---|---|---|
+| yes / no | 121 | 0.860 -> 0.835 | -0.025 [-0.083, +0.041] | 9 / 6 | 0.607 | 0.843 / 0.975 |
+| the gold is a compared thing named in the question | 175 | 0.766 -> 0.754 | -0.011 [-0.086, +0.063] | 23 / 21 | 0.880 | 0.823 / 1.000 |
+| the gold is a compared thing written out in full | 47 | 0.043 -> 0.043 | 0.000 [+0.000, +0.000] | 0 / 0 | 1.000 | 0.723 / 1.000 |
+| another attribute | 69 | 0.377 -> 0.362 | -0.015 [-0.101, +0.087] | 6 / 5 | 1.000 | 0.855 / 0.986 |
+
+The agent and ircot are level in every kind, and the long kind is a floor
+for both under exact match.
+
 How it was chosen (development folds: hotpot explore, positions 0-499 of
 dev, and train_hard; every number here was chosen on the folds it is
 measured on, so these are not results):
@@ -320,4 +376,4 @@ results only.
 
 Author: Yige Li
 
-<!-- files read: hotpot_confirm_decomposition.csv, 2wiki_confirm_decomposition.csv, interventions_hotpot_confirm_paired.csv, interventions_musique_confirm_paired.csv, interventions_2wiki_confirm_paired.csv, agent_dev_hotpot_explore_paired.csv, agent_dev4_both_hotpot_pooled_paired.csv, agent_dev4_vs_ircot_hotpot_pooled_paired.csv, agent_dev4_both_hotpot_explore_losses.csv, agent_dev4_both_hotpot_train_hard_losses.csv, agent_confirm_hotpot_pooled_paired.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm2_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm2_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm2_qa.csv, orchestrator_hotpot_confirm_qa.csv, orchestrator_hotpot_confirm2_qa.csv, agent_confirm_hotpot_confirm_paired.csv, agent_confirm_hotpot_confirm2_paired.csv, agent_confirm_hotpot_confirm_losses.csv, agent_confirm_hotpot_confirm2_losses.csv, musique_confirm_decomposition.csv, confirm_prereg.csv, interventions_hotpot_confirm_summary.csv, interventions_musique_confirm_summary.csv, interventions_2wiki_confirm_summary.csv, hotpot_stop_audit_summary.csv, musique_stop_audit_summary.csv, hotpot_arms_routed.csv, musique_mac_arms_routed.csv, 2wiki_arms_routed.csv, arms_foldsplit/musique_mac_arms_routed.csv, hybrid_ircot_hotpot_confirm_qa.csv, hybrid_ircot_k20_hotpot_confirm_qa.csv, reader_ctx_hotpot_confirm_paired.csv, orchestrator_mem_hotpot_explore_paired.csv, orchestrator_mem2_hotpot_explore_paired.csv, agent_memory/build_summary2.csv -->
+<!-- files read: hotpot_confirm_decomposition.csv, 2wiki_confirm_decomposition.csv, interventions_hotpot_confirm_paired.csv, interventions_musique_confirm_paired.csv, interventions_2wiki_confirm_paired.csv, agent_dev_hotpot_explore_paired.csv, agent_dev4_both_hotpot_pooled_paired.csv, agent_dev4_vs_ircot_hotpot_pooled_paired.csv, agent_dev4_both_hotpot_explore_losses.csv, agent_dev4_both_hotpot_train_hard_losses.csv, agent_confirm_hotpot_pooled_paired.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm2_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm2_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm2_qa.csv, orchestrator_hotpot_confirm_qa.csv, orchestrator_hotpot_confirm2_qa.csv, agent_confirm_hotpot_confirm_paired.csv, agent_confirm_hotpot_confirm2_paired.csv, agent_confirm_hotpot_confirm_losses.csv, agent_confirm_hotpot_confirm2_losses.csv, agent_heldout_hotpot_shares.csv, agent_misses_hotpot_heldout_shape.csv, agent_comparisons_hotpot_heldout_kinds.csv, musique_confirm_decomposition.csv, confirm_prereg.csv, interventions_hotpot_confirm_summary.csv, interventions_musique_confirm_summary.csv, interventions_2wiki_confirm_summary.csv, hotpot_stop_audit_summary.csv, musique_stop_audit_summary.csv, hotpot_arms_routed.csv, musique_mac_arms_routed.csv, 2wiki_arms_routed.csv, arms_foldsplit/musique_mac_arms_routed.csv, hybrid_ircot_hotpot_confirm_qa.csv, hybrid_ircot_k20_hotpot_confirm_qa.csv, reader_ctx_hotpot_confirm_paired.csv, orchestrator_mem_hotpot_explore_paired.csv, orchestrator_mem2_hotpot_explore_paired.csv, agent_memory/build_summary2.csv -->
