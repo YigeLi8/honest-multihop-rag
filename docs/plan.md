@@ -3231,6 +3231,45 @@ is a word test that calls a lookup naming the entity in another form
 "other", and these are the folds preregistration 3 spent, so a change
 chosen from them needs fresh questions for its confirmation.
 
+9 Dec, every round's wins and losses by place, explore only. Each round
+was decided on its paired total, and only round 4 has its moves by place
+(`_moves.csv`, 22 Nov); a change could win at one place and lose at
+another and net to nothing (the sign flips by evidence state of
+2612.11788, paper log 9 Dec). `python -m src.eval.agent_moves --pair NAME
+BASE ARM ...` (`by_place`, `test_agent_moves`; the call is in
+`scripts/run_all.sh`) writes `results/agent_moves_rounds_hotpot_explore_
+by_place.csv`: for each arm against its own control on the same 500 ids,
+the answers it won by where the control had lost them, the answers it
+lost by where it lost them, by question type. The places are
+`agent_losses`' string test; gold read only to place. Every row's won and
+lost equal the round's table above.
+
+- The kept changes win almost only and from where they were aimed: the
+  guard 5 won and 3 lost, all in the read but one loss; the wide read 10 / 1, 7
+  of the wins from dropped; the unsupported read 6 / 2, 3 from the read
+  and 3 from dropped; keepans 3 / 1 and thin 1 / 0, from dropped but one.
+  The flag for a sign that depends on the place is set on the guard and
+  the unsupported read, each by a single lost question (one to dropped,
+  one to never retrieved), not a pattern.
+- The two read changes not kept cancel inside one place, not across
+  places: the notes win 24 and lose 29 in the read (3 won from dropped),
+  titles 16 and 21 in the read, 8 and 7 in dropped. They change which
+  answer is read from the same notebook, both ways.
+- One search loses at every place: 23 lost to the read against 17 won
+  there, 14 to dropped against 5, 9 to never retrieved against none.
+- Round 1's agent to round 4's: 22 won, 4 lost, net +18 (0.540 to 0.576);
+  11 of the wins from dropped, 10 from the read, 1 never retrieved.
+  Comparison questions moved by one.
+
+What this suggests, not decided here: on this fold no kept change hid a
+loss at one place behind a gain at another; the places where the agent
+still loses (the read, the plan's missing last hop) are not where any
+kept change took from. Reporting a round's moves by place costs nothing
+and belongs beside its paired total from the next round on. What the
+count cannot show: with 1 to 10 moved questions per kept arm, a place
+split would need far more questions to be seen, and these are the
+questions the changes were chosen on.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

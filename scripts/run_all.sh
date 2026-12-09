@@ -432,6 +432,15 @@ if stage analyses cpu; then
   $PY -m src.eval.agent_reads --results "$RES" --run orchestrator_guard_wide_unsup_keepans_thin$E --out agent_reads_dev4_hotpot_explore
   $PY -m src.eval.agent_moves --results "$RES" --base orchestrator_guard_wide_unsup$E \
       --arm orchestrator_guard_wide_unsup_keepans_thin$E --out agent_moves_dev4_hotpot_explore
+  # every round's arms against their controls, wins and losses by place (9 Dec)
+  O=orchestrator; U=orchestrator_guard_wide_unsup
+  $PY -m src.eval.agent_moves --results "$RES" --out agent_moves_rounds_hotpot_explore \
+      --pair r1_notes $O$E ${O}_notes$E --pair r1_guard $O$E ${O}_guard$E \
+      --pair r1_notes_guard $O$E ${O}_notes_guard$E --pair r1_one_search $O$E ${O}_s1$E \
+      --pair r2_wide ${O}_guard$E ${O}_guard_wide$E --pair r3_unsup ${O}_guard_wide$E $U$E \
+      --pair r3_titles ${O}_guard_wide$E ${O}_guard_wide_titles$E \
+      --pair r4_keepans $U$E ${U}_keepans$E --pair r4_thin $U$E ${U}_thin$E \
+      --pair r4_both_vs_keepans ${U}_keepans$E ${U}_keepans_thin$E --pair r1_to_r4 $O$E ${U}_keepans_thin$E
   $PY -m src.eval.agent_drops --results "$RES" --run orchestrator_guard_wide_unsup_keepans_thin$E --out agent_drops_hotpot_explore
   $PY -m src.eval.agent_plans --results "$RES" --run orchestrator_guard_wide_unsup_keepans_thin$E \
       --base orchestrator$E --out agent_plans_hotpot_explore

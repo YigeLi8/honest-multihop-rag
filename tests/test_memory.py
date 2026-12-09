@@ -3165,6 +3165,23 @@ def test_agent_moves():
     k = {r["kind"]: r for r in kinds}
     assert k["all"]["n"] == 1 and k["all"]["thin"] == 1 and k["all"]["same_reply"] == 1
 
+    # by place, from the same synthetic traces: q1 won from dropped, nothing lost
+    ob = {i: mv.outcome(base[0][i], base[1][i], *gold) for i in g}
+    oa = {i: mv.outcome(arm[0][i], arm[1][i], *gold) for i in g}
+    assert ob == {"q1": "dropped", "q2": "dropped", "q3": "dropped", "q4": "right"}
+    assert oa == {"q1": "right", "q2": "in_context", "q3": "dropped", "q4": "right"}
+    rows = {r["qtype"]: r for r in mv.by_place(ob, oa, {i: "bridge" for i in g}, "x")}
+    assert rows["all"]["won"] == 1 and rows["all"]["won_dropped"] == 1 and rows["all"]["lost"] == 0
+    assert rows["all"]["split"] == 0 and rows["comparison"]["n"] == 0 and rows["bridge"]["net"] == 1
+    # a sign that depends on the place: won from dropped, lost to in_context
+    ob2 = {"a": "dropped", "b": "right", "c": "right", "d": "not_retrieved"}
+    oa2 = {"a": "right", "b": "in_context", "c": "right", "d": "not_retrieved"}
+    r = mv.by_place(ob2, oa2, {"a": "bridge", "b": "comparison", "c": "bridge", "d": "bridge"})
+    r = {x["qtype"]: x for x in r}
+    assert (r["all"]["won"], r["all"]["lost"], r["all"]["net"], r["all"]["split"]) == (1, 1, 0, 1)
+    assert r["all"]["lost_in_context"] == 1 and r["bridge"]["split"] == 0
+    assert r["comparison"]["lost"] == 1 and r["comparison"]["net"] == -1
+
 
 def test_agent_echoes():
     from src.eval import agent_echoes as ec

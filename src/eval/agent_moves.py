@@ -22,6 +22,18 @@ agent_losses (in_context, dropped, not_retrieved, yesno_gold). Writes:
   results/<out>_kind.csv    the moved ones that are still wrong with the
                             string read, by kind of reply and HOW
 
+With --pair NAME BASE ARM (repeatable) instead of --base and --arm, writes
+only
+
+  results/<out>_by_place.csv  per pair and question type (all, bridge,
+                            comparison): the answers the arm won, by where
+                            the base had lost them (won_<place>), and the
+                            answers it lost, by where the arm lost them
+                            (lost_<place>), with net = won - lost. A change
+                            whose net is above zero at one place and below
+                            at another has a sign that depends on the place
+                            (split = 1), which its paired total hides.
+
 HOW, for a question whose gold string is in what the arm read: the first
 sentence read that holds it was
 
@@ -121,14 +133,60 @@ def tables(base, arm, gold, titles, questions):
     return moves, moved, kinds
 
 
+def by_place(ob, oa, qtypes, name=""):
+    """Wins and losses by place for one pair of runs. ob and oa map a
+    question id to its outcome (OUTCOMES) in base and arm; qtypes maps it to
+    its question type."""
+    assert set(ob) == set(oa), "the two runs must hold the same question ids"
+    rows = []
+    for qt in ("all", "bridge", "comparison"):
+        ids = [i for i in ob if qt == "all" or qtypes[i] == qt]
+        row = {"pair": name, "qtype": qt, "n": len(ids)}
+        won = [ob[i] for i in ids if ob[i] != "right" and oa[i] == "right"]
+        lost = [oa[i] for i in ids if ob[i] == "right" and oa[i] != "right"]
+        row.update({"won": len(won), "lost": len(lost), "net": len(won) - len(lost)})
+        nets = []
+        for p in PLACES:
+            w, l = won.count(p), lost.count(p)
+            row.update({f"won_{p}": w, f"lost_{p}": l})
+            nets.append(w - l)
+        row["split"] = int(max(nets) > 0 and min(nets) < 0)
+        rows.append(row)
+    return rows
+
+
+def place_tables(results, pairs, data):
+    out = []
+    gold = None
+    for name, b, a in pairs:
+        (brows, btr), (arows, atr) = load_run(results, b), load_run(results, a)
+        assert set(brows) == set(arows), f"{name}: the two runs must hold the same question ids"
+        if gold is None or set(gold) != set(brows):
+            gold = load_gold(data, brows)
+        ob = {i: outcome(brows[i], btr[i], *gold[i]) for i in brows}
+        oa = {i: outcome(arows[i], atr[i], *gold[i]) for i in brows}
+        out += by_place(ob, oa, {i: brows[i]["qtype"] for i in brows}, name)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", required=True)
-    ap.add_argument("--arm", required=True)
+    ap.add_argument("--base")
+    ap.add_argument("--arm")
+    ap.add_argument("--pair", nargs=3, action="append", metavar=("NAME", "BASE", "ARM"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--data", nargs="+", default=["data/processed/hotpotqa_dev.jsonl"])
     ap.add_argument("--results", default="results")
     args = ap.parse_args(argv)
+    if args.pair:
+        t = place_tables(args.results, args.pair, args.data)
+        write(f"{Path(args.results) / args.out}_by_place.csv", t)
+        w = csv.DictWriter(sys.stdout, fieldnames=list(t[0]))
+        w.writeheader()
+        w.writerows(t)
+        return
+    if not (args.base and args.arm):
+        ap.error("give --base and --arm, or --pair")
     base = load_run(args.results, args.base)
     arm = load_run(args.results, args.arm)
     gold = load_gold(args.data, base[0])
