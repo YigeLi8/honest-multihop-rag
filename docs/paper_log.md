@@ -3,6 +3,60 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-09
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 584 distinct ids
+with replacements, none already logged); every title screened, 15
+abstracts read, one body in part. Quote-gated verification on PubMedQA
+(2612.12552), chain-of-thought error cascades in maths (2612.11852), a
+regression-gated skill library for web agents (2612.13341) and failure
+attribution on WebArena and AppWorld (2612.12383) read and left out.
+
+- 2026, Not Every Workflow Helps: Discover, Verify, and Assemble
+  Workflows for Agentic RAG (arXiv 2612.11788). Reuses workflows
+  extracted from an agent's own past runs, and names three ways that
+  reuse hurts: a workflow's gain changes sign across evidence states
+  (Workflow Reversal; in their operation-level audit retrieval is +0.186
+  on hop-deficient questions and -0.147 on noise-dominated ones), the
+  agent re-enters the same noisy region (Noise Amplification Loop), and a
+  workflow's trajectory success barely tracks its paired gain over doing
+  nothing (Success Mismatch; Spearman 0.02, [-0.34, 0.59], while success
+  tracks how easy the region already is, 0.67). REMEDY-RAG admits a
+  workflow only after its gain over no intervention, conditioned on the
+  starting evidence state, has been verified, and otherwise does nothing.
+  Frozen Qwen3-8B executor, 1000 questions each of NQ, TriviaQA,
+  HotpotQA, 2Wiki and MuSiQue: 50.8 macro F1, +1.56 [0.73, 2.41] over
+  the strongest baseline, paired bootstrap over three seeds with Holm.
+  For this work: the closest published counterpart to the memory study's
+  five closed gates, and a reading of why they closed. The memories here
+  stored past retrieval outcomes and reused them by outcome; their
+  Success Mismatch says outcome is not the reused behaviour's paired
+  contribution and favours questions that were easy anyway, which is the
+  shuffled-copy and repeat-the-old-arm controls' result put as a
+  mechanism. Their admission rule, a verified paired gain over a
+  no-intervention control per evidence state, is what this repo applied
+  only afterwards, as the gates; it should be cited beside the negative
+  result as the design that already does it. For Stage 6b, Workflow
+  Reversal is a warning about averages: a change could help the dropped
+  answers and hurt the read ones and net to nothing, so each round's
+  paired effect belongs beside its moves by loss place (round 4's
+  `_moves.csv` already does this; rounds 1 to 3 report wins by place in
+  prose only).
+
+- 2026, What Do Extra LLM Calls Buy? A Break-Even Analysis of Voting,
+  Discussion, and Cascades in Financial Numerical QA (arXiv 2612.13402).
+  Prices extra API calls and the errors left over in dollars, five LLMs
+  on 1,047 FinQA and 695 TAT-QA questions: extra calls mostly break ties,
+  discussion mends a wrong majority on at most 1.6% of questions, the
+  cascades frozen on development fail non-inferiority, and some
+  break-even gains sit below the minimum detectable effect. Abstract
+  only. For this work: not multi-hop, so a citation for method. The
+  agent's confirmed +0.022 EM over ircot comes at 2.7 times the calls; the
+  write-up should give that gain with the smallest effect 2000 paired
+  questions resolve at the observed discordance and a per-call figure
+  (0.022 over 4.9 more calls, about 0.0045 EM per extra call), not only its p value, so
+  a reader can price it.
+
 ## 2026-12-08
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 1159 distinct ids
