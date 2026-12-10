@@ -3,6 +3,87 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-10
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 330 distinct ids
+without replacements, none already logged); every title screened, 12
+abstracts read, three bodies in part. Evidence spread as a dense-retrieval
+difficulty axis (2612.14861), citation claim verification with agentic RAG
+(2612.14537), multi-turn GraphRAG with an evidence memory (2612.14996), a
+pre-prefill evidence selector (2612.14279), a harness-evolution system for
+deep research (2612.15230), a deconfounded memory for ML-engineering agents
+(2612.14007) and long-term agent memory as evidence access (2612.13756) read
+and left out.
+
+- 2026, ROPE: Relational Orchestration of Parallel Evidence for Multi-Hop
+  RAG (arXiv 2612.15038). One call compiles the question into relation
+  queries with dependencies, an unknown intermediate answer left as a
+  placeholder, and retrieves sentences for all of them in parallel; the
+  bindings are resolved afterwards, when sentences are assembled into
+  evidence groups. Their stated reason is the serial chain's failure, "an
+  early error can redirect all later retrieval". 1000 questions each of
+  HotpotQA, 2Wiki and MuSiQue (the HippoRAG2 sample), Qwen3-Embedding-0.6B,
+  GPT-4o-mini as reader: HotpotQA containment 70.9 against 69.7 for IRCoT;
+  complete-chain title recall at 300 tokens 81.4 against 75.5. Paired
+  bootstrap on the ablations, none on the main table. For this work: a
+  published plan shape the agent here does not have. The main agent's
+  chains paste the first lookup's answer into the next lookup, and the
+  trace counts put a wrong entity pasted on behind 8 of the 32 dropped
+  answers on explore and 4 of the 20 read by hand held out (24 Nov, 7
+  Dec); a placeholder plan searches the second hop's relation without
+  that entity. Against that, the held-out gap of 5 Dec is
+  one-lookup plans that never ask the second hop at all, which ROPE's
+  compiler would have to write; cite it beside any planner change as the
+  design that already avoids pasting, not as evidence that it would help a
+  7B planner.
+
+- 2026, ParetoPush: Expanding the Accuracy-Efficiency Frontier of Search
+  Agents Beyond Their Natural Rollouts (arXiv 2612.14034). Forces the
+  agent to answer after every tool call on its own rollouts and tracks its
+  confidence in the gold: on over 60% of trajectories it peaks at an
+  intermediate stop and then falls, 21-29% of natural stops are dominated
+  by an earlier stop at least as confident and cheaper, and stopping at
+  the best point in hindsight would add 4-14 EM for 23-29% fewer calls.
+  It then trains Qwen2.5-7B to stop there (SFT, GRPO and a token-level
+  distillation). 200 questions per benchmark, an LLM judge, no intervals or
+  seeds; the main table did not render in the HTML, so no per-benchmark
+  numbers here. For this work: the prefix audit is the stop audit's
+  question asked of an agent, and its decline after the peak is the
+  opposite sign to round 1 here, where cutting each lookup to one search
+  cost 0.048 EM (B3). The answer at every prefix is not in the committed
+  traces (only each lookup's final answer is), so the comparison needs a
+  Mac run with forced answers; cite it with the stop audit.
+
+- 2026, ProofKV: Compiling Complete Evidence Chains into Reusable KV
+  Memory for Structured-Evidence QA (arXiv 2612.14415). Keeps whole
+  evidence chains under a token budget instead of scoring spans one at a
+  time: at 512 tokens 46.0% of held-out MuSiQue questions keep a complete
+  gold chain against 27.0% for the same scorer ranking spans
+  independently; removing one link at equal bytes costs 10.6 to 15.6 F1
+  (HotpotQA paragraphs 69.3 to 53.7). Same-question, same-budget controls,
+  paired bootstrap and sign-flip tests with Holm, design settled on
+  held-out gates; an appendix places the first stage where the gold chain
+  is lost. For this work: the cleanest published "one missing link breaks
+  the chain" with matched bytes, and a loss-localisation table in the
+  spirit of `agent_losses`. The agent's keep steps score sentences per
+  lookup, which is their independent-ranking baseline in kind; the
+  one-sentence notebooks at EM 0.148 on explore (counted before round 4)
+  are the same
+  observation without a matched-budget control.
+
+- 2026, Improving the Improver: Does Recursive Harness Improvement Emerge
+  in Web Search Agents? (arXiv 2612.14010). A creator model edits a search
+  agent's harness generation after generation, each generation's creator
+  measured under identical conditions: evolved creators can beat the first
+  one, but the gains fluctuate across generations rather than accumulate,
+  which a first-against-last comparison hides. Abstract only. For this
+  work: Stage 6b is the same loop done by hand (one change, a matched
+  control, kept on the exploration folds) and reports round 1 to round 4
+  as one paired number (+0.036 on explore, 22 won / 4 lost). Each round
+  is also paired against its own control there, so the per-round record
+  exists; the write-up should show it round by round, with the rounds
+  where nothing was kept, rather than only first against last.
+
 ## 2026-12-09
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 584 distinct ids
