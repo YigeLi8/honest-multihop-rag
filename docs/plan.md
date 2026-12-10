@@ -3270,6 +3270,60 @@ count cannot show: with 1 to 10 moved questions per kept arm, a place
 split would need far more questions to be seen, and these are the
 questions the changes were chosen on.
 
+10 Dec, the confirmation's contrasts by place, held out and on explore.
+9 Dec read every round's moves by place on explore; the three tests of
+preregistration 3 were read only as paired totals. `python -m
+src.eval.agent_moves --pair ...` (the call is in `scripts/run_all.sh`)
+writes `results/agent_moves_confirm_hotpot_by_place.csv`: P1 (the round 4
+agent against ircot G+titles+B6), P2 (against ircot G+B6), P3 (against the
+4 Nov agent) and the 4 Nov agent against ircot as first run, on the 2000
+held-out questions pooled, and P1 to P3 on explore. No new code: `by_place`
+as on 9 Dec (`test_agent_moves`). Every row's won and lost equal the
+preregistration's (214 / 170, 242 / 119, 106 / 28, 234 / 162). A won
+answer is placed where the base lost it, a lost one where the arm lost it.
+ircot keeps no notebook, so it has no dropped place: against ircot the
+agent can lose to dropped and never win from it, and the split flag is
+set on every ircot pair for that reason alone.
+
+- P1 held out, net +44 (bridge +50, comparison -6): in the read +63 (won
+  168 that ircot read with the string there and answered wrong, lost 105
+  that the agent read and answered wrong), dropped -31, never retrieved
+  +15 (40 won, 25 lost), yes/no gold -3. On explore the same shape at a
+  quarter of the size: read +16, dropped -8, never retrieved +7, net +14.
+- So the confirmed margin over the ircot chosen for it is a better read
+  from a short notebook, about 63 questions in 2000, less about half of
+  that paid for in answers retrieved and not kept, with a small retrieval
+  gain from the lookups' own searches on top. The comparison questions'
+  -6 is read +5, dropped -6, never retrieved -2, yes/no gold -3.
+- P2 (ircot with the agent's answer step but no titles) is the same
+  pattern larger: read +116, dropped -20, never retrieved +27, net +123.
+  The two ircots are 79 questions apart (0.531 against 0.4915), and 53 of
+  the 79 are in the read: titles in ircot's read close mostly the place
+  where the agent leads.
+- P3, the rounds 1 to 4 held out, net +78: dropped +41 (46 won, 5 lost),
+  read +37 (54 / 17), never retrieved +1, yes/no gold -1. On explore +18:
+  dropped +10, read +8 (9 Dec's r1_to_r4). The kept changes take from
+  dropped and the read in about equal parts on fresh questions, as on the
+  fold they were chosen on, and lose little at any place (28 in 2000).
+- The 4 Nov agent against ircot as first run: read +103, dropped -49,
+  never retrieved +19, net +72. Rounds 1 to 4 cut what the agent pays to
+  dropped against an ircot from 49 lost (here) to 31 (P1, a different
+  ircot), and the read gain shrinks from +103 to +63 for the same reason:
+  P1's ircot reads better.
+
+What this suggests, not decided here: the agent's lead over ircot on
+fresh questions sits in one place, the read, and is cut by about half in
+another, dropped, which ircot cannot lose at. The 31 held-out answers P1
+lost to dropped are an upper figure for what any keep-step or plan change
+could add against this ircot, before such a change loses anything in the
+read; of the 150 dropped of 7 Dec, the other 119 are answers this ircot
+gets wrong as well. A planner change aimed at the one-lookup plans (5 and 7 Dec)
+would be scored against a control on the same plans, not against ircot,
+so this table bounds its effect on P1, not its paired effect. What the
+count cannot show: a place says where the answer was lost, not why the
+other system got it, and the confirmation folds are spent, so a change
+chosen from these counts needs fresh questions.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

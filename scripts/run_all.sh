@@ -467,6 +467,15 @@ if stage analyses cpu; then
   $PY -m src.eval.agent_comparisons --results "$RES" --out agent_comparisons_hotpot_heldout --agent "$(HO $KT)" \
       --runs a0="$(HO orchestrator)" it="$(HO hybrid_ircot_guard_titles_unsup)" \
       ib6="$(HO hybrid_ircot_guard_unsup)" i="$(HO hybrid_ircot)"
+  # the confirmation's contrasts by place, held out and on explore (10 Dec)
+  $PY -m src.eval.agent_moves --results "$RES" --out agent_moves_confirm_hotpot \
+      --pair p1_heldout "$(HO hybrid_ircot_guard_titles_unsup)" "$(HO $KT)" \
+      --pair p2_heldout "$(HO hybrid_ircot_guard_unsup)" "$(HO $KT)" \
+      --pair p3_heldout "$(HO orchestrator)" "$(HO $KT)" \
+      --pair a0_vs_ircot_heldout "$(HO hybrid_ircot)" "$(HO orchestrator)" \
+      --pair p1_explore hybrid_ircot_guard_titles_unsup$E $KT$E \
+      --pair p2_explore hybrid_ircot_guard_unsup$E $KT$E \
+      --pair p3_explore orchestrator$E $KT$E
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py
