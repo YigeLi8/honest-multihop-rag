@@ -3761,3 +3761,12 @@ chosen from these counts needs fresh questions.
       kind a floor). The hand readings stay in this file and out of the
       draft, which carries only numbers a results file holds. The rest of
       the draft regenerates byte-identical.
+      10 Dec, the recorded pass for the by-place tables of 9 and 10 Dec
+      (`run_all.sh --only data,analyses --record`, 20 minutes on linux).
+      The folds and every table of the analyses stage come out
+      byte-identical, `agent_moves_rounds_hotpot_explore_by_place.csv` and
+      `agent_moves_confirm_hotpot_by_place.csv` among them; the four
+      decomposition plots in bytes only, as before. Manifest
+      (`--keep-observed`): 639 committed files, 2 more than on 7 Dec, both
+      observed; 289 rows observed, 417 by name, 47 written by no command
+      (unchanged).
