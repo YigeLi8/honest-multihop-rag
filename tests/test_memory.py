@@ -3839,6 +3839,59 @@ def test_agent_heldout():
     assert d == 0 and lo < 0 < hi and abs(lo + hi) < 1e-9
 
 
+def test_agent_against():
+    from src.eval import agent_against as ag
+
+    texts = {"A::0": "Ann directed Film X.", "A::1": "She was born in Paris.",
+             "B::0": "Bob lived in Rome.", "C::0": "Carl was born in Oslo."}
+    gold = (["Paris"], texts)
+    gold_ids = ["A::0", "A::1"]
+    ret = ["A::0", "A::1", "B::0", "C::0"]
+
+    def trace(notebook, subs=("Ann",), stop="subs=1"):
+        steps = [{"role": "subagent", "sub": k, "sub_question": "q?", "planned": "q?",
+                  "sub_answer": a, "kept": []} for k, a in enumerate(subs)]
+        return {"id": "x", "hops": [{"hop": 0, "query": "q", "retrieved": ret}],
+                "notebook": notebook, "steps": steps, "guards": [], "stop_reason": stop}
+
+    ircot = {"id": "x", "hops": [{"hop": 0, "query": "q", "retrieved": ret}], "guards": []}
+    # an ircot trace reads everything retrieved; the agent its notebook
+    f = ag.read_facts(trace(["C::0", "A::1"]), *gold, gold_ids)
+    assert f == {"sents": 2, "paras": 2, "pos": 2, "first": 0, "gold_sents": 0, "gold_paras": 1}
+    f = ag.read_facts(ircot, *gold, gold_ids)
+    assert (f["sents"], f["paras"], f["pos"], f["first"], f["gold_sents"]) == (4, 3, 2, 0, 1)
+    assert ag.group_of("right", "in_context") == "lost"
+    assert ag.group_of("in_context", "right") == "won"
+    assert ag.group_of("in_context", "in_context") == "both_wrong"
+    assert ag.group_of("right", "right") is None and ag.group_of("dropped", "right") is None
+
+    def row(pred, right=False, qtype="bridge"):
+        return {"qtype": qtype, "em": "1.0" if right else "0.0", "answer_pred": pred}
+    # q1 lost: the agent read Paris with Oslo, answered Oslo, a lookup had Paris;
+    # q2 won; q3 both right; q4 the agent dropped it (no group)
+    base = ({"q1": row("Paris", True), "q2": row("Rome"), "q3": row("Paris", True),
+             "q4": row("Paris", True)},
+            {i: ircot for i in ("q1", "q2", "q3", "q4")})
+    arm = ({"q1": row("Oslo"), "q2": row("Paris", True), "q3": row("Paris", True),
+            "q4": row("Rome")},
+           {"q1": trace(["C::0", "A::1"], subs=("Ann", "Paris")), "q2": trace(["A::0", "A::1"]),
+            "q3": trace(["A::1"]), "q4": trace(["B::0"])})
+    g = {i: gold for i in base[0]}
+    gtab, ktab = ag.tables(base, arm, g, {i: gold_ids for i in g}, {i: ["A"] for i in g},
+                           {i: "Where was the director of Film X born?" for i in g})
+    r = {(x["group"], x["qtype"]): x for x in gtab}
+    assert r[("lost", "all")]["n"] == 1 and r[("won", "all")]["n"] == 1
+    assert r[("both_right", "all")]["n"] == 1 and r[("both_wrong", "all")]["n"] == 0
+    assert r[("lost", "all")]["arm_gold_sents"] == 0 and r[("lost", "all")]["base_gold_sents"] == 1
+    assert r[("won", "all")]["arm_gold_sents"] == 1 and r[("lost", "all")]["arm_kept"] == 1
+    assert r[("lost", "all")]["arm_pos"] == 2 and r[("both_right", "all")]["arm_first"] == 1
+    k = {(x["group"], x["kind"]): x for x in ktab}
+    # Oslo is in another sentence the agent read, and in ircot's read too
+    assert k[("lost", "in_read")]["n"] == 1 and k[("lost", "all")]["lookup_right"] == 1
+    assert k[("lost", "all")]["reply_in_right_read"] == 1
+    assert k[("won", "all")]["n"] == 1 and k[("won", "all")]["lookup_right"] == ""
+
+
 if __name__ == "__main__":
     test_feature_schema()
     test_feature_schema_is_pinned()
@@ -3889,6 +3942,7 @@ if __name__ == "__main__":
     test_agent_moves()
     test_agent_echoes()
     test_agent_heldout()
+    test_agent_against()
     test_experience_memory()
     test_memory_in_the_loop()
     test_memory_v2()

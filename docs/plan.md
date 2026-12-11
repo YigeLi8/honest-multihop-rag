@@ -3324,6 +3324,80 @@ count cannot show: a place says where the answer was lost, not why the
 other system got it, and the confirmation folds are spent, so a change
 chosen from these counts needs fresh questions.
 
+11 Dec, what each side read where P1 is won or lost in the read. 10 Dec
+placed P1's lead in the read (+63 held out: 168 won, 105 lost) and said a
+place cannot say why the other system got the answer. `python -m
+src.eval.agent_against --base <ircot G+titles+B6> --arm <round 4 agent>`
+(`test_agent_against`; both calls are in `scripts/run_all.sh`) writes
+`results/agent_against_p1_hotpot_{heldout,explore}_{groups,kind}.csv`. Each
+question in which the string was read goes to a group: lost (the agent read
+it and was wrong, ircot right), won (the other way round), both wrong, both
+right. For each group the table gives what each side read (sentences,
+paragraphs, where the first string sentence came, whether every gold
+sentence and every gold paragraph was read), and for the lost and won ones
+what the wrong reply was (`agent_reads.READS`). The lost and won counts
+equal by_place's (105 / 168 held out, 28 / 44 explore). Gold is read only to
+place, score and count coverage.
+
+- Size: held out the agent reads 5.9 sentences from 4.0 paragraphs on the
+  lost ones (4.9 / 3.3 where both are right), ircot about 13.5 from 8.6 in
+  every group. Where the string sits does not separate the groups: it opens
+  the agent's read on 48 of 105 lost against 361 of 772 both right (0.457
+  against 0.468), mean position 2.3 against 2.2. The string sentence was
+  kept by a keep step on 94 of the 105 (thin 5, added 3, fallback 3).
+- Gold coverage: the agent's read holds every gold sentence on 55 of 105
+  lost (0.524) against 508 of 772 both right (0.658), 106 of 168 won
+  (0.631) and 328 of 479 both wrong (0.685); lost against both right
+  -0.134 [-0.234, -0.035] (Newcombe, different questions). Every gold
+  paragraph 82/105 against 643/772. ircot's read holds every gold sentence
+  on 85 of the 105. On explore the gap is not there: 18 of 28 lost (0.643)
+  against 126 of 189 both right (0.667).
+- The agent's 105 wrong replies: the gold under another form 27 (around
+  13, inside 9, same words 5), another entity in another sentence read 24
+  (12 of them with a lookup that came back with the gold), the other of
+  two compared things 15 (12 comparisons), another entity in the gold's
+  own sentence 14, in no retrieved sentence 10, a gold paragraph's title
+  7, another title 4, retrieved and not read 3, yes or no 1. Some lookup
+  came back with the gold on 28 of the 105. On 87 the wrong reply is also
+  in a sentence ircot read, so ircot was shown it and answered otherwise.
+- The other way round, ircot's 168 wrong replies where the agent was right:
+  the gold under another form 64 (around 31, inside 24, same words 9), a
+  gold paragraph's title 26 (ircot answering with the bridge entity), in
+  another sentence read 25, the other compared thing 22.
+- Read by hand, 20 of the 105 at random (seed 7): 10 the gold under another
+  form or grain ("CMS", "Duval", "sixth", "EY", "Stephen William Hawking",
+  "George Albert Smith Sr."), 5 comparisons answered with the other
+  entity, 4 of them with both values back from the two lookups (2006
+  against 1976 answered with the 2006 film, 2007 against 2004 with the
+  2007 one, 1978-2001 against 1983-1986 with the shorter-lived satellite,
+  5 against 5 bands) and 1 whose lookups asked the founding year of a
+  question about where (Discovery Zone), 2 where the last lookup
+  came back with the gold and the read gave the first lookup's entity
+  (Ephedrine, Nikolai Morozov, the 17 Nov pattern), 3 another entity of
+  the right type (2011-12 for the 2013-14 Premier League, Tom Starke for
+  Dante, Ice Prince for Wale).
+
+What this suggests, not decided here: the agent's 105 held-out losses in
+the read are not a reading-order effect, and only in part a short notebook:
+held out it misses a gold sentence on about half of them, about 13 points
+more often than where both are right, but explore does not show that, and
+ircot read the agent's wrong reply on 87 of them and was not taken in. A
+quarter are the gold under another form, which nothing should chase, and
+ircot loses more that way where the agent wins (64 of 168), so the agent's
+answer form is on its side. What is left are two read failures the
+lookups had already solved: 28 of 105 with a lookup holding the gold, and
+by hand 4 of the 20 comparisons where both values came back
+and the read picked the wrong entity. A change aimed at either (the final
+read told which lookup answers the question, or a comparison decided from
+its two lookup values) would aim at a few dozen of 2000 held-out questions
+and has to keep the 168 the agent wins in the read. What the count cannot
+show: the groups are different questions, so the coverage gap may be
+harder questions and not its cause; it is one of a dozen counts read here
+and absent on explore; "every gold sentence" is HotpotQA's supporting
+facts, which a read can do without; the hand groups are one reading of 20;
+and these are spent folds, so a change chosen from them needs fresh
+questions.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve
@@ -3769,4 +3843,12 @@ chosen from these counts needs fresh questions.
       decomposition plots in bytes only, as before. Manifest
       (`--keep-observed`): 639 committed files, 2 more than on 7 Dec, both
       observed; 289 rows observed, 417 by name, 47 written by no command
+      (unchanged).
+      11 Dec, the recorded pass for the read contrasts of 11 Dec
+      (`run_all.sh --only data,analyses --record`, 17 minutes on linux).
+      The folds and every table of the analyses stage come out
+      byte-identical, the four `agent_against_p1_hotpot_*` tables among
+      them; the four decomposition plots in bytes only, as before. Manifest
+      (`--keep-observed`): 643 committed files, 4 more than on 10 Dec, all
+      observed; 293 rows observed, 417 by name, 47 written by no command
       (unchanged).

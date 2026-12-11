@@ -476,6 +476,11 @@ if stage analyses cpu; then
       --pair p1_explore hybrid_ircot_guard_titles_unsup$E $KT$E \
       --pair p2_explore hybrid_ircot_guard_unsup$E $KT$E \
       --pair p3_explore orchestrator$E $KT$E
+  # what each side read where P1 is won or lost in the read (11 Dec)
+  $PY -m src.eval.agent_against --results "$RES" --out agent_against_p1_hotpot_heldout \
+      --base "$(HO hybrid_ircot_guard_titles_unsup)" --arm "$(HO $KT)"
+  $PY -m src.eval.agent_against --results "$RES" --out agent_against_p1_hotpot_explore \
+      --base hybrid_ircot_guard_titles_unsup$E --arm $KT$E
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py
