@@ -3,6 +3,71 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-11
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 331 distinct ids
+without replacements, none already logged); every title screened, 16
+abstracts read, four bodies in part. Query-aware handoff summaries that
+lose evidence later questions need (2612.16320; QASPER, not multi-hop,
+and the loss vanishes where the later question's evidence overlaps the
+current one's, the bridge case here), MAGNET (2612.16618, a hop-to-hop
+reranker against IRCoT on 2Wiki and MuSiQue, results in figures only),
+temporal slot obligations with complete traces behind 167 rejected
+answers (2612.15511, earnings calls), paired counterfactual tests of
+harness edits from a shared state (2612.17171) and experience read as
+cases or rules (2612.16090) read and left out.
+
+- 2026, HopAlign: Test-Time Alignment of Intermediate Executions with
+  Question Structure for Multi-Hop Question Answering (arXiv 2612.16573).
+  Names an "execution gap": a hop that answers its own query correctly
+  from retrieved evidence yet does not advance the original question. A
+  parse of the question (SPRING AMR) gives slots; at each hop the next
+  unresolved slot becomes the active requirement, four sampled executions
+  are ranked by a reward model trained on GPT-4.1 rollouts from HotpotQA
+  and 2Wiki train, the best and worst are contrasted to write feedback,
+  and the hop is revised up to twice; inference runs until the answer
+  slot is resolved. Full dev splits in the distractor setting (retrieval
+  over each example's own passages, bge-base, top five), mean of three
+  runs, paired bootstrap against the strongest rerun baseline. With
+  Qwen3-8B: HotpotQA EM 51.2 against 49.8 for REAP and 41.9 for ReAct;
+  MuSiQue EM 31.5 against 28.1. On 5,643 non-final MuSiQue executions,
+  judged against the gold decomposition (judge F1 about 0.89-0.91 on 200
+  hand-labelled cases), 53.0% of locally valid executions fail the gold
+  requirement for REAP and 39.8% for HopAlign (paired difference 13.2
+  points, [10.6, 15.9]). No IRCoT row and no open-corpus setting. For
+  this work: the execution gap is a published name, with a judged rate,
+  for two of the losses that remain here, plans whose lookups each
+  succeed but never ask the last hop, and a correct-looking answer of the
+  wrong entity pasted down the chain. Its stopping rule (keep going until
+  the question's answer slot is filled, not until the plan runs out) is
+  the check the one-lookup bridge plans lack, and it already exists in
+  print; any planner change aimed at those plans should cite it and
+  report the same quantity, the share of lookups that answer their own
+  query but not the slot the question needs, from the committed traces.
+
+- 2026, Sampling or Coordination? Cost-Accuracy Frontiers for Homogeneous
+  Small-Model LLM Agent Workflows (arXiv 2612.15580). Qwen2.5-3B-Instruct,
+  4-bit and local, on GSM8K, MATH, MMLU, MMLU-Pro engineering and
+  HumanEval: at equal or lower total tokens no debate, generator-evaluator
+  or planner-executor workflow was detectably more accurate than the best
+  self-consistency or single-call configuration on any task; on GSM8K (500
+  items) the planner-executor is beaten by the single call by 5.1 points
+  at 1,520 fewer tokens per query. Their cost-matched dominance test takes
+  every cheaper sampling configuration and calls a workflow dominated if
+  one of their accuracy-advantage intervals lies above zero. They also
+  find identical configurations moving between runs by more than their
+  within-run intervals, so a comparison whose arms come from two runs
+  needs a same-run check. Not retrieval and not multi-hop. For this work:
+  the confirmed +0.022 EM over ircot is set against ircot at its own cost,
+  not against ircot given the agent's 2.7 times the calls. 2612.04274
+  (below) already asked for the frontier plot; this one names the baseline
+  that would sit on it at the agent's cost and finds it usually wins at
+  3B. The cheap version of their test here is ircot with a majority vote
+  over about three samples (or a deeper retrieval budget) at matched
+  calls, run on the same 2000 held-out questions in the same run; until
+  then the write-up should say the agent's gain is not shown to beat
+  spending the same calls on the baseline.
+
 ## 2026-12-10
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 330 distinct ids
