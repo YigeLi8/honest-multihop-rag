@@ -61,8 +61,8 @@ cases or rules (2612.16090) read and left out.
   the confirmed +0.022 EM over ircot is set against ircot at its own cost,
   not against ircot given the agent's 2.7 times the calls. 2612.04274
   (below) already asked for the frontier plot; this one names the baseline
-  that would sit on it at the agent's cost and finds it usually wins at
-  3B. The cheap version of their test here is ircot with a majority vote
+  that would sit on it at the agent's cost, and at 3B no workflow beat
+  it. The cheap version of their test here is ircot with a majority vote
   over about three samples (or a deeper retrieval budget) at matched
   calls, run on the same 2000 held-out questions in the same run; until
   then the write-up should say the agent's gain is not shown to beat
