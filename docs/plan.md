@@ -3852,3 +3852,19 @@ questions.
       (`--keep-observed`): 643 committed files, 4 more than on 10 Dec, all
       observed; 293 rows observed, 417 by name, 47 written by no command
       (unchanged).
+      12 Dec, the readme draft's agent section gets the confirmation by
+      place (10 Dec) and the read groups of P1 (11 Dec), read by
+      `scripts/readme_draft.py` from `agent_moves_confirm_hotpot_by_place.
+      csv`, `agent_against_p1_hotpot_{heldout,explore}_groups.csv` and
+      `agent_against_p1_hotpot_heldout_kind.csv` (47 files read, 43
+      before): P1 to P3 and the 4 Nov agent against ircot held out, P1 on
+      explore, each place as won / lost with its net, and for the questions
+      both sides read the string on, the sentences each side read and how
+      often every gold sentence was in it, with the held-out lost against
+      both right as a Newcombe interval. Each row's won and lost are checked
+      against the pooled paired file and the groups against the by-place
+      counts; the prose has a check against its file (P1's lead in the read
+      with dropped paying back a good part of it; no win from dropped
+      against ircot; P3 taking from dropped and the read and losing little;
+      the coverage gap held out and not on explore). The hand readings of
+      11 Dec stay here. The rest of the draft regenerates byte-identical.

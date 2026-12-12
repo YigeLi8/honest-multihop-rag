@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from src.eval.agent_heldout import newcombe  # noqa: E402
 from src.eval.stats import holm, mcnemar, paired_bootstrap  # noqa: E402
 
 DATASETS = ("hotpot", "musique", "2wiki")
@@ -506,6 +507,81 @@ def agent_heldout_tables(R):
     return places, shapes, comps
 
 
+PLACES = (("in_context", "string read"), ("dropped", "retrieved, not kept"),
+          ("not_retrieved", "never retrieved"), ("yesno_gold", "yes/no gold"))
+
+
+def agent_place_tables(R):
+    """Where the confirmation's paired totals were won and lost, by the place
+    the losing side lost each answer (10 Dec), and what each side read where
+    P1 is decided in the read (11 Dec). Descriptive, read after the tests."""
+    name = "agent_moves_confirm_hotpot_by_place.csv"
+    pooled_name = "agent_confirm_hotpot_pooled_paired.csv"
+    pairs = (("p1_heldout", "P1, held out", IT, A4), ("p2_heldout", "P2, held out", IB6, A4),
+             ("p3_heldout", "P3, held out", A0, A4), ("a0_vs_ircot_heldout", "4 Nov agent vs ircot, held out", I, A0),
+             ("p1_explore", "P1, explore", None, None))
+    rows, by = [], {}
+    for pair, what, base, arm in pairs:
+        r = R.row(name, pair=pair, qtype="all")
+        by[pair] = r
+        won, lost = int(r["won"]), int(r["lost"])
+        check(won == sum(int(r[f"won_{p}"]) for p, _ in PLACES)
+              and lost == sum(int(r[f"lost_{p}"]) for p, _ in PLACES), f"{pair}: the places add up to won and lost")
+        if base:
+            t = R.row(pooled_name, base=pooled(base), arm=pooled(arm))
+            check((lost, won) == (int(t["lost"]), int(t["won"])), f"{pair}: won and lost equal the paired total's")
+        cells = [f"{r[f'won_{p}']} / {r[f'lost_{p}']} ({int(r[f'won_{p}']) - int(r[f'lost_{p}']):+d})"
+                 for p, _ in PLACES]
+        rows.append([what, r["n"], f"{won} / {lost}", f"{won - lost:+d}", *cells])
+    p1, p3 = by["p1_heldout"], by["p3_heldout"]
+    net = lambda r, p: int(r[f"won_{p}"]) - int(r[f"lost_{p}"])
+    check(max((p for p, _ in PLACES), key=lambda p: net(p1, p)) == "in_context" and net(p1, "dropped") < 0
+          and net(p1, "in_context") > 0.5 * int(p1["net"]) and -net(p1, "dropped") > 0.3 * net(p1, "in_context"),
+          "P1's lead is in the read, and dropped pays back a good part of it")
+    check(all(int(by[k]["won_dropped"]) == 0 for k in ("p1_heldout", "p2_heldout", "a0_vs_ircot_heldout")),
+          "against ircot the agent never wins from dropped")
+    check(net(p3, "dropped") > 0 and net(p3, "in_context") > 0 and int(p3["lost"]) < 0.3 * int(p3["won"]),
+          "rounds 1 to 4 take from dropped and the read and lose little")
+    check(-net(p1, "dropped") < -net(by["a0_vs_ircot_heldout"], "dropped"),
+          "the round 4 agent pays less to dropped against its ircot than the 4 Nov agent did")
+    places = table(["pair (arm against base)", "n", "won / lost", "net"]
+                   + [f"{w}: won / lost (net)" for _, w in PLACES], rows)
+
+    grows = []
+    cover = {}
+    for fold, n_fold in (("heldout", "held out"), ("explore", "explore")):
+        gname = f"agent_against_p1_hotpot_{fold}_groups.csv"
+        bp = by[f"p1_{fold}"]
+        for group, what in (("lost", "agent wrong, ircot right"), ("won", "agent right, ircot wrong"),
+                            ("both_wrong", "both wrong"), ("both_right", "both right")):
+            g = R.row(gname, group=group, qtype="all")
+            n = int(g["n"])
+            if group == "lost":
+                check(n == int(bp["lost_in_context"]), f"{fold}: the lost group is by_place's lost in the read")
+            if group == "won":
+                check(n == int(bp["won_in_context"]), f"{fold}: the won group is by_place's won in the read")
+            k = int(g["arm_gold_sents"])
+            cover[(fold, group)] = (k, n)
+            grows.append([n_fold, what, n, f"{float(g['arm_sents']):.1f} / {float(g['base_sents']):.1f}",
+                          f"{k}/{n} {f3(k / n)}", f"{g['base_gold_sents']}/{n} {f3(int(g['base_gold_sents']) / n)}"])
+    k1, n1 = cover[("heldout", "both_right")]
+    k2, n2 = cover[("heldout", "lost")]
+    d, lo, hi = newcombe(k1, n1, k2, n2)
+    check(hi < 0, "held out, the agent's read holds every gold sentence less often where it loses than where both are right")
+    ke, ne = cover[("explore", "lost")]
+    kb, nb = cover[("explore", "both_right")]
+    check(abs(ke / ne - kb / nb) < 0.05, "on explore the coverage gap is not there")
+    kinds = R.row("agent_against_p1_hotpot_heldout_kind.csv", group="lost", kind="all")
+    check(int(kinds["n"]) == n2, "the kinds file counts the same lost questions")
+    groups = table(["fold", "group (string read by both)", "n", "sentences read, agent / ircot",
+                    "every gold sentence read, agent", "every gold sentence read, ircot"], grows)
+    note = textwrap.fill(f"Held out, lost against both right: {sd(d)} {ci(lo, hi)} (Newcombe; different questions). "
+            f"Some lookup came back with the gold on {kinds['lookup_right']} of the {n2} lost, and on "
+            f"{kinds['reply_in_right_read']} the agent's wrong reply is in a sentence ircot read as well "
+            f"(`results/agent_against_p1_hotpot_heldout_kind.csv`).", width=75)
+    return places, groups, note
+
+
 def plots(R):
     want = ["hybrid_ircot_hotpot_confirm_2x2.png", "bm25_hotpot_confirm_2x2.png",
             "hotpot_confirm_decomposition.png", "hybrid_ircot_hotpot_confirm_per_hop.png",
@@ -684,6 +760,36 @@ ircot G+titles+B6 on the same ids (`results/agent_comparisons_hotpot_heldout_kin
 The agent and ircot are level in every kind, and the long kind is a floor
 for both under exact match.
 
+Where the confirmation's paired totals were won and lost, by the place the
+losing side lost each answer (the same string test; a won answer is placed
+where the base lost it, a lost one where the arm lost it;
+`results/agent_moves_confirm_hotpot_by_place.csv`, `docs/plan.md`, "From
+the traces", 10 Dec). ircot keeps no notebook, so against ircot the agent
+can lose to dropped and never win from it:
+
+{agent_places}
+
+The lead over the ircot chosen for it is a better read from a short
+notebook, with a part of it paid back in answers retrieved and not kept,
+and a smaller retrieval gain from the lookups' own searches on top. Rounds
+1 to 4 (P3) take from dropped and the read alike and lose little anywhere.
+A place says where an answer was lost, not why the other side got it.
+
+Where P1 is decided in the read, what each side read, for the questions
+on which both read a sentence with the gold string
+(`results/agent_against_p1_hotpot_{{heldout,explore}}_groups.csv`; "every
+gold sentence" is HotpotQA's supporting facts, which a read can do
+without):
+
+{agent_groups}
+
+{agent_groups_note}
+
+Held out the agent's read misses a gold sentence more often on the
+questions it loses than where both are right; on explore it does not. The
+groups are different questions, so this may be harder questions and not
+its cause, and it is one of many counts read after the tests.
+
 How it was chosen (development folds: hotpot explore, positions 0-499 of
 dev, and train_hard; every number here was chosen on the folds it is
 measured on, so these are not results):
@@ -779,12 +885,15 @@ def main():
     agent_paired, agent_losses = agent_tables(R)
     agent_confirm, agent_split, agent_desc, agent_confirm_losses = agent_confirm_tables(R)
     heldout_places, heldout_shapes, heldout_comps = agent_heldout_tables(R)
+    agent_places, agent_groups, agent_groups_note = agent_place_tables(R)
     page = TEMPLATE.format(confirm=confirm_tables(R), prereg=prereg_table(R),
                            decomposition=decomposition_table(R), interventions=interventions_table(R),
                            stop=stop_table(R), stop_note=stop_note(R), gates=gates_table(R), agent_paired=agent_paired,
                            agent_confirm=agent_confirm, agent_split=agent_split, agent_desc=agent_desc,
                            agent_confirm_losses=agent_confirm_losses, agent_heldout_places=heldout_places,
                            agent_heldout_shapes=heldout_shapes, agent_heldout_comps=heldout_comps,
+                           agent_places=agent_places, agent_groups=agent_groups,
+                           agent_groups_note=agent_groups_note,
                            agent_losses=agent_losses, plots=plots(R), used="")
     page = page.replace("<!-- files read:  -->", "<!-- files read: " + ", ".join(R.used) + " -->")
     Path(args.out).write_text(page)

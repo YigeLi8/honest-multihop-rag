@@ -300,6 +300,54 @@ ircot G+titles+B6 on the same ids (`results/agent_comparisons_hotpot_heldout_kin
 The agent and ircot are level in every kind, and the long kind is a floor
 for both under exact match.
 
+Where the confirmation's paired totals were won and lost, by the place the
+losing side lost each answer (the same string test; a won answer is placed
+where the base lost it, a lost one where the arm lost it;
+`results/agent_moves_confirm_hotpot_by_place.csv`, `docs/plan.md`, "From
+the traces", 10 Dec). ircot keeps no notebook, so against ircot the agent
+can lose to dropped and never win from it:
+
+| pair (arm against base) | n | won / lost | net | string read: won / lost (net) | retrieved, not kept: won / lost (net) | never retrieved: won / lost (net) | yes/no gold: won / lost (net) |
+|---|---|---|---|---|---|---|---|
+| P1, held out | 2000 | 214 / 170 | +44 | 168 / 105 (+63) | 0 / 31 (-31) | 40 / 25 (+15) | 6 / 9 (-3) |
+| P2, held out | 2000 | 242 / 119 | +123 | 190 / 74 (+116) | 0 / 20 (-20) | 44 / 17 (+27) | 8 / 8 (+0) |
+| P3, held out | 2000 | 106 / 28 | +78 | 54 / 17 (+37) | 46 / 5 (+41) | 5 / 4 (+1) | 1 / 2 (-1) |
+| 4 Nov agent vs ircot, held out | 2000 | 234 / 162 | +72 | 191 / 88 (+103) | 0 / 49 (-49) | 35 / 16 (+19) | 8 / 9 (-1) |
+| P1, explore | 500 | 55 / 41 | +14 | 44 / 28 (+16) | 0 / 8 (-8) | 11 / 4 (+7) | 0 / 1 (-1) |
+
+The lead over the ircot chosen for it is a better read from a short
+notebook, with a part of it paid back in answers retrieved and not kept,
+and a smaller retrieval gain from the lookups' own searches on top. Rounds
+1 to 4 (P3) take from dropped and the read alike and lose little anywhere.
+A place says where an answer was lost, not why the other side got it.
+
+Where P1 is decided in the read, what each side read, for the questions
+on which both read a sentence with the gold string
+(`results/agent_against_p1_hotpot_{heldout,explore}_groups.csv`; "every
+gold sentence" is HotpotQA's supporting facts, which a read can do
+without):
+
+| fold | group (string read by both) | n | sentences read, agent / ircot | every gold sentence read, agent | every gold sentence read, ircot |
+|---|---|---|---|---|---|
+| held out | agent wrong, ircot right | 105 | 5.9 / 13.5 | 55/105 0.524 | 85/105 0.810 |
+| held out | agent right, ircot wrong | 168 | 4.8 / 13.1 | 106/168 0.631 | 134/168 0.798 |
+| held out | both wrong | 479 | 5.6 / 13.0 | 328/479 0.685 | 389/479 0.812 |
+| held out | both right | 772 | 4.9 / 13.4 | 508/772 0.658 | 672/772 0.870 |
+| explore | agent wrong, ircot right | 28 | 5.4 / 12.9 | 18/28 0.643 | 25/28 0.893 |
+| explore | agent right, ircot wrong | 44 | 5.8 / 13.3 | 30/44 0.682 | 32/44 0.727 |
+| explore | both wrong | 113 | 5.6 / 13.0 | 77/113 0.681 | 95/113 0.841 |
+| explore | both right | 189 | 4.6 / 13.3 | 126/189 0.667 | 168/189 0.889 |
+
+Held out, lost against both right: -0.134 [-0.234, -0.035] (Newcombe;
+different questions). Some lookup came back with the gold on 28 of the 105
+lost, and on 87 the agent's wrong reply is in a sentence ircot read as well
+(`results/agent_against_p1_hotpot_heldout_kind.csv`).
+
+Held out the agent's read misses a gold sentence more often on the
+questions it loses than where both are right; on explore it does not. The
+groups are different questions, so this may be harder questions and not
+its cause, and it is one of many counts read after the tests.
+
 How it was chosen (development folds: hotpot explore, positions 0-499 of
 dev, and train_hard; every number here was chosen on the folds it is
 measured on, so these are not results):
@@ -376,4 +424,4 @@ results only.
 
 Author: Yige Li
 
-<!-- files read: hotpot_confirm_decomposition.csv, 2wiki_confirm_decomposition.csv, interventions_hotpot_confirm_paired.csv, interventions_musique_confirm_paired.csv, interventions_2wiki_confirm_paired.csv, agent_dev_hotpot_explore_paired.csv, agent_dev4_both_hotpot_pooled_paired.csv, agent_dev4_vs_ircot_hotpot_pooled_paired.csv, agent_dev4_both_hotpot_explore_losses.csv, agent_dev4_both_hotpot_train_hard_losses.csv, agent_confirm_hotpot_pooled_paired.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm2_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm2_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm2_qa.csv, orchestrator_hotpot_confirm_qa.csv, orchestrator_hotpot_confirm2_qa.csv, agent_confirm_hotpot_confirm_paired.csv, agent_confirm_hotpot_confirm2_paired.csv, agent_confirm_hotpot_confirm_losses.csv, agent_confirm_hotpot_confirm2_losses.csv, agent_heldout_hotpot_shares.csv, agent_misses_hotpot_heldout_shape.csv, agent_comparisons_hotpot_heldout_kinds.csv, musique_confirm_decomposition.csv, confirm_prereg.csv, interventions_hotpot_confirm_summary.csv, interventions_musique_confirm_summary.csv, interventions_2wiki_confirm_summary.csv, hotpot_stop_audit_summary.csv, musique_stop_audit_summary.csv, hotpot_arms_routed.csv, musique_mac_arms_routed.csv, 2wiki_arms_routed.csv, arms_foldsplit/musique_mac_arms_routed.csv, hybrid_ircot_hotpot_confirm_qa.csv, hybrid_ircot_k20_hotpot_confirm_qa.csv, reader_ctx_hotpot_confirm_paired.csv, orchestrator_mem_hotpot_explore_paired.csv, orchestrator_mem2_hotpot_explore_paired.csv, agent_memory/build_summary2.csv -->
+<!-- files read: hotpot_confirm_decomposition.csv, 2wiki_confirm_decomposition.csv, interventions_hotpot_confirm_paired.csv, interventions_musique_confirm_paired.csv, interventions_2wiki_confirm_paired.csv, agent_dev_hotpot_explore_paired.csv, agent_dev4_both_hotpot_pooled_paired.csv, agent_dev4_vs_ircot_hotpot_pooled_paired.csv, agent_dev4_both_hotpot_explore_losses.csv, agent_dev4_both_hotpot_train_hard_losses.csv, agent_confirm_hotpot_pooled_paired.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm2_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm2_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm2_qa.csv, orchestrator_hotpot_confirm_qa.csv, orchestrator_hotpot_confirm2_qa.csv, agent_confirm_hotpot_confirm_paired.csv, agent_confirm_hotpot_confirm2_paired.csv, agent_confirm_hotpot_confirm_losses.csv, agent_confirm_hotpot_confirm2_losses.csv, agent_heldout_hotpot_shares.csv, agent_misses_hotpot_heldout_shape.csv, agent_comparisons_hotpot_heldout_kinds.csv, agent_moves_confirm_hotpot_by_place.csv, agent_against_p1_hotpot_heldout_groups.csv, agent_against_p1_hotpot_explore_groups.csv, agent_against_p1_hotpot_heldout_kind.csv, musique_confirm_decomposition.csv, confirm_prereg.csv, interventions_hotpot_confirm_summary.csv, interventions_musique_confirm_summary.csv, interventions_2wiki_confirm_summary.csv, hotpot_stop_audit_summary.csv, musique_stop_audit_summary.csv, hotpot_arms_routed.csv, musique_mac_arms_routed.csv, 2wiki_arms_routed.csv, arms_foldsplit/musique_mac_arms_routed.csv, hybrid_ircot_hotpot_confirm_qa.csv, hybrid_ircot_k20_hotpot_confirm_qa.csv, reader_ctx_hotpot_confirm_paired.csv, orchestrator_mem_hotpot_explore_paired.csv, orchestrator_mem2_hotpot_explore_paired.csv, agent_memory/build_summary2.csv -->
