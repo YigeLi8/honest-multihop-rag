@@ -10,14 +10,26 @@ hand. Here every --test names its family, and the tests of a family may have
 other bases, other questions and other datasets; --data takes every file the
 gold is in. A run may be a+b, two folds read as one, as in agent_losses.
 
-Writes results/NAME_tests.csv, one row per test in the order given: the
-family, the columns of agent_losses.paired (its bootstrap, exact McNemar, F1,
-containment, question types, calls and seconds), then p_holm, Holm over the
-raw p of every test in the family, and the verdict:
+A claim may need several tests at once, an arm ahead of each of three
+baselines: they share a name after a slash,
 
-    holds       EM is up, p_holm < 0.05 and the 95% interval is above 0
-    behind      EM is down, p_holm < 0.05 and the interval is below 0
-    not shown   anything else
+    --test P1/2wiki BASE=ARM --test P1/2wiki OTHER=ARM --test P1/hotpot ...
+
+and the claim has the largest p of its tests, 1 for a test in which the arm is
+not ahead. Needing all of them leaves the claim's error rate where one test's
+is, so Holm runs over the claims of the family and not over the tests. A test
+without a slash is a claim of its own.
+
+Writes results/NAME_tests.csv, one row per test in the order given: the
+family, the claim, the columns of agent_losses.paired (its bootstrap, exact
+McNemar, F1, containment, question types, calls and seconds), then p_holm,
+Holm over the claims of the family, and the verdict, of the claim:
+
+    holds       in every test EM is up and the 95% interval is above 0, and
+                p_holm < 0.05
+    behind      a claim of one test, EM down, p_holm < 0.05 and the interval
+                below 0
+    not shown   anything else; with several tests the rows say against which
 
 The verdict is taken on the unrounded numbers. Every p is written with three
 significant digits, so a small one does not become 0.0, and the other numbers
@@ -41,15 +53,30 @@ def verdict(t):
 
 
 def score(tests, runs, gold):
-    """tests: (family, base, arm); runs: {name: (rows, traces)}. One unrounded
-    row per test, in order."""
-    out = [{"family": family, **paired(base, arm, runs[base][0], runs[arm][0], gold, runs[arm][1])}
-           for family, base, arm in tests]
-    for family in {t["family"] for t in out}:
-        own = [t for t in out if t["family"] == family]
-        for t, p in zip(own, holm([t["p"] for t in own])):
-            t["p_holm"] = p
-            t["verdict"] = verdict(t)
+    """tests: (family, base, arm), the family with the claim after a slash when
+    it has several tests; runs: {name: (rows, traces)}. One unrounded row per
+    test, in order."""
+    out = []
+    for k, (name, base, arm) in enumerate(tests):
+        family, _, claim = name.partition("/")
+        out.append({"family": family, "claim": claim or k,
+                    **paired(base, arm, runs[base][0], runs[arm][0], gold, runs[arm][1])})
+    for family in dict.fromkeys(t["family"] for t in out):
+        claims = {}
+        for t in out:
+            if t["family"] == family:
+                claims.setdefault(t["claim"], []).append(t)
+        ps = [own[0]["p"] if len(own) == 1 else max(t["p"] if t["d_em"] > 0 else 1.0 for t in own)
+              for own in claims.values()]
+        for own, p in zip(claims.values(), holm(ps)):
+            for t in own:
+                t["p_holm"] = p
+            each = [verdict(t) for t in own]
+            for t in own:
+                t["verdict"] = (each[0] if len(own) == 1 else
+                                "holds" if set(each) == {"holds"} else "not shown")
+    for t in out:
+        t["claim"] = t["claim"] if isinstance(t["claim"], str) else ""
     return out
 
 
@@ -69,8 +96,8 @@ def written(table):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--test", nargs=2, action="append", required=True, metavar=("FAMILY", "BASE=ARM"),
-                    help="one test; Holm over all the tests of FAMILY")
+    ap.add_argument("--test", nargs=2, action="append", required=True, metavar=("FAMILY[/CLAIM]", "BASE=ARM"),
+                    help="one test; tests with the same CLAIM must all pass, Holm over the claims of FAMILY")
     ap.add_argument("--data", nargs="+", required=True, help="the data files the gold is in")
     ap.add_argument("--out", required=True, help="results/<out>_tests.csv")
     ap.add_argument("--results", default="results")
@@ -92,7 +119,8 @@ def main(argv=None):
     table = score(tests, runs, gold)
     write(Path(args.results) / f"{args.out}_tests.csv", written(table))
     for t in table:
-        print(f"{t['family']} {t['verdict']}: n {t['n']} em {t['em_arm']:.3f} vs {t['em_base']:.3f} "
+        print(f"{t['family']}{'/' * bool(t['claim'])}{t['claim']} {t['verdict']}: "
+              f"n {t['n']} em {t['em_arm']:.3f} vs {t['em_base']:.3f} "
               f"d {t['d_em']:+.3f} [{t['d_em_lo']:+.3f}, {t['d_em_hi']:+.3f}] {t['lost']}/{t['won']} "
               f"p {t['p']:.3g} holm {t['p_holm']:.3g} | f1 {t['d_f1']:+.3f} contain {t['d_contain']:+.3f} | "
               f"calls {t['gen_calls_arm']:.1f} vs {t['gen_calls_base']:.1f} | {t['arm']} - {t['base']}")

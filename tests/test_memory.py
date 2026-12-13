@@ -4108,10 +4108,33 @@ def test_families():
         with open(f"{d}/t_paired.csv") as f:
             (pair,) = csv.DictReader(f)
         columns = list(rows[0])
-        assert columns[:5] == ["family", "base", "arm", "n", "em_base"] and columns[-2:] == ["p_holm", "verdict"]
+        assert columns[:6] == ["family", "claim", "base", "arm", "n", "em_base"]
+        assert columns[-2:] == ["p_holm", "verdict"] and not any(r["claim"] for r in rows)
         assert [c for c in columns if c in pair] == list(pair)
         assert all(rows[0][c] == v for c, v in pair.items() if not c.startswith("p"))
         assert (rows[0]["p_bridge"], rows[0]["p_inference"], rows[2]["p_inference"]) == ("0.0312", "", "3.05e-05")
+
+        # a claim of several tests: the largest p of them, Holm over the claims.
+        # x beats xb alone (0.03125); y beats yb (3e-05) and yc (10 won, 0.00195)
+        families.main(["--out", "v", *both, "--test", "P1/x", "xb=xa", "--test", "P1/y", "yb=ya",
+                       "--test", "P1/y", "yc=ya", "--test", "P2/y", "yb=ya", "--test", "P2/y", "ya=yc"])
+        with open(f"{d}/v_tests.csv") as f:
+            rows = list(csv.DictReader(f))
+        assert [(r["family"], r["claim"], r["p"], r["p_holm"], r["verdict"]) for r in rows] == [
+            ("P1", "x", "0.0312", "0.0312", "holds"), ("P1", "y", "3.05e-05", "0.00391", "holds"),
+            ("P1", "y", "0.00195", "0.00391", "holds"),
+            # ahead of one baseline and behind the other: p is 1, and it is no claim of being behind
+            ("P2", "y", "3.05e-05", "1", "not shown"), ("P2", "y", "0.00195", "1", "not shown")]
+        # ahead of both, but one interval reaches 0: neither holds
+        near = [{"d_em": 0.1, "d_em_lo": 0.05, "p": 0.001}, {"d_em": 0.1, "d_em_lo": 0.0, "p": 0.002}]
+        kept = families.paired
+        families.paired = lambda base, arm, *a: dict(near[int(base)])
+        try:
+            got = families.score([("P1/z", "0", "a"), ("P1/z", "1", "a")],
+                                 {"0": ({}, {}), "1": ({}, {}), "a": ({}, {})}, {})
+        finally:
+            families.paired = kept
+        assert [(t["p_holm"], t["verdict"]) for t in got] == [(0.002, "not shown")] * 2
 
         # a data file left out, a test that is no pair, and one given twice
         one = ["--out", "u", "--data", f"{d}/x.jsonl", "--results", d, "--test", "P1", "xb=xa"]
