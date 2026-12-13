@@ -2785,6 +2785,31 @@ often the long form of a name. Against:
   of. The folds it is chosen on flatter it, which is what the fresh ones are
   for.
 
+Outcome on 2wiki, the agent only (12 Dec, `results/agent_dev6_2wiki_explore_
+{losses,paired}.csv`). B11 alone, read out of the run with both: 0.546
+against 0.468, +0.078 [+0.050, +0.106], 48 won and 9 lost, p < 0.0001; F1
++0.080, containment +0.076, 8.9 calls against 9.0. B10 and B11 together:
+0.574, +0.106 [+0.074, +0.138], 62 won and 9 lost, 10.1 calls and 5.9 s
+against 9.0 and 5.2. That is above the +0.03 to +0.06 I expected.
+
+- The checks hold. The 175 questions neither flag touches came out as in the
+  control and the 106 one-lookup plans as in B10's own run, every output the
+  same.
+- On the 219 questions that got the compare read EM goes from 0.703 to 0.881:
+  bridge comparisons from 0.630 to 0.849 (119), comparisons from 0.788 to
+  0.919 (99). Its answer stood on 218. With the gold named last the bridge
+  comparisons go from 0.576 to 0.881, otherwise from 0.800 to 0.925.
+- Not decided. B11's rule is over three folds and the two on hotpot are not
+  run. Ircot has not had the read yet either, so 0.574 beside its 0.430 is
+  not a comparison: on the same 219 questions ircot is right on 0.689, where
+  the agent was before the read, and in a trial of 12 both gained two.
+
+Stopped here on 12 Dec. Still to run, with the rules as written, in this
+order: ircot with B11 on 2wiki_explore; both systems with B11 on explore and
+train_hard; the three sampled runs left of preregistration 4 (seed 1 on
+hotpot_confirm is in, nothing is voted yet); N4's two runs; N3's three; N1's musique
+pair.
+
 N3, one corpus instead of a pool (12 Dec). Every search so far went over
 the question's own ~10 paragraphs, about 41 sentences that always hold the
 gold, so search was easy: on explore the chosen ircot ends with every gold
