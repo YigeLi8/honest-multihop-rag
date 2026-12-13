@@ -2810,6 +2810,23 @@ train_hard; the three sampled runs left of preregistration 4 (seed 1 on
 hotpot_confirm is in, nothing is voted yet); N4's two runs; N3's three; N1's musique
 pair.
 
+Outcome on 2wiki, ircot (13 Dec, `results/ircot_dev6_2wiki_explore_{losses,
+paired}.csv`). The same read takes ircot from 0.430 to 0.488, +0.058 [+0.030,
++0.088], 44 won and 15 lost, p 0.0002; F1 +0.059, containment +0.058, 3.2
+calls either way. So about two thirds of what it gave the agent it gives
+ircot, and the fair pair is the agent with B10 and B11 against ircot with
+B11: 0.574 against 0.488, +0.086 [+0.050, +0.122], 66 won and 23 lost, p
+6e-6. Not decided before hotpot is in.
+
+- The 281 questions that do not read as a comparison came out as in the
+  control, every output. On the 219 that do, the searches are the same and
+  the EM goes from 0.689 to 0.822 (the agent's is 0.881); the compare answer
+  stood on 216.
+- What is left of the agent's lead is not in the comparisons: there it is 23
+  won and 12 lost over 222 questions (p 0.09), on the 278 compositional and
+  inference ones 43 and 11 (0.331 against 0.216, p 1e-5). The comparisons it
+  led on before were the read's, the chains are the plan's.
+
 N3, one corpus instead of a pool (12 Dec). Every search so far went over
 the question's own ~10 paragraphs, about 41 sentences that always hold the
 gold, so search was easy: on explore the chosen ircot ends with every gold
