@@ -28,6 +28,13 @@ pipeline.answer_titles shows every sentence of an answer read with its
 paragraph title in front, "(title) text", the form the agent's keep step
 already shows; the ircot loop's own step is left as it is.
 
+pipeline.compare_read (off by default; docs/plan.md, Stage 6b, round 6): a
+question that reads as a comparison (compares) has its final answer read with
+COMPARE_PROMPT, which writes down each side's fact before it answers. Ircot
+reads what it always reads; the agent, when it planned two lookups or more,
+also gets the lookups and their answers. stop_reason says "+compare" when
+that read's answer stands.
+
 retrieval.corpus (off by default; docs/plan.md, N3): every search goes over
 one corpus, the paragraphs of every question of the dataset (data/corpus.py),
 in place of the question's own pool. It is indexed once, when the pipeline is
@@ -73,6 +80,42 @@ Context:
 
 Question: {question}
 Answer:"""
+
+# the final read of a question that compares, under compare_read: the facts of
+# each side first, then the answer
+COMPARE_PROMPT = """Answer the question using only the context below. It sets \
+two or more things side by side. First write one short line for each of them \
+with the fact that matters here, then one line that compares them. End with a \
+line that starts with Answer: and holds just the answer: the name as the \
+question writes it, or yes or no if it is a yes/no question.
+
+Example
+Question: Which company has the older founder, Halden Press or Brightwater Mills?
+Halden Press: founded by Nora Voss, born 1921
+Brightwater Mills: founded by Emil Strand, born 1904
+1904 is before 1921, so Emil Strand is older.
+Answer: Brightwater Mills
+
+Example
+Question: Which lake is deeper, Lake Tirren or Lake Osmund?
+Lake Tirren: 214 m deep
+Lake Osmund: 96 m deep
+214 m is more than 96 m.
+Answer: Lake Tirren
+
+Example
+Question: Are the Arle and the Tessen in the same country?
+The Arle: a river in Valdia
+The Tessen: a river in Valdia
+Both are in Valdia.
+Answer: yes
+
+Context:
+{context}
+
+Question: {question}"""
+
+COMPARE_TOKENS = 160
 
 CLOSED_BOOK_PROMPT = """Answer the question from memory. Reply with just the \
 answer, no explanation. If it is a yes/no question, reply yes or no.
@@ -127,6 +170,20 @@ def looks_yesno(question):
     return (bool(words) and words[0].strip("\"'(").lower() in _AUX) or not _WH.search(question)
 
 
+def compares(question):
+    """From the wording alone: the question reads as yes/no, or an "or" stands
+    between the things it chooses from. Written on the first 20,000 hotpot
+    train questions, where it holds for 2840 of the 3845 comparison questions
+    and 402 of the 16,155 others (pipeline.compare_read)."""
+    return looks_yesno(question) or bool(re.search(r"\bor\b", question, re.I))
+
+
+def compare_answer(text):
+    """What a compare read says after its last "Answer:", or ""."""
+    found = re.findall(r"answer:[ *]*(.*)", text, re.I)
+    return found[-1].strip(" *") if found else ""
+
+
 def is_yesno(answer):
     return re.sub(r"[^a-z]", "", answer.lower()) in ("yes", "no")
 
@@ -160,6 +217,7 @@ class MultiHopPipeline:
     _memory_s = 0.0  # seconds the current question spent in the logging path
     lessons = None   # agent mode: what the experience memory shows the model
     guards = None    # answer_guard on: the second reads of the current question
+    compared = False  # compare_read on: whether the current answer is a compare read's
     corpus = None    # retrieval.corpus: the file every question searches, already indexed
 
     def __init__(self, cfg):
@@ -234,6 +292,7 @@ class MultiHopPipeline:
         self.stop_reason = ""
         self.notebook, self.steps = [], []
         self.guards = [] if getattr(self.cfg.pipeline, "answer_guard", False) else None
+        self.compared = False
         if mode == "closed_book":
             if self.generator is None:
                 raise ValueError("closed_book needs a generation backend")
@@ -261,6 +320,8 @@ class MultiHopPipeline:
         else:
             raise ValueError(f"unknown pipeline mode {mode!r}")
 
+        if self.compared:
+            self.stop_reason += "+compare"
         ntok, tps, peak = stats
         return PipelineResult(example_id=ex.id, answer=answer, hops=traces,
                               raw_outputs=list(self._raw),
@@ -282,7 +343,7 @@ class MultiHopPipeline:
             self._ttft = getattr(m, "ttft_s", 0.0)
         return text, m
 
-    def _answer(self, question, ctx, where="final", wide=None):
+    def _answer(self, question, ctx, where="final", wide=None, compare=None):
         """The answer read every mode shares: PROMPT over the context, first
         line of the reply. Returns (answer, [metrics of each call]). With the
         guard on, yes or no to a question that does not read as yes/no gets a
@@ -290,9 +351,22 @@ class MultiHopPipeline:
         is kept on self.guards. Under guard_unsupported so does a reply that
         is not in the context (the record says why). wide = (context, n added
         sentences) is what that read goes over instead under guard_context:
-        wide."""
+        wide. compare, when given, is the context of a compare read
+        (pipeline.compare_read), which comes first and whose answer stands,
+        unless it has none or says yes or no to a question that does not read
+        as yes/no: then the question is read as any other."""
+        ms = []
+        if compare is not None:
+            text, m = self._gen(COMPARE_PROMPT.format(context=compare, question=question),
+                                max_tokens=COMPARE_TOKENS)
+            answer = compare_answer(text)
+            ms.append(m)
+            if answer and (looks_yesno(question) or not is_yesno(answer)):
+                self.compared = True
+                return answer, ms
         text, m = self._gen(PROMPT.format(context=ctx, question=question))
-        answer, ms = first_line(text), [m]
+        answer = first_line(text)
+        ms.append(m)
         unsup = getattr(self.cfg.pipeline, "guard_unsupported", False)
         why = None
         if self.guards is not None and not looks_yesno(question):
@@ -369,7 +443,8 @@ class MultiHopPipeline:
             query = search
 
         ctx = read_lines(seen.values(), getattr(self.cfg.pipeline, "answer_titles", False))
-        answer, ms = self._answer(ex.question, ctx)
+        compare = getattr(self.cfg.pipeline, "compare_read", False) and compares(ex.question)
+        answer, ms = self._answer(ex.question, ctx, compare=ctx if compare else None)
         return traces, answer, usage_of(ms, ntok, peak)
 
     def run(self, examples):

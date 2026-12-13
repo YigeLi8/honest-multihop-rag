@@ -125,7 +125,7 @@ def score_row(ex, res):
         row.update({"notebook_size": len(kept), "notebook_gold_hit": n_kept_gold,
                     "notebook_gold_recall": round(n_kept_gold / len(gold), 4) if gold else 0.0,
                     "notebook_all_gold": int(gold <= kept) if kept else 0,
-                    "fallback": int(res.stop_reason.endswith("+fallback"))})
+                    "fallback": int("+fallback" in res.stop_reason)})
     if res.guards is not None:
         # answer_guard runs: second reads on this question, and whether the
         # final answer was one of them

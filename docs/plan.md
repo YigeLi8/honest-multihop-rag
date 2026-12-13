@@ -2690,6 +2690,83 @@ choosing who answers, ircot when it is one lookup and the agent otherwise.
 From the committed runs on explore and train_hard that is -0.005 [-0.018,
 +0.008] against the agent (25 lost, 20 won) at 7.45 calls against 7.79.
 
+Round 6, the comparison (12 Dec). Written before its runs, after N1's 2wiki
+pair. The agent finds both sides of a comparison and then names the wrong
+one.
+
+- On 2wiki 115 plans have four lookups (who directed each film, then when
+  each was born) and 41 of them end wrong, 40 with every gold sentence
+  retrieved. Of 15 read by eye (seed 5), the agent's own lookups hold the
+  right answer on 10: one director born in 1893 and the other in 1876, asked
+  whose film has the director born earlier, and the answer is the first.
+  Nine of the 10 name the first film where the second is right, and one says
+  no to two Americans.
+- It goes by position. On the 99 bridge comparisons whose answer is a name
+  in the question the agent is right on 0.576 when that name comes last (59)
+  and on 0.800 when it does not (40); ircot on 0.644 and 0.775. On hotpot's
+  named comparisons the agent has 0.545 (11) against 0.840 (25) on explore
+  and 0.688 (16) against 0.811 (37) on train_hard.
+- Held out on hotpot the same mistake is 34 of the agent's 152 wrong
+  comparison answers, 28 of them with both gold paragraphs read, and 34 of
+  ircot's 146 (6 Dec, From the traces).
+
+The final read answers in one go: "Reply with just the answer". B1 put the
+lookups under its sentences and left it that way, and parallel plans won 9
+and lost 14. What is missing is a place to compare.
+
+- [ ] B11 `pipeline.compare_read` (off by default, `test_compare_read`): a
+      question that reads as a comparison has its final answer read with a
+      prompt that asks for one line for each side with the fact that
+      matters, one line that compares them, and then "Answer:". The agent,
+      when it planned two lookups or more, has the lookups and their answers
+      under its kept sentences. Ircot gets the same prompt over what it
+      always reads, since nothing in it belongs to the agent. No extra call,
+      unless the reply has no answer in it or says yes or no to a question
+      that is not: then the ordinary read follows. What reads as a
+      comparison is decided from the wording, as the guard's rule is: it
+      reads as yes/no or holds an "or". Written on the first 20,000 hotpot
+      train questions, where that holds for 2840 of the 3845 comparison
+      questions and 402 of the 16,155 others. With two planned lookups or
+      more that is 219 questions of 2wiki_explore, 87 of explore and 94 of
+      train_hard.
+
+Runs, 500 questions each on 2wiki_explore, hotpot_explore and hotpot_train_
+hard: the agent with B10 and B11 (`configs/orchestrator_guard_wide_unsup_
+keepans_thin_replan_compare{,_2wiki}.yaml`) and the chosen ircot with B11
+(`configs/hybrid_guard_titles_unsup_compare{,_2wiki}.yaml`). The controls
+are the committed runs without. B10 acts on one-lookup plans only and B11 on
+plans of two or more only, and runs repeat exactly, so each is read out of
+the one run with the control put back on the other's questions
+(`src/eval/compose.py`, `test_compose`). That replaces the two hotpot runs of
+B10 alone named in round 5; its rule stays. B10 alone on 2wiki is running as
+I write this, and the run with both has to repeat it on the one-lookup
+plans.
+
+Rule, for each system by itself: B11 is kept when EM over the three folds
+together (n=1500) is up with exact McNemar p < 0.05, F1 and containment are
+not down, and no fold is under -0.01. Whatever becomes of the agent's, the
+ircot it is compared with from here on is the better of the two ircots over
+the three folds, as on 17 Nov. If the agent with what is kept is then ahead
+of that ircot over the same folds, the next step is a preregistration on
+fresh questions: 11,076 of 2wiki's dev questions are in no fold, and
+hotpot's from position 2500 on.
+
+Before any score: a question that neither flag touches comes out as in the
+control, answer and calls.
+
+Expected: on 2wiki +0.03 to +0.06 for the agent, from the 10 of 15 above, and
+less for ircot, which has to find the two facts among some 20 sentences; on
+hotpot 0 to +0.015, where the compared fact is seldom a date and the gold is
+often the long form of a name. Against:
+
+- It writes a wrong fact down and then believes it, or loses the yes/no
+  questions hotpot's agent already gets right (0.909 and 0.964).
+- An "or" in a question that does not compare.
+- The prompt was written after reading these failures, and one of its three
+  examples asks which founder is older, the kind of question 2wiki is made
+  of. The folds it is chosen on flatter it, which is what the fresh ones are
+  for.
+
 N3, one corpus instead of a pool (12 Dec). Every search so far went over
 the question's own ~10 paragraphs, about 41 sentences that always hold the
 gold, so search was easy: on explore the chosen ircot ends with every gold

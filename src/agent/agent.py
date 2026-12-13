@@ -168,23 +168,27 @@ def search_loop(pipe, ex, question, max_hops, usage, traces, steps, seen,
 NOTES_HEAD = "Lookups made while collecting this evidence, and the answers read then:"
 
 
-def answer_from(pipe, question, hits, usage, where="final", notes=None, extra=None):
+def answer_from(pipe, question, hits, usage, where="final", notes=None, extra=None,
+                compare=None):
     """The answer prompt over the kept sentences. notes, when given, are
     (lookup, answer) pairs written under the sentences as part of the
     context (the main agent's pipeline.final_notes). extra are the other
     sentences the step's searches retrieved: what a second read of the
-    answer guard adds under pipeline.guard_context: wide. Under
-    pipeline.answer_titles each sentence carries its paragraph title."""
+    answer guard adds under pipeline.guard_context: wide. compare, when
+    given, are (lookup, answer) pairs for a compare read of the same sentences
+    (the main agent's pipeline.compare_read). Under pipeline.answer_titles
+    each sentence carries its paragraph title."""
     from src.pipeline.multihop import read_lines
     titles = getattr(pipe.cfg.pipeline, "answer_titles", False)
 
-    def context(hs):
+    def context(hs, notes=notes):
         ctx = read_lines(hs, titles)
         if notes:
             ctx += "\n" + NOTES_HEAD + "\n" + "\n".join(f"- {q} Answer: {a}" for q, a in notes)
         return ctx
     wide = (context(list(hits) + list(extra)), len(extra)) if extra is not None else None
-    answer, ms = pipe._answer(question, context(hits), where, wide)
+    both = context(hits, compare) if compare is not None else None
+    answer, ms = pipe._answer(question, context(hits), where, wide, both)
     for m in ms:
         usage.add(m)
     return answer

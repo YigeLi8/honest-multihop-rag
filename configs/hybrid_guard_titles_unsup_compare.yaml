@@ -1,0 +1,14 @@
+# hybrid_guard_titles_unsup.yaml (the confirmation's ircot) with the compare
+# read the agent gets (docs/plan.md, Stage 6b, round 6, B11)
+run:
+  name: hybrid_ircot_guard_titles_unsup_compare_hotpot_explore
+retrieval:
+  method: hybrid
+pipeline:
+  mode: multihop_ircot
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+  compare_read: true
+generation:
+  backend: mlx

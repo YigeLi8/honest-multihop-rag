@@ -659,6 +659,110 @@ def test_closed_book():
     assert res.raw_outputs == ["Paris\nbecause it is the capital"]
 
 
+def test_compare_read():
+    """pipeline.compare_read: the final read of a question that compares."""
+    from src.pipeline.multihop import (COMPARE_PROMPT, PROMPT, MultiHopPipeline, compare_answer,
+                                       compares)
+    from src.serving.runner_mlx import GenMetrics
+    from src.types import Example
+
+    for q in ("Which lake is deeper, Tirren or Osmund?", "Are Tirren and Osmund both lakes?",
+              "Tirren and Osmund are both lakes?"):
+        assert compares(q), q
+    for q in ("Where was Ann Lee born?", "Who wrote Orlando?"):
+        assert not compares(q), q
+    assert compare_answer("T: 9 m\nO: 4 m\nAnswer: Tirren") == "Tirren"
+    assert compare_answer("**Answer:** yes") == "yes"
+    assert compare_answer("Answer: Tirren\nNo.\nanswer: Osmund \n") == "Osmund"
+    assert compare_answer("Tirren is deeper.") == "" == compare_answer("Answer:")
+
+    pool = [Chunk(chunk_id=f"{t}::0", title=t, text=f"{t} is {d} m deep.")
+            for t, d in (("Tirren", 214), ("Osmund", 96))]
+
+    class NS:
+        pass
+
+    class Retriever:
+        def index(self, chunks):
+            pass
+
+        def retrieve(self, query, k):
+            hits = [c for c in pool if c.title in query] or pool
+            return [RetrievedChunk(chunk=c, score=1.0 / r, rank=r) for r, c in enumerate(hits, 1)]
+
+    class Gen:
+        def __init__(self, plan, read):
+            self.plan, self.read, self.prompts = plan, read, []
+
+        def generate(self, prompt, max_tokens=None):
+            self.prompts.append(prompt)
+            m = GenMetrics(tokens_per_s=10.0, ttft_s=0, peak_memory_mb=1.0, completion_tokens=3)
+            if "Break the question" in prompt:
+                return self.plan, m
+            if "collecting evidence" in prompt:
+                return "KEEP: 1\nNEXT: ANSWER", m
+            if "gathering evidence" in prompt:
+                return "DONE", m
+            if "side by side" in prompt:
+                return self.read, m
+            return "214 m" if "How deep is Tirren" in prompt else "96 m" if "How deep" in prompt else "Osmund", m
+
+    def run(q, mode, plan="", read="T: 214 m\nO: 96 m\nAnswer: Tirren", **flags):
+        cfg = NS(); cfg.pipeline = NS(); cfg.retrieval = NS()
+        cfg.pipeline.mode, cfg.pipeline.max_hops, cfg.retrieval.top_k = mode, 3, 2
+        cfg.pipeline.max_subquestions, cfg.pipeline.sub_max_hops = 3, 2
+        for k, v in flags.items():
+            setattr(cfg.pipeline, k, v)
+        p = MultiHopPipeline.__new__(MultiHopPipeline)
+        p.cfg, p.retriever, p.reranker, p.generator = cfg, Retriever(), None, Gen(plan, read)
+        return p.run_example(Example(id="q", question=q, answer="Tirren", hops=2, qtype="comparison",
+                                     chunks=pool, gold_chunk_ids=[])), p.generator.prompts
+
+    q, both = "Which lake is deeper, Tirren or Osmund?", "1. How deep is Tirren?\n2. How deep is Osmund?"
+    facts = "- Tirren is 214 m deep.\n- Osmund is 96 m deep."
+    on = {"compare_read": True}
+    for mode, plan in (("multihop_ircot", ""), ("orchestrator", both)):
+        off, prompts = run(q, mode, plan)
+        assert off.answer == "Osmund" and "+compare" not in off.stop_reason
+        res, seen = run(q, mode, plan, **on)                   # the last read and nothing else
+        assert res.answer == "Tirren" and res.stop_reason == off.stop_reason + "+compare"
+        assert seen[:-1] == prompts[:-1] and prompts[-1] == PROMPT.format(context=facts, question=q)
+        # no answer in it, or yes to a question that is not yes/no: read as before, one call more
+        for bad in ("Tirren, I think.", "Both are lakes.\nAnswer: yes"):
+            res, again = run(q, mode, plan, read=bad, **on)
+            assert res.answer == "Osmund" and res.stop_reason == off.stop_reason
+            assert again[:-2] + again[-1:] == prompts and res.gen_calls == off.gen_calls + 1
+        # a question that does not compare never gets it
+        w = "Which lake did Ann Lee swim in?"
+        assert run(w, mode, plan, **on)[1] == run(w, mode, plan)[1]
+        if mode == "multihop_ircot":
+            assert seen[-1] == COMPARE_PROMPT.format(context=facts, question=q)
+        else:                                                 # the agent's lookups go with the sentences
+            assert "- How deep is Tirren? Answer: 214 m\n- How deep is Osmund? Answer: 96 m" in seen[-1]
+            one = "1. Which lake is deeper, Tirren or Osmund?"      # one planned lookup: not asked
+            assert run(q, mode, one, **on)[1] == run(q, mode, one)[1]
+
+
+def test_compose():
+    """One flag's effect out of a run with two (src/eval/compose.py)."""
+    from src.eval.compose import compose
+    def made(name, answers):
+        return (name, {i: {"id": i, "answer_pred": a} for i, a in answers.items()},
+                {i: {"id": i, "run": name, "steps": [{"plan": ["x"] * n}]}
+                 for i, n in (("a", 1), ("b", 2), ("c", 4))})
+    base, arm = made("base", {"a": "1", "b": "2", "c": "3"}), made("arm", {"a": "7", "b": "8", "c": "9"})
+    rows, traces, take = compose(base, arm, "one")
+    assert take == {"a"} and [rows[i]["answer_pred"] for i in "abc"] == ["7", "2", "3"]
+    assert [traces[i]["run"] for i in "abc"] == ["arm", "base", "base"]
+    assert [r["answer_pred"] for r in compose(base, arm, "more")[0].values()] == ["1", "8", "9"]
+    arm[2]["b"]["steps"][0]["plan"] = ["y"]
+    try:
+        compose(base, arm, "one")
+        raise SystemExit("plans that differ must stop it")
+    except AssertionError:
+        pass
+
+
 def test_replan():
     """pipeline.replan: the planner's follow-up after a one-lookup plan."""
     from src.agent.memory import score_steps
@@ -1189,6 +1293,8 @@ if __name__ == "__main__":
     test_ircot_loop()
     test_closed_book()
     test_replan()
+    test_compare_read()
+    test_compose()
     test_score_row()
     test_paragraph_recall()
     test_paired_stats()

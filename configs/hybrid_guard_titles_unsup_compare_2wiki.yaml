@@ -1,0 +1,18 @@
+# hybrid_guard_titles_unsup_2wiki.yaml with the compare read the agent gets
+# (docs/plan.md, Stage 6b, round 6, B11)
+run:
+  name: hybrid_ircot_guard_titles_unsup_compare_2wiki_explore
+dataset:
+  name: 2wiki
+retrieval:
+  method: hybrid
+  top_k: 10
+pipeline:
+  mode: multihop_ircot
+  max_hops: 4
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+  compare_read: true
+generation:
+  backend: mlx

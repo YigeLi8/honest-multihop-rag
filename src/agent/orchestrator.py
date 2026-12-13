@@ -58,6 +58,11 @@ came after, numbered as "sub" is, "reply", "next": the lookup or None}. The
 plan step keeps the plan as first written; stop_reason counts the lookups
 run and says "+replan" when one was added.
 
+pipeline.compare_read (off by default; docs/plan.md, Stage 6b, round 6): when
+two lookups or more were planned and the question reads as a comparison, the
+final read gets the lookups and their answers under the kept sentences and
+writes down each side's fact before it answers (src/pipeline/multihop.py).
+
 The memory hook is the same as the agent's: `pipe.lessons.lessons(step)`,
 where step["role"] says who is asking ("planner" or "subagent"), so lessons
 can be kept per role.
@@ -192,6 +197,7 @@ def run_orchestrated(pipe, ex):
     pipe.notebook and pipe.steps (one plan step, then the subagents' steps,
     then one step per sub-answer; under pipeline.replan also one per
     follow-up put to the planner)."""
+    from src.pipeline.multihop import compares
     cfg = pipe.cfg.pipeline
     cap = getattr(cfg, "max_subquestions", 3)
     sub_hops = getattr(cfg, "sub_max_hops", 2)
@@ -260,7 +266,9 @@ def run_orchestrated(pipe, ex):
     chain = any(_REF.search(sub) for sub in subs)
     notes = lookups if final_notes is True or (final_notes == "chain" and chain) else None
     extra = [] if fallback else rest
-    answer = answer_from(pipe, ex.question, ctx_hits, usage, notes=notes, extra=extra)
+    compare = getattr(cfg, "compare_read", False) and len(subs) > 1 and compares(ex.question)
+    answer = answer_from(pipe, ex.question, ctx_hits, usage, notes=notes, extra=extra,
+                         compare=lookups if compare else None)
     pipe.stop_reason = (f"subs={len(todo)}" + ("+plan_fallback" if plan_fallback else "")
                         + ("+replan" if len(todo) > len(subs) else "") + fallback)
     pipe.notebook = list(notebook)
