@@ -4501,3 +4501,21 @@ confirmed difference.
       against ircot; P3 taking from dropped and the read and losing little;
       the coverage gap held out and not on explore). The hand readings of
       11 Dec stay here. The rest of the draft regenerates byte-identical.
+      13 Dec, the recorded pass for the musique hop tables of 13 Dec
+      (`run_all.sh --only data,analyses --record`, on linux). It first
+      stopped in the data stage: `data.folds --confirm3` (12 Dec) needs
+      2wiki's file, which linux does not have. It now writes hotpot_confirm3
+      alone there and leaves 2wiki_confirm2 as committed, as the plain fold
+      step does, and `data.folds --musique-confirm2` joins the fold steps;
+      both folds come out byte-identical. Every table of the analyses stage
+      comes out byte-identical, the six `agent_hops_musique_explore_*`
+      among them; the four decomposition plots in bytes only, as before.
+      Manifest (`--keep-observed`): 776 committed files, 133 more than on
+      11 Dec; 301 rows observed, 417 by name, and 172 written by no command
+      (47 before). The 125 new ones are the runs of 12 and 13 Dec and their
+      scoring (rounds 5 and 6, N1, the corpus recall, preregistration 4's
+      chains and vote, `agent_dev5`, `agent_dev6`, `ircot_dev6`,
+      `agent_calls`, `n1_*`): neither their qa runs nor their
+      `agent_losses` calls are in `run_all.sh` yet. Next: those commands,
+      the qa runs as [model] steps by config and fold and the scoring as cpu
+      steps, then a recorded pass.

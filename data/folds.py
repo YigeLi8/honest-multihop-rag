@@ -183,7 +183,13 @@ if __name__ == "__main__":
     elif "--musique-confirm2" in sys.argv:
         write("musique_confirm2", musique_confirm2())
     elif "--confirm3" in sys.argv:
-        for name, ids in zip(("2wiki_confirm2", "hotpot_confirm3"), confirm3()):
-            write(name, ids)
+        if (PROCESSED / "2wiki_dev.jsonl").exists():
+            for name, ids in zip(("2wiki_confirm2", "hotpot_confirm3"), confirm3()):
+                write(name, ids)
+        else:
+            # no 2wiki file here: hotpot's fold only, 2wiki's left as committed
+            hotpot = ids_and_types("hotpotqa")[0]
+            write("hotpot_confirm3", confirm3(wiki=[None] * 2500, hotpot=hotpot)[1])
+            print("2wiki: no 2wiki_dev.jsonl in data/processed, 2wiki_confirm2 left as committed")
     else:
         main()

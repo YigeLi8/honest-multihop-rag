@@ -157,6 +157,7 @@ if stage data cpu; then
   $PY -m data.folds --train-hard
   $PY -m data.folds --confirm2
   $PY -m data.folds --confirm3
+  $PY -m data.folds --musique-confirm2
   [ "$DRY" = 1 ] || git diff --exit-code --stat -- results/folds || { echo "folds differ from the committed ones" >&2; exit 1; }
 fi
 
