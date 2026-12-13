@@ -1,0 +1,15 @@
+# hybrid_guard_titles_unsup.yaml sampled at temperature 0.7: the chain that is
+# run three times with different seeds and voted, the ircot that spends the
+# agent's number of calls (docs/preregistration_4.md)
+run:
+  name: hybrid_ircot_guard_titles_unsup_t07_hotpot_explore
+retrieval:
+  method: hybrid
+pipeline:
+  mode: multihop_ircot
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+generation:
+  backend: mlx
+  temperature: 0.7

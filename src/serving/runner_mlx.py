@@ -8,6 +8,7 @@ iterative retriever needs: the context only grows between hops, so most of
 each hop's prompt was already prefilled by the previous one.
 """
 import time
+import zlib
 from dataclasses import dataclass
 
 
@@ -21,6 +22,14 @@ class GenMetrics:
     prompt_tps: float = 0.0    # prefill throughput
     total_s: float = 0.0
     cached_tokens: int = 0     # prompt tokens served from the prefix cache
+
+
+def sample_seed(seed, prompt):
+    """Seed for one sampled completion: a function of the run seed and the
+    prompt text only (crc32, not hash(), which changes between processes), so
+    a sampled run gives the same completions whatever the question order."""
+    h = zlib.crc32(prompt.encode("utf-8"))
+    return (int(seed) * 0x9E3779B1 + h) % (1 << 64)
 
 
 def _peak_mb():
@@ -109,6 +118,10 @@ class MlxRunner:
         if prefix_cache is not None:
             cached, feed = prefix_cache.prepare(tokens)
             kwargs["prompt_cache"] = prefix_cache.cache
+
+        if temperature > 0:
+            import mlx.core as mx
+            mx.random.seed(sample_seed(getattr(self.cfg.run, "seed", 0), prompt))
 
         _reset_peak()
         t0 = time.perf_counter()

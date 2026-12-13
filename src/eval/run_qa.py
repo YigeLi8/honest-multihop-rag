@@ -159,6 +159,9 @@ def main():
     ap.add_argument("--backend", default=None, help="override generation backend")
     ap.add_argument("--model", default=None, help="override generation model")
     ap.add_argument("--name", default=None, help="override run name")
+    ap.add_argument("--temperature", type=float, default=None,
+                    help="override sampling temperature (0 = greedy)")
+    ap.add_argument("--seed", type=int, default=None, help="override run seed (sampled runs)")
     ap.add_argument("--split", default=None, help="override dataset split (data file <name>_<split>.jsonl)")
     args = ap.parse_args()
     cfg = load_config(args.config)
@@ -168,6 +171,10 @@ def main():
         cfg.generation.model = args.model
     if args.name:
         cfg.run.name = args.name
+    if args.temperature is not None:
+        cfg.generation.temperature = args.temperature
+    if args.seed is not None:
+        cfg.run.seed = args.seed
     if args.split:
         cfg.dataset.split = args.split
 

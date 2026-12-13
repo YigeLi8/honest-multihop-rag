@@ -605,6 +605,69 @@ def test_readme_draft():
             pass
 
 
+def test_sample_seed():
+    """sample_seed: same run seed and prompt give the same value, a different
+    prompt or seed another, and it fits mlx's 64-bit seed."""
+    from src.serving.runner_mlx import sample_seed
+    a = sample_seed(13, "who wrote it?")
+    assert a == sample_seed(13, "who wrote it?")
+    assert a != sample_seed(13, "who wrote it")
+    assert a != sample_seed(14, "who wrote it?")
+    for seed in (0, 13, 2 ** 40):
+        assert 0 <= sample_seed(seed, "x") < 2 ** 64
+
+
+def test_vote():
+    """vote: the answer with strictly most votes wins (after normalization),
+    run 0 stands on ties, the row and trace are the chosen run's, costs are
+    summed over the runs, and runs on different ids raise."""
+    import tempfile
+    from src.eval.vote import read_run, vote, write_run
+
+    def run(name, answers):
+        rows = {f"q{i}": {"id": f"q{i}", "answer_pred": a, "em": "1.0", "f1": "1.0",
+                          "gen_calls": "3", "latency_s": "1.5", "prompt_tokens": "100",
+                          "reasoning_tokens": "10", "ttft_s": "0.5"}
+                for i, a in enumerate(answers)}
+        traces = {i: {"id": i, "from": name} for i in rows}
+        return name, rows, traces
+
+    def chosen(answers):
+        rows, traces = vote([run(f"r{k}", [a]) for k, a in enumerate(answers)])
+        return rows["q0"], traces["q0"]
+
+    row, tr = chosen(["Paris", "Paris", "Paris"])           # unanimous
+    assert row["from_run"] == "r0" and row["votes"] == 3 and row["n_answers"] == 1
+    row, tr = chosen(["Paris", "Rome", "Rome"])             # 2-1 against run 0
+    assert row["from_run"] == "r1" and row["votes"] == 2 and row["n_answers"] == 2
+    assert tr["from"] == "r1"
+    row, _ = chosen(["Paris", "Rome", "Oslo"])              # all different: run 0
+    assert row["from_run"] == "r0" and row["votes"] == 1 and row["n_answers"] == 3
+    row, _ = chosen(["Paris", "Rome", "Rome", "Paris"])     # tie: run 0
+    assert row["from_run"] == "r0" and row["votes"] == 2
+    row, _ = chosen(["Paris", "The Beatles", "beatles"])    # one answer after normalizing
+    assert row["from_run"] == "r1" and row["votes"] == 2 and row["n_answers"] == 2
+    row, _ = chosen(["Paris", "", "  "])                    # empty is an answer too
+    assert row["from_run"] == "r1" and row["votes"] == 2
+    assert row["gen_calls"] == 9 and row["prompt_tokens"] == 300
+    assert row["reasoning_tokens"] == 30 and abs(row["latency_s"] - 4.5) < 1e-9
+    assert row["ttft_s"] == "0.5"
+
+    a, b = run("a", ["x", "y"]), run("b", ["x"])
+    try:
+        vote([a, b])
+        raise AssertionError("different ids went through")
+    except AssertionError as e:
+        assert "same ids" in str(e)
+
+    with tempfile.TemporaryDirectory() as d:                # written files read back
+        rows, traces = vote([a, run("c", ["x", "z"]), run("e", ["q", "y"])])
+        write_run(d, "v", rows, traces)
+        _, back, back_tr = read_run(d, "v")
+        assert list(back) == ["q0", "q1"] and back["q1"]["from_run"] == "a"
+        assert back_tr["q0"]["from"] == "a"
+
+
 if __name__ == "__main__":
     test_map_facts()
     test_build_record()
@@ -630,4 +693,6 @@ if __name__ == "__main__":
     test_confirm2_fold()
     test_manifest()
     test_readme_draft()
+    test_sample_seed()
+    test_vote()
     print("all good")
