@@ -2596,7 +2596,7 @@ agent's traces (`orchestrator_guard_wide_unsup_keepans_thin`), no model:
 
 Change, a flag off by default (`test_replan`):
 
-- [ ] B10 `pipeline.replan: single`: once the lookup of a one-lookup plan
+- [ ] B10 `pipeline.replan: single` (2wiki done, hotpot to run): once the lookup of a one-lookup plan
       is answered, the planner is asked whether another is missing. It
       sees the question and the lookups so far with their answers, and
       replies DONE or NEXT: and a lookup. That lookup runs as a planned
@@ -2684,6 +2684,16 @@ plans of the same two types get 0.359 (compositional, 128) and 0.250
 - Expected: one-lookup plans at the rate of the two-lookup ones would turn
   21 right into about 36, +0.029; I expect +0.01 to +0.03. The agent with
   B10 against ircot is printed beside it and decides nothing.
+
+Outcome on 2wiki (12 Dec, `results/agent_dev5_2wiki_explore_{losses,paired}.
+csv`): 0.496 against 0.468, +0.028 [+0.014, +0.044], 14 won and none lost,
+p 0.0001; F1 +0.032, containment +0.042; 10.1 calls against 9.0. The rule
+holds: the follow-up fixes the failure where it is common. The 394 questions
+with two or more planned lookups came out as in the control, answers and
+calls. On the 106 one-lookup plans EM goes from 0.198 to 0.330 and complete
+evidence from 0.519 to 0.774; the planner said DONE at once on 35, and added
+one lookup on 30, two on 31 and three on 10. Beside it, deciding nothing: the
+agent with B10 against ircot 0.496 and 0.430, +0.066 [+0.026, +0.106].
 
 Looked at on the same day and not built, no run needed: the plan's shape
 choosing who answers, ircot when it is one lookup and the agent otherwise.
