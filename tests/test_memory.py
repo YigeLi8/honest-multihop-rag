@@ -3892,6 +3892,240 @@ def test_agent_against():
     assert k[("won", "all")]["n"] == 1 and k[("won", "all")]["lookup_right"] == ""
 
 
+def usage_error(main, *argv):
+    """The last line argparse prints when main refuses its options."""
+    import contextlib
+    import io
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        try:
+            main(list(argv))
+        except SystemExit as e:
+            assert e.code == 2, e
+            return err.getvalue().splitlines()[-1]
+    raise AssertionError(f"went through: {argv}")
+
+
+def test_touched():
+    """compose.touched is where replan and compare_read change what the model
+    is asked, for the agent and for ircot, and --touched writes those ids."""
+    import random
+
+    from src.eval.compose import control_ids, main, touched
+    from src.eval.run_qa import read_ids, trace_record
+    from src.eval.vote import write_run
+    from src.serving.runner_mlx import GenMetrics
+
+    class Gen:
+        """One search per lookup, DONE to every follow-up, read to the compare read."""
+        def __init__(self, plan, read):
+            self.prompts = []
+            self.replies = (("Break the question", plan), ("answered by simple lookups", "DONE"),
+                            ("collecting evidence", "KEEP: 1\nNEXT: ANSWER"),
+                            ("gathering evidence", "DONE"), ("side by side", read))
+
+        def generate(self, prompt, max_tokens=None):
+            self.prompts.append(prompt)
+            reply = next((r for head, r in self.replies if head in prompt), "Book X")
+            return reply, GenMetrics(tokens_per_s=10.0, ttft_s=0, peak_memory_mb=1.0, completion_tokens=3)
+
+    def run(question, mode, plan="", read="X: 1990\nY: 1960\nAnswer: Author Y", **flags):
+        p = stub_pipeline(mode)
+        p.generator = Gen(plan, read)
+        vars(p.cfg.pipeline).update(flags)
+        ex = example(question=question)
+        return json.loads(json.dumps(trace_record(ex, p.run_example(ex)))), p.generator.prompts
+
+    agent, ircot, on = "orchestrator", "multihop_ircot", {"replan": "single", "compare_read": True}
+    either, yesno = "Which is older, Book X or Author Y?", "Are Book X and Author Y both from Norway?"
+    one, two = "1. When was Book X written?", "1. When was Book X written?\n2. When was Author Y born?"
+    for mode, plan, question, acts in (
+            (agent, one, QUESTION, True), (agent, one, either, True),
+            (agent, "I would look it up.", QUESTION, True),       # no plan: the question is the one lookup
+            (agent, two, QUESTION, False), (agent, two, either, True), (agent, two, yesno, True),
+            (ircot, "", QUESTION, False), (ircot, "", either, True), (ircot, "", yesno, True)):
+        off, asked = run(question, mode, plan)
+        trace, prompts = run(question, mode, plan, **on)
+        assert (prompts != asked) == acts, (mode, plan, question)
+        assert touched(off) == touched(trace) == acts, (mode, plan, question)
+    # a compare read without an answer falls back to the ordinary one: the same
+    # answer and stop_reason as without the flag, and a call more
+    for mode, plan in ((agent, two), (ircot, "")):
+        off, asked = run(either, mode, plan)
+        trace, prompts = run(either, mode, plan, read="Both are old.", **on)
+        assert len(prompts) == len(asked) + 1 and touched(trace)
+        assert all(trace[k] == off[k] for k in ("answer_pred", "stop_reason"))
+    # only ircot's first query is the question
+    assert not touched({"hops": [{"query": QUESTION}, {"query": either}]})
+
+    # every fourth plan has one lookup; ten of the other 75 are drawn to be checked
+    traces = {f"q{k}": {"id": f"q{k}", "steps": [{"question": QUESTION, "plan": ["x"] * (1 + (k % 4 > 0))}]}
+              for k in range(100)}
+    rows = {i: {"id": i} for i in traces}
+    one_lookup = [f"q{k}" for k in range(0, 100, 4)]
+    ids, acts, others = control_ids(("run", rows, traces), 10)
+    assert acts == one_lookup and others == 75 and len(ids) == 35
+    drawn = random.Random(5).sample([i for i in rows if i not in one_lookup], 10)
+    assert ids == [i for i in rows if i in one_lookup or i in drawn]               # in the run's order
+    assert control_ids(("run", rows, traces), 10)[0] == ids
+    assert control_ids(("run", rows, traces), 0)[0] == one_lookup
+    assert control_ids(("run", rows, traces), 500)[0] == list(rows)                # never more than there are
+    with tempfile.TemporaryDirectory() as d:
+        write_run(d, "run", rows, traces)
+        main(["--touched", "run", "--check", "10", "--out", f"{d}/ids.txt", "--results", d])
+        assert read_ids(f"{d}/ids.txt") == ids
+        main(["--touched", "run", "--out", f"{d}/ids.txt", "--results", d])
+        assert len(read_ids(f"{d}/ids.txt")) == 25 + 50
+
+
+def test_fill():
+    """compose --fill: a control run on the touched questions and one other,
+    made whole from the run it is the control of; what stops it; and the
+    options that do not go together."""
+    import contextlib
+    import io
+
+    from src.eval.compose import fill, main
+    from src.eval.vote import read_run, write_run
+
+    either = "Which is older, Book X or Author Y?"
+    plans = {"a": (QUESTION, 2), "b": (QUESTION, 1), "c": (either, 2), "d": (QUESTION, 3), "e": (QUESTION, 2)}
+
+    def made(name, ids, **more):
+        """b (one lookup) and c (a comparison) are touched and come out otherwise in each run."""
+        ans = {i: f"{i} of {name}" if i in "bc" else i for i in ids}
+        rows = {i: {"id": i, "answer_pred": ans[i], "gen_calls": "7", "latency_s": name, **more} for i in ids}
+        return name, rows, {i: {"id": i, "from": name, "raw_outputs": ["plan", ans[i]], "steps": [
+            {"question": plans[i][0], "plan": ["x"] * plans[i][1]}]} for i in ids}
+
+    run, part = made("run", "abcde", votes="1"), made("part", "dcb", thin="0")
+    rows, traces, acts, both = fill(part, run)
+    assert list(rows) == list(traces) == list("abcde") and acts == ["b", "c"] and both == ["d"]
+    came = ["run", "part", "part", "part", "run"]
+    assert [r["latency_s"] for r in rows.values()] == [t["from"] for t in traces.values()] == came
+    assert [r["answer_pred"] for r in rows.values()] == ["a", "b of part", "c of part", "d", "e"]
+
+    def stops(words, change=None, part=part):
+        part = copy.deepcopy(part)
+        if change:
+            change(part[1], part[2])
+        try:
+            fill(part, run)
+        except SystemExit as e:
+            assert words in str(e), e
+        else:
+            raise AssertionError(f"went through: {words}")
+
+    def another(rows, traces):
+        rows["z"], traces["z"] = rows["d"], traces["d"]
+    stops("not in run: 1, e.g. z", another)
+    stops("touched questions of run missing: 1, e.g. c", lambda r, t: r.pop("c"))
+    stops("another plan than in run: 1, e.g. c", lambda r, t: t["c"]["steps"][0]["plan"].append("x"))
+    # an untouched question that is not the same, by each of the three
+    stops("other raw_outputs than in run: 1, e.g. d", lambda r, t: t["d"]["raw_outputs"].append("d"))
+    stops("other answer_pred than in run: 1, e.g. d", lambda r, t: r["d"].update(answer_pred="D"))
+    stops("other gen_calls than in run: 1, e.g. d", lambda r, t: r["d"].update(gen_calls="8"))
+    # the control run with its flags left on
+    stops("the same as run on all 2 touched questions", part=("part", *({i: x[i] for i in "bcd"} for x in run[1:])))
+
+    for argv, words in ((("--from", "r"), "--base --touched --fill is required"),
+                        (("--base", "b", "--fill", "p"), "not allowed with argument --base"),
+                        (("--base", "b", "--arm", "r"), "--base needs --plan"),
+                        (("--fill", "p"), "--fill needs --from"),
+                        (("--touched", "r", "--from", "r"), "--from goes with --fill"),
+                        (("--fill", "p", "--from", "r", "--check", "5"), "--check goes with --touched"),
+                        (("--fill", "x", "--from", "r"), "one of the two runs it reads"),
+                        (("--fill", "p", "--from", "x"), "one of the two runs it reads")):
+        assert words in usage_error(main, *argv, "--out", "x"), argv
+
+    with tempfile.TemporaryDirectory() as d:
+        for r in (run, part):
+            write_run(d, *r)
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            main(["--fill", "part", "--from", "run", "--out", "control", "--results", d])
+        assert said.getvalue() == ("control: 3 of 5 questions from part, 2 from run; 1 untouched ones checked, "
+                                   "the same in both; 2 of the 2 touched with another answer\n")
+        _, back, back_tr = read_run(d, "control")
+        assert list(back) == list("abcde") and back_tr == traces
+        # the columns of both, empty where a run did not have one
+        assert all(set(r) == {"id", "answer_pred", "gen_calls", "latency_s", "votes", "thin"} for r in back.values())
+        assert (back["a"]["votes"], back["a"]["thin"], back["b"]["votes"], back["b"]["thin"]) == ("1", "", "", "0")
+        # the older job is as it was: the run's answer on the one-lookup plan, the control's elsewhere
+        main(["--base", "control", "--arm", "run", "--plan", "one", "--out", "b10", "--results", d])
+        assert [r["latency_s"] for r in read_run(d, "b10")[1].values()] == ["run", "run", "part", "part", "run"]
+
+
+def test_families():
+    """families: Holm over a family that spans two datasets, the verdict on
+    the unrounded numbers, and p values that are never written as 0.0."""
+    import csv
+
+    from src.eval import agent_losses, families
+    from src.eval.vote import write_run
+
+    up = {"d_em": 0.02, "d_em_lo": 0.00004, "d_em_hi": 0.04, "p_holm": 0.04996}    # 0.0 and 0.05 when rounded
+    down = {"d_em": -0.02, "d_em_lo": -0.04, "d_em_hi": -0.00004, "p_holm": 0.04996}
+    assert families.verdict(up) == "holds" and families.verdict(down) == "behind"
+    for t in ({**up, "d_em_lo": 0.0}, {**down, "d_em_hi": 0.0}, {**up, "p_holm": 0.05},
+              {**down, "p_holm": 0.05}, {**up, "d_em": 0.0}):
+        assert families.verdict(t) == "not shown", t
+    for column, value, text in (("p", 1.5e-7, "1.5e-07"), ("p_holm", 0.028423, "0.0284"), ("p", 1.0, "1"),
+                                ("p_bridge", 3.0517578125e-05, "3.05e-05"), ("p_bridge", "", ""),
+                                ("d_em", 0.02, 0.02), ("n", 10, 10)):
+        assert families.digits(column, value) == text, column
+
+    with tempfile.TemporaryDirectory() as d:
+        def made(name, n, qtype, right):
+            """A run on questions x0, x1, ... (the name's first letter), right on the first `right`."""
+            ids = [f"{name[0]}{k}" for k in range(n)]
+            write_run(d, name, {i: {
+                "id": i, "qtype": qtype, "answer_pred": "Paris" if k < right else "Rome", "em": float(k < right),
+                "f1": float(k < right), "gen_calls": 3, "latency_s": 1.5} for k, i in enumerate(ids)},
+                {i: {"id": i, "hops": []} for i in ids})
+            with open(f"{d}/{name[0]}.jsonl", "w") as f:
+                f.writelines(json.dumps({"id": i, "answer": "Paris", "chunks": []}) + "\n" for i in ids)
+        made("xb", 10, "bridge", 0), made("xa", 10, "bridge", 6)
+        made("yb", 16, "inference", 0), made("ya", 16, "inference", 16), made("yc", 16, "inference", 6)
+        both = ["--data", f"{d}/x.jsonl", f"{d}/y.jsonl", "--results", d]
+        families.main(["--out", "t", *both, "--test", "P1", "xb=xa", "--test", "P2", "xb=xa",
+                       "--test", "P1", "yb=ya", "--test", "P2", "yb=yc", "--test", "P3", "xa=xb"])
+        with open(f"{d}/t_tests.csv") as f:
+            rows = list(csv.DictReader(f))
+        # six won and none lost is p = 2 / 2**6, sixteen 2 / 2**16
+        assert [(r["family"], r["base"], r["arm"], r["lost"], r["won"], r["p"]) for r in rows] == [
+            ("P1", "xb", "xa", "0", "6", "0.0312"), ("P2", "xb", "xa", "0", "6", "0.0312"),
+            ("P1", "yb", "ya", "0", "16", "3.05e-05"), ("P2", "yb", "yc", "0", "6", "0.0312"),
+            ("P3", "xa", "xb", "6", "0", "0.0312")]
+        # P1: the smaller p of y times two, x's as it is. P2: 0.03125 on each
+        # dataset, so 0.0625 on both where either alone would hold
+        assert [(r["p_holm"], r["verdict"]) for r in rows] == [
+            ("0.0312", "holds"), ("0.0625", "not shown"), ("6.1e-05", "holds"), ("0.0625", "not shown"),
+            ("0.0312", "behind")]
+        assert all(float(r["d_em_lo"]) > 0 for r in rows[:4]) and float(rows[4]["d_em_hi"]) < 0
+        # the rest is agent_losses's row, rounded as there; a type of the other dataset is empty
+        agent_losses.main(["--compare", "xb=xa", "--out", "t", *both])
+        with open(f"{d}/t_paired.csv") as f:
+            (pair,) = csv.DictReader(f)
+        columns = list(rows[0])
+        assert columns[:5] == ["family", "base", "arm", "n", "em_base"] and columns[-2:] == ["p_holm", "verdict"]
+        assert [c for c in columns if c in pair] == list(pair)
+        assert all(rows[0][c] == v for c, v in pair.items() if not c.startswith("p"))
+        assert (rows[0]["p_bridge"], rows[0]["p_inference"], rows[2]["p_inference"]) == ("0.0312", "", "3.05e-05")
+
+        # a data file left out, a test that is no pair, and one given twice
+        one = ["--out", "u", "--data", f"{d}/x.jsonl", "--results", d, "--test", "P1", "xb=xa"]
+        try:
+            families.main([*one, "--test", "P1", "yb=ya"])
+        except SystemExit as e:
+            assert "yb: 16 questions are in none of the --data files" in str(e), e
+        else:
+            raise AssertionError("questions without gold went through")
+        assert "not a base=arm" in usage_error(families.main, *one, "--test", "P1", "yb")
+        assert "given twice" in usage_error(families.main, *one, "--test", "P1", "xb=xa")
+        assert not Path(f"{d}/u_tests.csv").exists()
+
+
 if __name__ == "__main__":
     test_feature_schema()
     test_feature_schema_is_pinned()
@@ -3943,6 +4177,9 @@ if __name__ == "__main__":
     test_agent_echoes()
     test_agent_heldout()
     test_agent_against()
+    test_touched()
+    test_fill()
+    test_families()
     test_experience_memory()
     test_memory_in_the_loop()
     test_memory_v2()
