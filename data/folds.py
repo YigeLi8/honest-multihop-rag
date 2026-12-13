@@ -47,8 +47,9 @@ before the run. Ids are listed in evaluation order.
     2wiki_confirm2   2wiki dev positions 1500-2499
     hotpot_confirm3  hotpotqa dev positions 2500-4499
                      Drawn 12 Dec for docs/preregistration_5.md, the next ids
-                     after the folds above by the same rule; no run had used
-                     any of them
+                     after the folds above by the same rule. No QA run had
+                     used any of them (the bm25 retrieval tables over the
+                     whole dev files hold every id)
 """
 import json
 import random

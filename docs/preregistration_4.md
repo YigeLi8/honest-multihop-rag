@@ -30,7 +30,7 @@ these folds or on any other.
   chain's stands (`python -m src.eval.vote`). A sampled completion depends
   only on the seed and the prompt, so a run repeats.
 - Budget: three chains are about 8.7 calls a question against the agent's
-  7.8, about 5100 prompt tokens against 3200, and 5.5 s against 4.4. On all
+  7.8, about 5000 prompt tokens against 3200, and 5.5 s against 4.4. On all
   three the larger share is ircot's.
 - Temperature 0.7, three chains and the vote are the usual form of
   self-consistency. Three is the smallest number with a majority and the one
@@ -77,3 +77,6 @@ To be filled in after the runs.
 ## Deviations
 
 Anything that departs from the above, with date and reason.
+
+- 12 Dec, before any vote was counted: the prompt tokens of three chains
+  were written as about 5100; three times ircot's committed mean is 5042.

@@ -42,6 +42,11 @@ def vote(runs):
         assert set(rows) == set(ids), (
             f"{name} does not hold the same ids as {runs[0][0]}: "
             f"{len(set(rows) ^ set(ids))} differ")
+    for j, (name, _, traces) in enumerate(runs):
+        for other, _, others in runs[:j]:      # the same seed twice outvotes everything
+            assert len(ids) < 2 or any(traces[i].get("raw_outputs") != others[i].get("raw_outputs")
+                                       or "raw_outputs" not in traces[i] for i in ids), (
+                f"{name} and {other} are the same run")
     out_rows, out_traces = {}, {}
     for i in ids:
         answers = [normalize(rows[i]["answer_pred"]) for _, rows, _ in runs]

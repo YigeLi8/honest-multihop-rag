@@ -2551,8 +2551,9 @@ confirmation fold stays closed. F1 +0.023 [-0.016, +0.061], containment
 (`results/n1_2wiki_explore_
 {losses,paired,moves_by_place}.csv`).
 
-- The agent has all the gold evidence on 0.812 of the questions, ircot on
-  0.666. On the 119 bridge comparisons that buys nothing: evidence 0.975
+- The agent retrieves all the gold evidence on 0.812 of the questions, ircot
+  on 0.666; the agent's last prompt holds all of it on 0.716, since its
+  notebook drops some. On the 119 bridge comparisons that buys nothing: evidence 0.975
   against 0.639, EM 0.630 against 0.647. Those questions choose between two
   names, or yes and no, and ircot is right as often with a third of the
   evidence missing.
@@ -2691,8 +2692,9 @@ p 0.0001; F1 +0.032, containment +0.042; 10.1 calls against 9.0. The rule
 holds: the follow-up fixes the failure where it is common. The 394 questions
 with two or more planned lookups came out as in the control, answers and
 calls. On the 106 one-lookup plans EM goes from 0.198 to 0.330 and complete
-evidence from 0.519 to 0.774; the planner said DONE at once on 35, and added
-one lookup on 30, two on 31 and three on 10. Beside it, deciding nothing: the
+evidence from 0.519 to 0.774; the planner said DONE at once on 34 and asked
+its own lookup again on one, and added one lookup on 30, two on 31 and three
+on 10. Beside it, deciding nothing: the
 agent with B10 against ircot 0.496 and 0.430, +0.066 [+0.026, +0.106].
 
 Looked at on the same day and not built, no run needed: the plan's shape
@@ -2711,11 +2713,13 @@ one.
   whose film has the director born earlier, and the answer is the first.
   Nine of the 10 name the first film where the second is right, and one says
   no to two Americans.
-- It goes by position. On the 99 bridge comparisons whose answer is a name
-  in the question the agent is right on 0.576 when that name comes last (59)
-  and on 0.800 when it does not (40); ircot on 0.644 and 0.775. On hotpot's
-  named comparisons the agent has 0.545 (11) against 0.840 (25) on explore
-  and 0.688 (16) against 0.811 (37) on train_hard.
+- On these it goes by position. Of 2wiki's 99 bridge comparisons whose
+  answer is a name in the question the agent is right on 0.576 when that
+  name comes last (59) and on 0.800 when it does not (40), p 0.03; ircot on
+  0.644 and 0.775. That is 2wiki's bridge comparisons and no more: hotpot's
+  two development folds lean the same way (27 and 62 questions), but on its
+  held-out folds the agent has 0.782 with the gold named last (87) and 0.727
+  otherwise (88).
 - Held out on hotpot the same mistake is 34 of the agent's 152 wrong
   comparison answers, 28 of them with both gold paragraphs read, and 34 of
   ircot's 146 (6 Dec, From the traces).
@@ -2732,7 +2736,11 @@ and lost 14. What is missing is a place to compare.
       under its kept sentences. Ircot gets the same prompt over what it
       always reads, since nothing in it belongs to the agent. No extra call,
       unless the reply has no answer in it or says yes or no to a question
-      that is not: then the ordinary read follows. What reads as a
+      that is not: then the ordinary read follows. An answer of the compare
+      read that stands is final, so the guard's second look at an answer
+      that is not in the context (B6) does not follow it; in the controls
+      that look was taken on 38 of the agent's 400 such questions and on 1
+      of ircot's 416, 15 right before it and 16 after. What reads as a
       comparison is decided from the wording, as the guard's rule is: it
       reads as yes/no or holds an "or". Written on the first 20,000 hotpot
       train questions, where that holds for 2840 of the 3845 comparison

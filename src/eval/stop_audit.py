@@ -93,7 +93,7 @@ def audit_question(ex, trace, qa_row):
     ans = answer_chunks(ex)
     ans_hops = [arrival[c] for c in ans if arrival[c] != NEVER]
     answer_hop = min(ans_hops) if ans_hops else NEVER
-    model_stop = stop in MODEL_STOPS
+    model_stop = stop.removesuffix("+compare") in MODEL_STOPS
     return {
         "id": ex.id,
         "qtype": ex.qtype,
