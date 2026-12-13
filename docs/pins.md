@@ -16,24 +16,25 @@ folds were re-made on linux from a fresh clone.
 
 | package               | Mac (the runs)          | linux, no-model stages (19 Nov) |
 |-----------------------|-------------------------|---------------------------------|
-| python                | 3.12 (minor: to fill)   | 3.12.3                          |
-| mlx                   | to fill                 | not installed                   |
-| mlx-lm                | to fill                 | not installed                   |
+| python                | 3.12.14                 | 3.12.3                          |
+| mlx                   | 0.32.0                  | not installed                   |
+| mlx-lm                | 0.31.3                  | not installed                   |
 | bm25s                 | 0.3.10 (requirements)   | 0.3.10 (0.3.16 tried, below)    |
-| torch                 | to fill                 | 2.15.0 (cpu)                    |
-| sentence-transformers | to fill                 | 6.3.0                           |
-| transformers          | to fill                 | 5.23.0                          |
-| faiss-cpu             | to fill                 | 1.16.0                          |
-| numpy                 | to fill                 | 2.5.5                           |
-| pandas                | to fill                 | 3.1.1                           |
-| matplotlib            | to fill                 | 3.11.2                          |
-| datasets              | to fill                 | 5.2.0                           |
-| huggingface_hub       | to fill                 | 2.4.0                           |
+| torch                 | 2.13.0                  | 2.15.0 (cpu)                    |
+| sentence-transformers | 5.7.0                   | 6.3.0                           |
+| transformers          | 5.15.0                  | 5.23.0                          |
+| faiss-cpu             | 1.15.0                  | 1.16.0                          |
+| numpy                 | 2.5.2                   | 2.5.5                           |
+| pandas                | 3.0.5                   | 3.1.1                           |
+| matplotlib            | 3.11.1                  | 3.11.2                          |
+| datasets              | 5.0.1                   | 5.2.0                           |
+| huggingface_hub       | 1.27.0                  | 2.4.0                           |
 
-To fill on the Mac, in the venv the runs use:
-
-    pip freeze > requirements-mac.txt
-    python -c "import platform; print(platform.python_version())"
+The Mac's column was read off its venv on 13 Dec; the whole freeze is
+`requirements-mac.txt`. Every package in it was installed on 15 August, two
+days before the first committed results, and none has changed since, so one
+set of versions made every run. The Mac is on macOS 26.7.3 now; which
+version each run had is not recorded.
 
 bm25s orders tied scores differently across versions (0.3.10 on the Mac
 against 0.3.11 / 0.3.12 earlier on linux), which moves retrieved lists and
@@ -58,10 +59,9 @@ matplotlib build.
 | dense retriever          | BAAI/bge-small-en-v1.5                 | 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a | 2024-02-22               |
 | reranker (rerank_bge)    | BAAI/bge-reranker-base                 | 2cfc18c9415c912f9d8155881c133215df768a70 | 2024-06-24               |
 
-The revision column is what the hub serves today, not what the Mac
-downloaded. None of the three has changed on the hub since before this
-repository's first run, so they are probably the same, but only the Mac's
-cache can say. To fill:
+The revision column is what the hub served on 19 Nov. The Mac's cache, read
+on 13 Dec, holds the same three and no other snapshot of them, downloaded on
+16 August, before the first run:
 
     for m in mlx-community--Qwen2.5-7B-Instruct-4bit BAAI--bge-small-en-v1.5 BAAI--bge-reranker-base; do
       echo "$m $(cat ~/.cache/huggingface/hub/models--$m/refs/main)"; done
@@ -79,20 +79,22 @@ completion for completion on the questions a change does not touch.
 | musique/musique_ans_v1.0_dev.jsonl   | hf dataset bdsaglam/musique @ 22873a40        | 30,439,728  | 15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b |
 | musique/musique_full_v1.0_dev.jsonl  | same                                          | 59,422,562  | 8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a |
 | musique/musique_ans_v1.0_train.jsonl | same                                          | 241,046,755 | 83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a |
-| 2wiki/dev.json                       | data_ids_april7.zip, by hand                  | to fill     | to fill on the Mac       |
+| 2wiki/dev.json                       | data_ids_april7.zip, by hand                  | 57,614,142  | 79f77ae104088ea8e25b1a65dbece768d45771194663bc5660ec9a98070dadf5 (the Mac's) |
 
 | file (data/processed, made here)    | bytes       | sha256 |
 |-------------------------------------|-------------|--------|
 | hotpotqa_dev.jsonl                  | 75,765,764  | 46c30a73704b2d8af6c89e926f18a9a1dddbe5245fa0abc4bb3116be71aa1fc9 |
 | hotpotqa_train.jsonl                | 915,592,810 | 1b9fa623ed45ad17b2de36e757436e28a60f28f477ed4b39f8e0773a2c752bc3 |
 | musique_dev.jsonl                   | 31,645,560  | 840a435326a570eab3e79671a5d246ab0b405b6244cbda11755c7a63f35a6c32 |
+| 2wiki_dev.jsonl                     | 97,569,065  | 3243330ed36e57e5f972030b30a138c28eb5dedbeadaf3029882378c4e62095f |
+| corpus_hotpotqa_dev.jsonl           | 63,141,361  | 0e18382d3f33a6dea01a5b4139c96560ff6aeb32a78b82d55a56abab42d18c3c |
 
 The processed files are shuffled with seed 13 and the folds drawn from them
 (`data.folds`, seed 13; train_hard seed 17); the committed folds under
 `results/folds/` are what every run read, and the data stage of
-`run_all.sh` fails if it does not rewrite them byte-identical. To check the
-Mac's copies against these: `shasum -a 256 data/raw/*.json data/raw/musique/*
-data/processed/*.jsonl`.
+`run_all.sh` fails if it does not rewrite them byte-identical. The Mac's
+copies, which every run read, have these same checksums (13 Dec, `shasum -a
+256 data/raw/*.json data/raw/musique/* data/processed/*.jsonl`).
 
 ## Which command made which file
 
