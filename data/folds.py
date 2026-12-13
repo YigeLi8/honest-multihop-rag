@@ -41,6 +41,14 @@ before the run. Ids are listed in evaluation order.
                      the agent's confirmation (docs/preregistration_3.md),
                      which reads it pooled with hotpot_confirm; no QA run had
                      used these ids
+
+    python -m data.folds --confirm3
+
+    2wiki_confirm2   2wiki dev positions 1500-2499
+    hotpot_confirm3  hotpotqa dev positions 2500-4499
+                     Drawn 12 Dec for docs/preregistration_5.md, the next ids
+                     after the folds above by the same rule; no run had used
+                     any of them
 """
 import json
 import random
@@ -105,6 +113,15 @@ def confirm2(ids=None):
     return ids[1500:2500]
 
 
+def confirm3(wiki=None, hotpot=None):
+    """Preregistration 5's folds: 2wiki dev positions 1500-2499 and hotpot dev
+    positions 2500-4499."""
+    wiki = wiki if wiki is not None else ids_and_types("2wiki")[0]
+    hotpot = hotpot if hotpot is not None else ids_and_types("hotpotqa")[0]
+    assert len(wiki) >= 2500 and len(hotpot) >= 4500
+    return wiki[1500:2500], hotpot[2500:4500]
+
+
 def train_ids():
     """Every id of the processed train file, in file order, read from the head
     of each record (the train file is 0.9 GB)."""
@@ -144,5 +161,8 @@ if __name__ == "__main__":
         write("hotpot_train_hard", train_hard())
     elif "--confirm2" in sys.argv:
         write("hotpot_confirm2", confirm2())
+    elif "--confirm3" in sys.argv:
+        for name, ids in zip(("2wiki_confirm2", "hotpot_confirm3"), confirm3()):
+            write(name, ids)
     else:
         main()

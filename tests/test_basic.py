@@ -1091,6 +1091,20 @@ def test_confirm2_fold():
     assert not set(c2) & set(ids[:1500])
 
 
+def test_confirm3_folds():
+    """Preregistration 5's folds: the next ids of each dev file, disjoint from
+    every fold drawn before."""
+    from data.folds import OUT, confirm3
+    ids = [f"q{k}" for k in range(5000)]
+    wiki, hotpot = confirm3(ids, ids)
+    assert wiki == ids[1500:2500] and hotpot == ids[2500:4500]
+    for name, n in (("2wiki_confirm2", 1000), ("hotpot_confirm3", 2000)):
+        fold = (OUT / f"{name}.txt").read_text().split()
+        before = [f for f in OUT.glob("*.txt") if f.stem != name]
+        assert len(set(fold)) == n and before
+        assert not any(set(fold) & set(f.read_text().split()) for f in before)
+
+
 def test_manifest():
     """run_all.sh --dry-run/--record lines -> one row per (file, command)."""
     import importlib.util
@@ -1302,6 +1316,7 @@ if __name__ == "__main__":
     test_intervention_contexts()
     test_train_mem_fold()
     test_confirm2_fold()
+    test_confirm3_folds()
     test_manifest()
     test_readme_draft()
     test_sample_seed()

@@ -2596,7 +2596,7 @@ agent's traces (`orchestrator_guard_wide_unsup_keepans_thin`), no model:
 
 Change, a flag off by default (`test_replan`):
 
-- [ ] B10 `pipeline.replan: single` (2wiki done, hotpot to run): once the lookup of a one-lookup plan
+- [ ] B10 `pipeline.replan: single`: once the lookup of a one-lookup plan
       is answered, the planner is asked whether another is missing. It
       sees the question and the lookups so far with their answers, and
       replies DONE or NEXT: and a lookup. That lookup runs as a planned
