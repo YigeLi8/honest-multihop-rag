@@ -1,0 +1,20 @@
+# orchestrator_guard_wide_unsup_keepans_thin.yaml (the frozen agent) with the
+# planner asked, once the lookup of a one-lookup plan is answered, whether
+# another is missing (docs/plan.md, Stage 6b, round 5, B10)
+run:
+  name: orchestrator_guard_wide_unsup_keepans_thin_replan_hotpot_explore
+retrieval:
+  method: hybrid
+  top_k: 10
+pipeline:
+  mode: orchestrator
+  max_subquestions: 3
+  sub_max_hops: 2
+  answer_guard: true
+  guard_context: wide
+  guard_unsupported: true
+  keep_answer_sentence: true
+  final_min_notebook: 2
+  replan: single
+generation:
+  backend: mlx

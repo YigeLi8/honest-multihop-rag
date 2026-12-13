@@ -2543,6 +2543,105 @@ hotpot-shaped.
   more on longer chains, and a notebook of musique paragraphs is close to
   what ircot reads anyway.
 
+Round 5, the plan's missing lookup (12 Dec). Written before its runs. Held
+out, one-lookup bridge plans were right 0.466 of the time against 0.578 for
+chains, and the answer was never retrieved on 70 of 504 against 14 of 695
+(4 and 5 Dec, From the traces): the planner writes one lookup for a two-hop
+question and nothing asks the second. Those counts are why I looked. The
+change itself comes from reading the two development folds only, the frozen
+agent's traces (`orchestrator_guard_wide_unsup_keepans_thin`), no model:
+
+- One-lookup plans are 248 of the 1000 questions (131 explore, 117
+  train_hard; 238 bridge, 10 comparison), EM 0.504. Of the 123 wrong, 80
+  were read with the gold string there, 15 dropped and 28 never retrieved
+  (38, 6 and 12 on explore; 42, 9 and 16 on train_hard).
+- The gap that explore does not show on bridge questions (0.567 against
+  0.554 for chains) is there on train_hard: 0.423 (47 of 111) against
+  0.543 (88 of 162), -0.120 [-0.235, +0.001]. Both folds: 0.500 against
+  0.549, -0.049 [-0.131, +0.034].
+- Read by hand, 16 of the 123 at random (8 a fold, seed 12; 13 read, 2
+  dropped, 1 never retrieved): would one more lookup, written after seeing
+  the first answer, have found the missing fact? On none. Most are the
+  gold under another form (450,000 for "about 450,000").
+- Read by hand, all 43 dropped or never retrieved: yes on 12, 6 a fold.
+  The Darling River is found and its length never asked, Linda Howard and
+  not her state, Kim Kold and not his weight. I wrote those 12 lookups
+  myself, knowing the gold, and ran only the retrieval: a sentence with
+  the gold string is in the ten hits for all 12, the first hit for 6. Of
+  the other 31, 11 are the gold under another form, 17 have a wrong first
+  answer (15 of them to a lookup that already was the whole question), 2
+  have none, and 1 is a garbled question.
+
+Change, a flag off by default (`test_replan`):
+
+- [ ] B10 `pipeline.replan: single`: once the lookup of a one-lookup plan
+      is answered, the planner is asked whether another is missing. It
+      sees the question and the lookups so far with their answers, and
+      replies DONE or NEXT: and a lookup. That lookup runs as a planned
+      one does (same searches, same read and guard, its kept sentences
+      join the notebook), and the planner is asked again, until DONE, a
+      reply that cannot be read, a lookup already asked, or three lookups
+      in all. The prompt's two examples are one question, with a lookup
+      that stops at the film's director (NEXT) and with one that already
+      asks the whole question (DONE). A plan of two or more lookups is
+      never asked about. Each reply is a "replanner" step in the trace,
+      and stop_reason says "+replan" when a lookup was added.
+
+Runs, 500 questions each: `configs/orchestrator_guard_wide_unsup_keepans_
+thin_replan.yaml` on explore and on train_hard (`--split train`). The
+control is the frozen agent's committed runs on the same ids (EM 0.576 and
+0.536). Scored by `src.eval.agent_losses` into `results/agent_dev5_hotpot_
+{explore,train_hard}_{losses,paired}.csv` and `results/agent_dev5_hotpot_
+pooled_paired.csv`.
+
+Checked before the runs, with no model, on the control's traces and their
+recorded replies: with the flag off all 1000 questions give the old code's
+prompts byte for byte, and 30 of explore searched again on the CPU give the
+same hits, answers, notebooks, stop reasons and number of calls. With it on
+the 752 plans of two or more lookups give the old prompts too. The new
+prompt was written once and has not been tried on the model.
+
+What would count, written before the runs:
+
+- B10 is kept when its paired EM difference against the frozen agent,
+  pooled over both folds (n=1000), is above zero and neither pooled F1 nor
+  containment falls, and neither fold is below -0.01 (B4's rule).
+- Before any score: runs repeat exactly, so the 752 questions with two or
+  more planned lookups (369 and 383) must come out with the control's
+  answers and number of calls. One that does not is a fault in the run.
+- Bound. Only the 248 can change. By place 43 of them can be won (15
+  dropped, 28 never retrieved), +0.043 if all were; by hand 12, +0.012.
+  There are 125 right ones to lose.
+- Cost. One call more on each of the 248 if every reply is DONE, +0.25 a
+  question on 7.80. An added lookup is about 3 calls and one more
+  follow-up, so 40 to 80 of them make it +0.4 to +0.6; every plan run to
+  three lookups, +2.0.
+- Expected: small, 0 to +0.006, half of the 12 won and a few right ones
+  lost. 1000 questions do not resolve that, so "above zero" chooses, it
+  does not claim.
+
+What would make it wrong:
+
+- NEXT where the first answer was already the answer. 96 of the 125 right
+  ones repeat their lone lookup's answer, and one more lookup puts another
+  entity's sentences in front of the final read.
+- DONE nearly everywhere: the planner that wrote one lookup thought one
+  was enough. Then nothing moves and the calls are wasted.
+- A wrong first answer taken for a step on the way and followed further.
+  17 of the 43 have one.
+- A kept sentence taking the final read off everything retrieved. 53 of
+  the 248 are read that way now (40 "+thin", 13 "+fallback"), 22 right.
+- Wins among the 80 that were already read instead of the 43
+  (`src.eval.agent_moves --pair`). That would be a second look at the same
+  evidence, not the missing hop, whatever the total says. There is no arm
+  whose extra lookup is about another entity (the matched control of
+  2612.06892, paper log), so a gain alone does not say which it was.
+
+Either way this is choosing on development folds, and the counts that sent
+me here are from the folds preregistration 3 has spent. The confirmed agent
+stays the frozen one. If B10 is kept, any claim for it needs fresh
+questions, in no run so far.
+
 Next, in the order the losses table gives after these runs (one or two
 changes a day, each written here with its control before it runs):
 

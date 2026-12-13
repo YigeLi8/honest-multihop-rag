@@ -324,6 +324,166 @@ def test_closed_book():
     assert res.raw_outputs == ["Paris\nbecause it is the capital"]
 
 
+def test_replan():
+    """pipeline.replan: the planner's follow-up after a one-lookup plan."""
+    from src.agent.memory import score_steps
+    from src.agent.orchestrator import REPLAN_PROMPT, parse_next
+    from src.eval import agent_drops, agent_misses, agent_traces
+    from src.eval.run_qa import score_row, trace_record
+    from src.pipeline.multihop import MultiHopPipeline
+    from src.serving.runner_mlx import GenMetrics
+    from src.types import Example
+
+    # the reply: case, a number in front and quotes around it do not matter
+    born = "Where was Ann Lee born?"
+    for text in (f"NEXT: {born}", f"next:{born}", f"2. NEXT: {born}", f"Next lookup: 2) {born}",
+                 f'NEXT: "{born}"', f'"NEXT: {born}"', f"Not yet.\nNEXT: {born}\nDONE",
+                 f"NEXT: {born} Answer: Paris"):
+        assert parse_next(text) == born, text
+    assert parse_next('NEXT: "Night Orchard" was shot where?') == '"Night Orchard" was shot where?'
+    for text in ("DONE", "done.", "1. Done", '"DONE"', f"DONE\nNEXT: {born}", "NEXT: DONE", "NEXT:",
+                 "NEXT: none", "", "Paris", born, f"2. {born}"):
+        assert parse_next(text) is None, text
+
+    texts = {"Film::0": "Night Orchard is a film directed by Ann Lee.", "Film::1": "It was shot in Rome.",
+             "Ann Lee::0": "Ann Lee is a director.", "Ann Lee::1": "She was born in Paris."}
+    pool = [Chunk(chunk_id=c, text=t, title=c.split("::")[0]) for c, t in texts.items()]
+
+    class NS:
+        pass
+
+    class Retriever:
+        def __init__(self):
+            self.queries = []
+
+        def index(self, chunks):
+            pass
+
+        def retrieve(self, query, k):
+            self.queries.append(query)
+            ids = ["Ann Lee::0", "Ann Lee::1"] if "born" in query else ["Film::0", "Film::1"]
+            return [RetrievedChunk(chunk=next(c for c in pool if c.chunk_id == i), score=1.0 / r,
+                                   rank=r) for r, i in enumerate(ids, 1)]
+
+    class Gen:
+        """One search per lookup; the replanner's replies in order."""
+        def __init__(self, plan, nexts, keep):
+            self.plan, self.nexts, self.keep, self.prompts = plan, list(nexts), keep, []
+
+        def generate(self, prompt, max_tokens=None):
+            self.prompts.append(prompt)
+            m = GenMetrics(tokens_per_s=10.0, ttft_s=0, peak_memory_mb=1.0, completion_tokens=3)
+            if "Break the question" in prompt:
+                return self.plan, m
+            if "being answered by simple lookups" in prompt:
+                return self.nexts.pop(0), m
+            if "collecting evidence" in prompt:
+                return f"KEEP: {self.keep}\nNEXT: ANSWER", m
+            return ("Ann Lee" if "Question: Who directed Night Orchard?" in prompt else "Paris"), m
+
+    q = "Where was the director of Night Orchard born?"
+    ex = Example(id="q", question=q, answer="Paris", hops=2, qtype="bridge", chunks=pool,
+                 gold_chunk_ids=["Film::0", "Ann Lee::1"])
+
+    def run(plan, nexts=(), keep="1", cap=3, **flags):
+        cfg = NS(); cfg.pipeline = NS(); cfg.retrieval = NS()
+        cfg.pipeline.mode = "orchestrator"
+        cfg.pipeline.max_subquestions = cap
+        cfg.pipeline.sub_max_hops = 2
+        cfg.retrieval.top_k = 2
+        for k, v in flags.items():
+            setattr(cfg.pipeline, k, v)
+        p = MultiHopPipeline.__new__(MultiHopPipeline)
+        p.cfg, p.retriever, p.reranker, p.generator = cfg, Retriever(), None, Gen(plan, nexts, keep)
+        res = p.run_example(ex)
+        assert p.generator.nexts == list(nexts)[len(asks(res)):] and res.gen_calls == len(p.generator.prompts)
+        return res, p.generator.prompts, p.retriever.queries
+
+    def asks(res):
+        return [s for s in res.steps if s.get("role") == "replanner"]
+
+    def bare(steps):
+        return [s for s in steps if s.get("role") != "replanner"]
+
+    def subs(res):
+        return [s for s in res.steps if "sub_answer" in s]
+
+    one, chain = "1. Who directed Night Orchard?", "1. Who directed Night Orchard?\n2. Where was #1 born?"
+    on = {"replan": "single"}
+
+    # off, named or not: the calls there were before
+    off, prompts, queries = run(one)
+    assert off.stop_reason == "subs=1" and off.notebook == ["Film::0"] and len(prompts) == 4
+    res, again, _ = run(one, replan=False)
+    assert again == prompts and res.steps == off.steps and asks(off) == []
+
+    # a plan of two lookups is never asked about
+    off2, prompts2, queries2 = run(chain)
+    res, again, _ = run(chain, **on)
+    assert again == prompts2 and res.steps == off2.steps and res.stop_reason == off2.stop_reason == "subs=2"
+
+    # DONE: one call after the lookup is read, and nothing else is different
+    res, done, _ = run(one, ["DONE"], **on)
+    assert done[:3] + done[4:] == prompts and len(done) == 5
+    assert done[3] == REPLAN_PROMPT.format(question=q, lookups="1. Who directed Night Orchard? Answer: Ann Lee")
+    assert res.answer == off.answer and res.notebook == off.notebook and res.stop_reason == "subs=1"
+    assert res.reasoning_tokens == off.reasoning_tokens + 3               # its tokens are counted
+    assert bare(res.steps) == off.steps and res.steps[-1] == {"role": "replanner", "after": 0,
+                                                             "reply": "DONE", "next": None}
+
+    # NEXT: the lookup runs as the same one planned would, and its kept sentence is in the final read
+    res, nxt, queries = run(one, [f"NEXT: {born}", "DONE"], **on)
+    assert queries == queries2 and res.notebook == off2.notebook == ["Film::0", "Ann Lee::0"]
+    assert nxt[1:3] + nxt[4:6] + nxt[7:] == prompts2[1:] and len(nxt) == len(prompts2) + 2
+    assert "Ann Lee is a director." in nxt[-1] and "Ann Lee is a director." not in prompts[-1]
+    assert nxt[6] == REPLAN_PROMPT.format(question=q, lookups="1. Who directed Night Orchard? Answer: Ann Lee"
+                                                              f"\n2. {born} Answer: Paris")
+    assert [(s["after"], s["next"]) for s in asks(res)] == [(0, born), (1, None)]
+    assert [(s["sub"], s["sub_question"], s["planned"]) for s in subs(res)][1] == (1, born, born)
+    assert res.stop_reason == "subs=2+replan" and [h.hop for h in res.hops] == [0, 1]
+    assert res.steps[0]["plan"] == ["Who directed Night Orchard?"]        # as first written
+    # #k is filled as in a plan, and the answer's sentence joins as for a planned lookup
+    res, _, queries = run(one, ["NEXT: Where was #1 born?", "DONE"], keep_answer_sentence=True, **on)
+    assert queries == queries2 and subs(res)[1]["planned"] == "Where was #1 born?"
+    assert subs(res)[1]["added"] == ["Ann Lee::1"] and res.notebook == ["Film::0", "Ann Lee::0", "Ann Lee::1"]
+
+    # a lookup already asked, or a reply that cannot be read, stops it
+    for reply in ('NEXT: who directed "Night Orchard"', "NEXT: Who directed Night Orchard", born, "Paris", ""):
+        res, stopped, _ = run(one, [reply], **on)
+        assert stopped == done and res.stop_reason == "subs=1" and res.steps[-1]["next"] is None
+        assert res.steps[-1]["reply"] == reply
+    res, _, queries = run(one, [f"NEXT: {born}", "NEXT: where was Ann Lee born"], **on)
+    assert queries == queries2 and res.stop_reason == "subs=2+replan"
+
+    # the cap counts every lookup: the last one it allows is not followed by a question
+    more = [f"NEXT: {born}", "NEXT: When was Ann Lee born?", "NEXT: What did Ann Lee direct?"]
+    res, _, queries = run(one, more, **on)
+    assert queries == queries2 + ["When was Ann Lee born?"] and len(asks(res)) == 2
+    assert res.stop_reason == "subs=3+replan"
+    assert len(asks(run(one, more, cap=2, **on)[0])) == 1
+    res, capped, _ = run(one, more, cap=1, **on)
+    assert capped == prompts and asks(res) == []
+
+    # after a plan that could not be read, too; the older suffixes stay last
+    res, _, queries = run("I would look it up.", ["NEXT: Who directed Night Orchard?", "DONE"], **on)
+    assert queries == [q, "Who directed Night Orchard?"] and res.stop_reason == "subs=2+plan_fallback+replan"
+    thin, _, _ = run(one, [f"NEXT: {born}", "DONE"], final_min_notebook=3, **on)
+    none, _, _ = run(one, [f"NEXT: {born}", "DONE"], keep="none", **on)
+    assert thin.stop_reason == "subs=2+replan+thin" and none.stop_reason == "subs=2+replan+fallback"
+    assert score_row(ex, thin)["fallback"] == 0 and score_row(ex, none)["fallback"] == 1
+
+    # what reads the traces sees the lookups and passes over the planner's follow-ups
+    gold, titles = {"q": (["Paris"], texts)}, {"q": ["Film", "Ann Lee"]}
+    for res in (thin, none, run(one, [f"NEXT: {born}", "DONE"], **on)[0]):
+        row, rec = {"q": dict(score_row(ex, res), em=0.0)}, trace_record(ex, res)
+        assert [s["sub_answer"] for s in agent_traces.lookups(rec)] == ["Ann Lee", "Paris"]
+        assert agent_traces.plan_shape(agent_traces.plan_step(rec)["plan"]) == "one"
+        for mod in (agent_traces, agent_drops, agent_misses):
+            assert mod.tables(row, {"q": rec}, gold, titles) == \
+                mod.tables(row, {"q": dict(rec, steps=bare(rec["steps"]))}, gold, titles)
+        assert [r[:2] for r in score_steps(ex, res)] == [("planner", "planner"), ("subagent", 0), ("subagent", 1)]
+
+
 def test_score_row():
     from src.eval.run_qa import answer_type, score_row
     from src.types import Chunk, Example, HopTrace, PipelineResult, RetrievedChunk
@@ -684,6 +844,7 @@ if __name__ == "__main__":
     test_parse_step()
     test_ircot_loop()
     test_closed_book()
+    test_replan()
     test_score_row()
     test_paragraph_recall()
     test_paired_stats()

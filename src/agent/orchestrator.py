@@ -45,6 +45,18 @@ sentence is read followed by everything else retrieved, and stop_reason says
 "+thin". Sentences keep_answer_sentence added do not count toward it, and
 are read with the notebook, before the rest.
 
+pipeline.replan (off by default; docs/plan.md, Stage 6b, round 5): with
+single, a plan of one lookup (a plan_fallback is one) gets a follow-up. Once
+the lookup is answered the planner sees the question and the lookups so far
+with their answers, and replies DONE or NEXT: and a lookup, which runs as a
+planned one does; then it is asked again, until DONE, a reply that cannot be
+read, a lookup already asked, or max_subquestions lookups. A plan of two or
+more lookups is never asked about, so its prompts are the same as with the
+flag off. Every reply is a step {"role": "replanner", "after": the lookup it
+came after, numbered as "sub" is, "reply", "next": the lookup or None}. The
+plan step keeps the plan as first written; stop_reason counts the lookups
+run and says "+replan" when one was added.
+
 The memory hook is the same as the agent's: `pipe.lessons.lessons(step)`,
 where step["role"] says who is asking ("planner" or "subagent"), so lessons
 can be kept per role.
@@ -52,6 +64,7 @@ can be kept per role.
 import re
 
 from src.agent.agent import Usage, answer_from, format_lessons, search_loop
+from src.eval.answer_metrics import normalize
 
 PLAN_PROMPT = """Break the question into the simple lookups needed to answer \
 it, in order. Use #1, #2, ... for the answer of an earlier lookup. If one \
@@ -70,9 +83,35 @@ Question: In what city was the director of the film Night Orchard born?
 Question: {question}
 Reply with the numbered list only."""
 
+REPLAN_PROMPT = """The question below is being answered by simple lookups, \
+one after the other. Decide whether one more is needed; do not answer the \
+question. If the last answer already answers the question, reply DONE. If it \
+is only a step on the way, reply NEXT: and the lookup still missing, with the \
+names found so far written out.
+
+Example
+Question: In what city was the director of the film Night Orchard born?
+1. Who directed the film Night Orchard? Answer: Marta Selwyn
+NEXT: In what city was Marta Selwyn born?
+
+Example
+Question: In what city was the director of the film Night Orchard born?
+1. Where was the director of the film Night Orchard born? Answer: Port Merrin
+DONE
+
+Question: {question}
+{lookups}
+Reply with exactly one line, NEXT: <lookup> or DONE."""
+
 PLAN_TOKENS = 128
 _LINE = re.compile(r"^\s*(\d+)\s*[.)]\s*(.+?)\s*$")
 _REF = re.compile(r"#(\d+)")
+# a replanner's line; the lookup comes without a number in front of it and
+# without an answer guessed after it
+_DONE = re.compile(r"\W*(?:\d+\W+)?done\b", re.I)
+_NEXT = re.compile(r"\W*(?:\d+\W+)?next(?:\s+lookup)?\s*:\s*(?:\d+\s*[.)]\s*)?"
+                   r"(.*?)(?:\s*\banswer:.*)?", re.I)
+_QUOTED = re.compile(r"""(["'])([^"]*)\1""")
 
 
 def parse_plan(text, cap):
@@ -96,6 +135,45 @@ def fill_refs(sub, answers):
     return _REF.sub(rep, sub)
 
 
+def unquote(s):
+    """s without the quotes around the whole of it; a quoted title at one end
+    keeps its own."""
+    m = _QUOTED.fullmatch(s.strip())
+    return (m.group(2) if m else s).strip()
+
+
+def parse_next(text):
+    """The lookup a replanner's reply asks for, or None: DONE, nothing after
+    NEXT:, or no line that says either. A question with no NEXT: in front is
+    not taken for a lookup."""
+    for line in text.splitlines():
+        line = unquote(line)
+        if _DONE.match(line):
+            return None
+        m = _NEXT.fullmatch(line)
+        if m:
+            nxt = unquote(m.group(1))
+            return nxt if normalize(nxt) not in ("", "done", "none") else None
+    return None
+
+
+def next_lookup(pipe, question, lookups, usage):
+    """pipeline.replan: the planner asked what is still missing after the
+    lookups so far, (lookup, answer) pairs. Returns (its reply, the next
+    lookup or None); one already asked, case, punctuation and articles
+    aside, is None too."""
+    sofar = "\n".join(f"{j}. {q} Answer: {a}" for j, (q, a) in enumerate(lookups, 1))
+    text, m = pipe._gen(REPLAN_PROMPT.format(question=question, lookups=sofar),
+                        max_tokens=PLAN_TOKENS)
+    usage.add(m)
+    nxt = parse_next(text)
+    if nxt:
+        asked = normalize(fill_refs(nxt, [a for _, a in lookups]))
+        if asked in [normalize(q) for q, _ in lookups]:
+            nxt = None
+    return text, nxt
+
+
 def answer_sentence(answer, retrieved, notebook):
     """pipeline.keep_answer_sentence: the first of a lookup's retrieved
     sentences ({chunk_id: hit}, in retrieval order) that holds its answer
@@ -111,7 +189,8 @@ def answer_sentence(answer, retrieved, notebook):
 def run_orchestrated(pipe, ex):
     """Returns (traces, answer, (ntok, tps, peak)); sets pipe.stop_reason,
     pipe.notebook and pipe.steps (one plan step, then the subagents' steps,
-    then one step per sub-answer)."""
+    then one step per sub-answer; under pipeline.replan also one per
+    follow-up put to the planner)."""
     cfg = pipe.cfg.pipeline
     cap = getattr(cfg, "max_subquestions", 3)
     sub_hops = getattr(cfg, "sub_max_hops", 2)
@@ -137,7 +216,9 @@ def run_orchestrated(pipe, ex):
     steps.append(plan_step)
 
     notebook, answers, stops, lookups, added_ids = {}, [], [], [], set()
-    for k, sub in enumerate(subs):
+    replan = getattr(cfg, "replan", False) == "single" and len(subs) == 1
+    todo = list(subs)               # the plan; under replan it grows as it is walked
+    for k, sub in enumerate(todo):
         asked = fill_refs(sub, answers)
         start = len(traces)
         kept, stop = search_loop(pipe, ex, asked, sub_hops, usage, traces, steps, seen,
@@ -160,6 +241,11 @@ def run_orchestrated(pipe, ex):
         if added is not None:
             step["added"] = [added.chunk.chunk_id]
         steps.append(step)
+        if replan and len(todo) < cap:
+            reply, nxt = next_lookup(pipe, ex.question, lookups, usage)
+            steps.append({"role": "replanner", "after": k, "reply": reply, "next": nxt})
+            if nxt:
+                todo.append(nxt)
 
     kept_n = len(notebook) - len(added_ids)
     rest = [h for cid, h in seen.items() if cid not in notebook]
@@ -174,7 +260,8 @@ def run_orchestrated(pipe, ex):
     notes = lookups if final_notes is True or (final_notes == "chain" and chain) else None
     extra = [] if fallback else rest
     answer = answer_from(pipe, ex.question, ctx_hits, usage, notes=notes, extra=extra)
-    pipe.stop_reason = f"subs={len(subs)}" + ("+plan_fallback" if plan_fallback else "") + fallback
+    pipe.stop_reason = (f"subs={len(todo)}" + ("+plan_fallback" if plan_fallback else "")
+                        + ("+replan" if len(todo) > len(subs) else "") + fallback)
     pipe.notebook = list(notebook)
     pipe.steps = steps
     return traces, answer, usage.stats()
