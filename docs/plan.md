@@ -2876,9 +2876,9 @@ more" is the first thing to be said against its lead.
 
 - `retrieval.method: pool` (`src/retrieval/pool.py`, `test_whole_pool`)
   hands over every chunk of the pool in the dataset's order. The read is
-  ircot's: titles in front, the guard, B6, and B11 on hotpot and 2wiki. One
-  call a question, no loop (`configs/whole_pool_compare{,_2wiki}.yaml`,
-  `configs/whole_pool_musique.yaml`).
+  ircot's: titles in front, the guard, B6 and B11. One call a question, no
+  loop (`configs/whole_pool_compare{,_2wiki,_musique}.yaml`; musique's had no
+  B11 until 13 Dec, 09:20, before its run, where it can act on 4 of the 500).
 - Runs, 500 questions each: 2wiki_explore, hotpot_explore, hotpot_train_hard,
   musique_explore.
 - Read: EM paired on the same ids against the agent (with B10 and B11; on

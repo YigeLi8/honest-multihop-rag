@@ -1,8 +1,8 @@
 # no search: every paragraph of the question's pool in one read, the read that
-# ircot gets on musique (hybrid_guard_titles_unsup_musique.yaml; docs/plan.md,
-# Stage 6b, the whole pool)
+# ircot gets on musique (hybrid_guard_titles_unsup_compare_musique.yaml;
+# docs/plan.md, Stage 6b, the whole pool)
 run:
-  name: whole_pool_musique_explore
+  name: whole_pool_compare_musique_explore
 dataset:
   name: musique
 retrieval:
@@ -13,5 +13,6 @@ pipeline:
   answer_guard: true
   answer_titles: true
   guard_unsupported: true
+  compare_read: true
 generation:
   backend: mlx

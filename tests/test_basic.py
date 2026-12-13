@@ -764,10 +764,9 @@ def test_whole_pool():
             m = GenMetrics(tokens_per_s=10.0, ttft_s=0, peak_memory_mb=1.0, completion_tokens=3)
             return "Answer: Tirren" if "side by side" in prompt else "Tirren", m
 
-    for name in ("whole_pool_compare", "whole_pool_compare_2wiki", "whole_pool_musique"):
+    for name in ("whole_pool_compare", "whole_pool_compare_2wiki", "whole_pool_compare_musique"):
         cfg = load_config(f"configs/{name}.yaml")
-        for q, prompt in (("Which lake is deeper, Tirren or Osmund?",
-                           COMPARE_PROMPT if "compare" in name else PROMPT),
+        for q, prompt in (("Which lake is deeper, Tirren or Osmund?", COMPARE_PROMPT),
                           ("Which lake did Ann Lee swim in?", PROMPT)):
             p = MultiHopPipeline.__new__(MultiHopPipeline)
             p.cfg, p.retriever, p.reranker, p.generator = cfg, get_retriever(cfg), None, Gen()
