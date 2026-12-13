@@ -1127,13 +1127,14 @@ def test_confirm2_fold():
 
 
 def test_confirm3_folds():
-    """Preregistration 5's folds: the next ids of each dev file, disjoint from
-    every fold drawn before."""
-    from data.folds import OUT, confirm3
+    """Preregistration 5's folds: the next ids of each dev file (on musique what
+    its two folds leave), disjoint from every other fold."""
+    from data.folds import OUT, confirm3, musique_confirm2
+    assert musique_confirm2(["a", "b", "c", "d"], ["c", "a"]) == ["b", "d"]
     ids = [f"q{k}" for k in range(5000)]
     wiki, hotpot = confirm3(ids, ids)
     assert wiki == ids[1500:2500] and hotpot == ids[2500:4500]
-    for name, n in (("2wiki_confirm2", 1000), ("hotpot_confirm3", 2000)):
+    for name, n in (("2wiki_confirm2", 1000), ("hotpot_confirm3", 2000), ("musique_confirm2", 917)):
         fold = (OUT / f"{name}.txt").read_text().split()
         before = [f for f in OUT.glob("*.txt") if f.stem != name]
         assert len(set(fold)) == n and before

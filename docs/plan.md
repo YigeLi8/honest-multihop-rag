@@ -2896,6 +2896,39 @@ more" is the first thing to be said against its lead.
   of every number of the agent's here. Where searching cannot be avoided is
   N3's corpus, not these pools.
 
+Outcome of N1 on musique (13 Dec, `results/n1_musique_explore_{losses,paired,
+moves_by_place}.csv`). The frozen agent 0.324, ircot 0.258: +0.066 [+0.028,
++0.104], 64 won and 31 lost, p 0.0009, 0.002 after Holm over the two datasets
+(2wiki's stays 0.078). F1 +0.073 [+0.036, +0.110], containment +0.070; 8.9
+calls against 3.7, 6.5 s against 3.3. So N1's rule holds on musique, with an
+agent and prompts that were never tuned on it, and musique gets a
+preregistration.
+
+- All the gold is retrieved on 0.760 of the questions against 0.548, with 10
+  paragraphs retrieved against 7.5. By place the net 33 are 26 never retrieved
+  (30 won, 4 lost), 11 read and -4 dropped: where a plan was expected to pay.
+- By hops: two 0.352 against 0.264 (250 questions), three 0.271 against 0.245
+  (155), four 0.337 against 0.263 (95). The gain does not grow with the hops
+  as I expected it to.
+- One-lookup plans are 86 here and the only ones level with ircot (0.349
+  against 0.337, its evidence complete more often, 0.721 against 0.640); two
+  lookups are 0.309 against 0.220 (291), three 0.343 against 0.294 (102).
+- The fold for the preregistration. musique_confirm has been read all through
+  the measurement study, ircot's stops on it in N1's own expectation above.
+  917 musique dev questions are in neither fold and no model has answered one
+  of them (they are in the bm25 tables and logs over the whole dev file only):
+  musique_confirm2, `python -m data.folds --musique-confirm2`.
+
+B10 and B11 on musique (13 Dec), written before their run. Both are kept, so
+the agent that goes to fresh questions has them. On musique_explore they can
+act on 90 questions (86 one-lookup plans, 4 with an "or"), and only those are
+run, with 10 others that have to come out as in the frozen agent's run
+(`configs/orchestrator_guard_wide_unsup_keepans_thin_replan_compare_musique.
+yaml`, `src.eval.compose --touched` and `--fill`). Rule: the agent with both
+goes to musique's fresh questions unless it is more than 0.01 below the frozen
+one on musique_explore, B4's rule for a fold; then the frozen one goes. Into
+`results/agent_dev6_musique_explore_{losses,paired}.csv`.
+
 N3, one corpus instead of a pool (12 Dec). Every search so far went over
 the question's own ~10 paragraphs, about 41 sentences that always hold the
 gold, so search was easy: on explore the chosen ircot ends with every gold

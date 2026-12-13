@@ -50,6 +50,13 @@ before the run. Ids are listed in evaluation order.
                      after the folds above by the same rule. No QA run had
                      used any of them (the bm25 retrieval tables over the
                      whole dev files hold every id)
+
+    python -m data.folds --musique-confirm2
+
+    musique_confirm2 the 917 musique dev questions in neither musique fold,
+                     in file order. Drawn 13 Dec for docs/preregistration_5.md;
+                     no model had answered any of them (the bm25 tables and
+                     logs over the whole dev file hold every id)
 """
 import json
 import random
@@ -123,6 +130,17 @@ def confirm3(wiki=None, hotpot=None):
     return wiki[1500:2500], hotpot[2500:4500]
 
 
+def musique_confirm2(ids=None, used=None):
+    """Preregistration 5's musique fold: what explore and confirm leave."""
+    ids = ids if ids is not None else ids_and_types("musique")[0]
+    if used is None:
+        used = [i for f in ("musique_explore", "musique_confirm")
+                for i in (OUT / f"{f}.txt").read_text().split()]
+    left = [i for i in ids if i not in set(used)]
+    assert len(left) == len(ids) - len(set(used)), "a fold holds an id the file does not"
+    return left
+
+
 def train_ids():
     """Every id of the processed train file, in file order, read from the head
     of each record (the train file is 0.9 GB)."""
@@ -162,6 +180,8 @@ if __name__ == "__main__":
         write("hotpot_train_hard", train_hard())
     elif "--confirm2" in sys.argv:
         write("hotpot_confirm2", confirm2())
+    elif "--musique-confirm2" in sys.argv:
+        write("musique_confirm2", musique_confirm2())
     elif "--confirm3" in sys.argv:
         for name, ids in zip(("2wiki_confirm2", "hotpot_confirm3"), confirm3()):
             write(name, ids)

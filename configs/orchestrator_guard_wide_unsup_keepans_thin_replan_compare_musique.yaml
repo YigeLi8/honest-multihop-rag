@@ -1,0 +1,22 @@
+# orchestrator_guard_wide_unsup_keepans_thin_musique.yaml with the planner's
+# follow-up and the compare read (docs/plan.md, Stage 6b, rounds 5 and 6, B10 and B11)
+run:
+  name: orchestrator_guard_wide_unsup_keepans_thin_replan_compare_musique_explore
+dataset:
+  name: musique
+retrieval:
+  method: hybrid
+  top_k: 5
+pipeline:
+  mode: orchestrator
+  max_subquestions: 4
+  sub_max_hops: 2
+  answer_guard: true
+  guard_context: wide
+  guard_unsupported: true
+  keep_answer_sentence: true
+  final_min_notebook: 2
+  replan: single
+  compare_read: true
+generation:
+  backend: mlx
