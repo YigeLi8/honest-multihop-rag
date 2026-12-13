@@ -1,0 +1,5 @@
+hops,n,right,wrong,reached_all,stopped,not_retrieved,not_kept,kept,right_reached_all,right_stopped,right_not_retrieved,right_not_kept,right_kept,bridge_reached_all,bridge_stopped,bridge_not_retrieved,bridge_not_kept,bridge_kept
+2,250,88,162,47,28,8,25,54,61,13,0,4,10,12,13,0,5,13
+3,155,42,113,21,15,10,21,46,37,2,0,1,2,5,11,1,2,7
+4,95,32,63,7,10,6,20,20,21,1,0,2,8,3,4,1,6,5
+all,500,162,338,75,53,24,66,120,119,16,0,7,20,20,28,2,13,25

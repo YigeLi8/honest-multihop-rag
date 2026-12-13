@@ -1316,6 +1316,77 @@ def test_vote():
         assert back_tr["q0"]["from"] == "a"
 
 
+def test_agent_hops():
+    """agent_hops: how far the lookups got along a MuSiQue decomposition."""
+    from src.eval import agent_hops as H
+
+    path = [("Kevin Drew", "p1::Darlings"), ("Toronto", "p2::Kevin Drew"), ("Casa Loma", "p3::Casa Loma")]
+    golds = ["Casa Loma"]
+
+    def trace(plan, answers, shown, kept, notebook, retrieved):
+        steps = [{"role": "planner", "plan": plan}]
+        for k, (q, a) in enumerate(zip(plan, answers)):
+            steps.append({"role": "subagent", "sub": k, "shown": shown[k], "kept": kept[k]})
+            steps.append({"role": "subagent", "sub": k, "sub_question": q.replace("#1", "X"),
+                          "planned": q, "sub_answer": a, "kept": kept[k]})
+        return {"steps": steps, "notebook": notebook,
+                "hops": [{"retrieved": r} for r in retrieved]}
+
+    two = ["In which city was the performer of Darlings formed?", "What is the castle in #1?"]
+    # one lookup answers two hops; the second reaches the last: reached_all
+    t = trace(two, ["Toronto, Ontario", "Casa Loma"], [["p2::Kevin Drew"], ["p3::Casa Loma"]],
+              [["p2::Kevin Drew"], ["p3::Casa Loma"]], ["p2::Kevin Drew", "p3::Casa Loma"],
+              [["p2::Kevin Drew"], ["p3::Casa Loma"]])
+    R, front, by = H.walk(t, golds, path)
+    assert (R, front, by) == (3, "reached_all", [None, 0, 1])
+    # the answer inside the gold string is not a match, a non-answer never is
+    assert H.reached_by(trace(["Who?"], ["Drew"], [[]], [[]], [], [[]]), ["Kevin Drew"]) is None
+    assert H.reached_by(trace(["Who?"], ["no"], [[]], [[]], [], [[]]), ["no"]) is None
+    # a one-lookup plan that ends at an intermediate answer: stopped, no frontier lookup
+    one = trace(["Who performed Darlings?"], ["Kevin Drew"], [["p1::Darlings", "p2::Kevin Drew"]],
+                [["p1::Darlings"]], ["p1::Darlings"], [["p1::Darlings", "p2::Kevin Drew"]])
+    R, front, by = H.walk(one, golds, path)
+    assert (R, front) == (1, "stopped")
+    assert H.frontier(one, path, R, by) == (None, "none", "other", False)
+    # the second lookup was shown hop 2's paragraph, kept it, answered otherwise and was pasted
+    three = two[:1] + ["Where was #1 formed?", "What is the castle in #2?"]
+    t = trace(three, ["Kevin Drew", "Montreal", "Olympic Stadium"],
+              [["p1::Darlings"], ["p2::Kevin Drew"], ["p3::Casa Loma"]],
+              [["p1::Darlings"], ["p2::Kevin Drew"], []], ["p1::Darlings", "p2::Kevin Drew"],
+              [["p1::Darlings"], ["p2::Kevin Drew"], ["p3::Casa Loma"]])
+    R, front, by = H.walk(t, golds, path)
+    assert (R, front) == (1, "kept") and H.frontier(t, path, R, by) == (1, "other", "frontier", True)
+    # not kept, and not retrieved
+    t2 = dict(t, notebook=["p1::Darlings"], steps=[dict(s, kept=[]) if s.get("sub") == 1 else s
+                                                    for s in t["steps"]])
+    assert H.walk(t2, golds, path)[1] == "not_kept"
+    t3 = dict(t2, hops=[{"retrieved": ["p1::Darlings"]}],
+              steps=[dict(s, shown=[]) if "shown" in s else s for s in t2["steps"]])
+    assert H.walk(t3, golds, path)[1] == "not_retrieved"
+    assert H.frontier(t3, path, 1, [0, None, None])[2] == "not_shown"
+    # the reply is an intermediate hop's answer
+    assert H.pred_bridge("Kevin Drew", golds, path) and not H.pred_bridge("Casa Loma, Toronto", golds, path)
+
+    # the tables add up over a toy run
+    texts = {"p1::Darlings": "Darlings is by Kevin Drew.", "p2::Kevin Drew": "Drew formed a band in Toronto.",
+             "p3::Casa Loma": "Casa Loma is a castle in Toronto."}
+    paths = {"a": ("q", golds, path, texts), "b": ("q", golds, path, texts)}
+    rows = {"a": {"em": "0.0", "answer_pred": "Kevin Drew", "qtype": "3hop1"},
+            "b": {"em": "1.0", "answer_pred": "Casa Loma", "qtype": "3hop1"}}
+    full = trace(two, ["Toronto", "Casa Loma"], [["p2::Kevin Drew"], ["p3::Casa Loma"]],
+                 [["p2::Kevin Drew"], ["p3::Casa Loma"]], ["p2::Kevin Drew", "p3::Casa Loma"],
+                 [["p2::Kevin Drew"], ["p3::Casa Loma"]])
+    out, front, plan, lead, by_hop = H.run(rows, {"a": one, "b": full}, paths, {"a": one, "b": one})
+    allrow = front[-1]
+    assert allrow["wrong"] == 1 and allrow["stopped"] == 1 and allrow["right_reached_all"] == 1
+    assert allrow["bridge_stopped"] == 1 and out[0]["pred_bridge"] == 1
+    assert lead[0]["front"] == "stopped" and lead[0]["one_lookup"] == 1 and lead[-1]["wrong"] == 1
+    assert [r["answered"] for r in by_hop] == [0.5, 0.5, 0.5]
+    assert [r["base_retrieved"] for r in by_hop] == [1.0, 1.0, 0.0]
+    assert H.bridge_rows([("r", rows)], paths)[-1] == {"run": "r", "hops": "all", "n": 2, "wrong": 1,
+                                                        "pred_bridge": 1}
+
+
 if __name__ == "__main__":
     test_map_facts()
     test_build_record()
@@ -1357,4 +1428,5 @@ if __name__ == "__main__":
     test_readme_draft()
     test_sample_seed()
     test_vote()
+    test_agent_hops()
     print("all good")

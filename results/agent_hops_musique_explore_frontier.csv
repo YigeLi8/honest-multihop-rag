@@ -1,0 +1,6 @@
+front,wrong,answer_none,answer_non_answer,answer_other,shown_frontier,shown_other,shown_not_shown,pasted,one_lookup
+stopped,53,53,0,0,0,31,22,0,26
+not_retrieved,24,0,1,23,0,0,24,9,3
+not_kept,66,0,4,62,58,8,0,22,12
+kept,120,0,3,117,105,15,0,31,11
+all,263,53,8,202,163,54,46,62,52

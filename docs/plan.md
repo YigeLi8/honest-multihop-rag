@@ -3953,6 +3953,84 @@ facts, which a read can do without; the hand groups are one reading of 20;
 and these are spent folds, so a change chosen from them needs fresh
 questions.
 
+13 Dec, how far the lookups got along musique's gold hops (explore only).
+N1 put the frozen agent at 0.324 on musique_explore and its 338 wrong
+answers by the final string only: read 228, dropped 40, never retrieved 70.
+MuSiQue gives every question its hops in order, each with its answer and
+the one paragraph that holds it, so the chain can be followed to the hop
+where it stopped. `python -m src.eval.agent_hops` (`test_agent_hops`; the
+call is in `scripts/run_all.sh`) writes `results/agent_hops_musique_explore_
+{rows,front,plan,frontier,bridge,by_hop}.csv`. A hop is reached when a
+lookup's answer holds its answer string; one lookup can reach two hops, so
+the furthest hop reached is read, and the hop after it is the frontier.
+Gold is read only to score.
+
+- The 338 wrong by the frontier (`_front.csv`): every hop reached, the
+  last by a lookup holding the gold, and the final read answered otherwise
+  75; the plan ran out with an intermediate answer (stopped) 53; the
+  frontier hop's paragraph never retrieved 24, retrieved and not kept 66,
+  kept and no lookup answering with its answer 120. By hops: two 47 / 28 /
+  8 / 25 / 54 of 162, three 21 / 15 / 10 / 21 / 46 of 113, four 7 / 10 / 6
+  / 20 / 20 of 63.
+- At the frontier (`_frontier.csv`, the 210 that stopped there with a
+  lookup to ask it): the frontier lookup was shown the paragraph on 163
+  (58 of the 66 not kept, 105 of the 120 kept), and its answer was not an
+  answer on 8 only; it was pasted into a later lookup on 62. So the chain
+  failures Next names on hotpot (a non-answer carried on) stay a handful
+  here as well; what fails is a lookup that saw its hop's paragraph and
+  answered something else.
+- Stopped: 26 of the 53 are one-lookup plans. Of the 86 one-lookup plans,
+  38 end on an intermediate answer, right or wrong (`_plan.csv`); on
+  two-hop questions 37 of 77. Their EM is not lower: 0.390 on two-hop
+  questions against 0.350 for two lookups, as N1 found against ircot.
+- Plan length against hops (`_plan.csv`): 103 of the 155 three-hop
+  questions get one or two lookups, 81 of the 95 four-hop ones three or
+  fewer. EM grows with the lookups at three hops (2: 0.253, 3: 0.378) and
+  four (2: 0.282, 3: 0.366, 4: 0.429), and the furthest hop reached with
+  it; the planner chose the length, so harder questions may simply get
+  shorter plans, and this is no effect of length.
+- By hop (`_by_hop.csv`): the agent's searches retrieve each hop's
+  paragraph more often than ircot's at every position (two hops: 0.964 /
+  0.872 against 0.932 / 0.720; four hops, hop 2: 0.800 against 0.579), but
+  keep it on 0.52 to 0.81 and answer it on 0.25 to 0.72. The loss from
+  retrieved to answered is larger at every position than from not
+  retrieved.
+- The reply is an intermediate hop's answer (`_bridge.csv`, no gold form
+  in it): 88 of the agent's 338 wrong answers and 86 of ircot's 371 on the
+  same ids, so it is not the agent's own; 20 of the agent's are among the
+  75 where a lookup had come back with the gold.
+- Read by hand, 12 of the 120 kept at random (seed 7): 5 where the last
+  lookup came back with the answer in a shorter form ("9.4 years" for
+  "average lifespan at 9.4 years", "officer", "2009") and the final read
+  gave an earlier hop's entity in 3 of them (Bobby Brown, Jay-Z, Chesapeake
+  Bay); 3 a lookup answering wrong (Lions Gate for Nelvana, Taiwan, Jeremiah
+  Jenks); 2 a lookup asking about something else (when the manufacturer of
+  Agni-V was founded, for which manufacturer); 2 plans asking the hops out
+  of order. 12 of the 53 stopped: 6 one-lookup plans ending on the first
+  hop, 3 lookups that merge or reorder hops, 2 plans a lookup short of 3
+  or 4 hops, 1 "when" lookup answered with a place ("Answer: Merseburg");
+  two of the 12 final replies hold the gold inside a sentence ("Osiris is a
+  part of ancient Egyptian religion.").
+
+What this suggests for the next change, not decided here: the 53 stopped
+are where B10 aims, and B10 and B11 on musique are about to run, so this is
+their expectation by count (26 one-lookup plans among the wrong, with 16
+right ones that stopped and were read right anyway to keep). The larger
+part is elsewhere: 186 wrong answers whose frontier paragraph was
+retrieved (shown to the frontier lookup itself on 163, kept on 120) and
+no lookup answered with its answer, and
+75 more where the chain got to the gold and the final read did not use it,
+20 of them answering with a bridge entity, which ircot does as often. A
+change aimed at either is about what a lookup or the final read takes from
+a paragraph it already has, not about search. What the count cannot show:
+the match is a string test, and by hand about half the kept sample is the
+hop's answer in a shorter form, so "kept" overstates wrong lookups and
+"reached" understates them; MuSiQue's chunks are whole paragraphs, so kept
+means the paragraph; 3hop2, 4hop2 and 4hop3 are not single chains and
+their order is the dataset's; the hand groups are one reading of 24
+questions; and this is the exploration fold, so nothing here is a
+confirmed difference.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve
