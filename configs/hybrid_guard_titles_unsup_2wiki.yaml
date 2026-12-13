@@ -1,0 +1,17 @@
+# the confirmation's ircot (hybrid_guard_titles_unsup.yaml, preregistration 3's
+# IT) on 2wiki; chains go to 4, so 4 searches and 4 lookups (docs/plan.md, N1)
+run:
+  name: hybrid_ircot_guard_titles_unsup_2wiki_explore
+dataset:
+  name: 2wiki
+retrieval:
+  method: hybrid
+  top_k: 10
+pipeline:
+  mode: multihop_ircot
+  max_hops: 4
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+generation:
+  backend: mlx

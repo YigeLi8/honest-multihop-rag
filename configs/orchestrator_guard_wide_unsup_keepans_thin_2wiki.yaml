@@ -1,0 +1,20 @@
+# the frozen agent (orchestrator_guard_wide_unsup_keepans_thin.yaml, preregistration
+# 3's A4) on 2wiki; chains go to 4, so 4 searches and 4 lookups (docs/plan.md, N1)
+run:
+  name: orchestrator_guard_wide_unsup_keepans_thin_2wiki_explore
+dataset:
+  name: 2wiki
+retrieval:
+  method: hybrid
+  top_k: 10
+pipeline:
+  mode: orchestrator
+  max_subquestions: 4
+  sub_max_hops: 2
+  answer_guard: true
+  guard_context: wide
+  guard_unsupported: true
+  keep_answer_sentence: true
+  final_min_notebook: 2
+generation:
+  backend: mlx

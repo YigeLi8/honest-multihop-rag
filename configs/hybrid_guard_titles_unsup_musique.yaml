@@ -1,0 +1,17 @@
+# the confirmation's ircot (hybrid_guard_titles_unsup.yaml, preregistration 3's
+# IT) on musique; 4 searches and 4 lookups, paragraphs at k=5 as musique's ircot (docs/plan.md, N1)
+run:
+  name: hybrid_ircot_guard_titles_unsup_musique_explore
+dataset:
+  name: musique
+retrieval:
+  method: hybrid
+  top_k: 5
+pipeline:
+  mode: multihop_ircot
+  max_hops: 4
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+generation:
+  backend: mlx

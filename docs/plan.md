@@ -2509,6 +2509,40 @@ exactly right than the ircot chosen for it, at about 2.7 times the calls.
 Not: equal compute, F1, comparison questions, 2wiki or musique, another
 reader.
 
+After the confirmation (12 Dec). What the confirmation does not allow
+(equal compute, 2wiki or musique, anything beyond a question's own pool) is
+run next, each item with its rule written before its runs. The agent and the
+ircot are the confirmed pair, unchanged, unless an item says otherwise.
+
+N1, the other two datasets. The frozen agent and the confirmation's ircot
+(guard, titles, B6) on 2wiki_explore and musique_explore, 500 questions
+each, in no agent run before (`configs/orchestrator_guard_wide_unsup_
+keepans_thin_{2wiki,musique}.yaml`, `configs/hybrid_guard_titles_unsup_
+{2wiki,musique}.yaml`). One setting follows the dataset, on both sides:
+chains go to 4 on both, so ircot may search 4 times and the plan may hold 4
+lookups (3 on hotpot), as musique's ircot already did. musique keeps its
+paragraphs and k=5. No prompt changes; the plan prompt's two examples are
+hotpot-shaped.
+
+- Read: EM paired on the same ids, exact McNemar, Holm over the two
+  datasets; F1, containment and retrieval correct beside it; by number of
+  hops (musique) and question type (2wiki); calls and seconds.
+- What would count: ahead with Holm p < 0.05 and the interval above 0 on a
+  dataset, and that dataset's confirmation fold gets a preregistration. An
+  interval that holds 0 is no difference shown there and the claim stays
+  hotpot's; below 0, the agent loses there and that is reported. One run
+  each, nothing tuned on the result.
+- Size: at hotpot's discordance (195 of 1000) 500 questions find a margin
+  of about +0.055 8 times in 10, so a margin of hotpot's size would mostly
+  not show.
+- Expected, before the runs: musique is where a plan should pay most (2 to
+  4 hops, and ircot stops itself with gold missing on 0.381 of its questions
+  there against 0.162 on hotpot); 2wiki's 119 four-lookup comparisons are
+  the plan prompt's first example twice over. Against it: one-lookup plans
+  for two-hop questions (504 of 1588 bridge questions held out) should cost
+  more on longer chains, and a notebook of musique paragraphs is close to
+  what ircot reads anyway.
+
 Next, in the order the losses table gives after these runs (one or two
 changes a day, each written here with its control before it runs):
 
