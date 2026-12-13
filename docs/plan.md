@@ -2827,6 +2827,44 @@ B11: 0.574 against 0.488, +0.086 [+0.050, +0.122], 66 won and 23 lost, p
   inference ones 43 and 11 (0.331 against 0.216, p 1e-5). The comparisons it
   led on before were the read's, the chains are the plan's.
 
+Outcome on hotpot, and what is kept (13 Dec). B10 and B11 read out of the run
+with both, as planned (`results/agent_dev5_hotpot_*`, `agent_dev6_hotpot_*`,
+`ircot_dev6_hotpot_*`; the three folds together in `agent_dev6_pooled_
+paired.csv` and `ircot_dev6_pooled_paired.csv`). The 571 questions neither
+flag touches came out as in the control, every output, and so did ircot's 803
+that do not read as a comparison.
+
+| EM against the same system without it | explore | train_hard | hotpot, n=1000 | with 2wiki, n=1500 |
+|---|---|---|---|---|
+| B10, agent | +0.002 (3 lost, 4 won) | +0.012 (0, 6) | +0.007 [+0.000, +0.014], p 0.09 | |
+| B11, agent | +0.012 (3, 9) | +0.008 (4, 8) | +0.010 [+0.001, +0.020], p 0.06 | +0.033 [+0.021, +0.044], 16 lost and 65 won, p 4e-8 |
+| both, agent | +0.014 (6, 13) | +0.020 (4, 14) | +0.017 [+0.005, +0.029], p 0.008 | +0.047 [+0.033, +0.060], 19 and 89 |
+| B11, ircot | -0.006 (7, 4) | -0.006 (9, 6) | -0.006 [-0.016, +0.004], p 0.33 | +0.015 [+0.003, +0.027], 31 and 54, p 0.017 |
+
+- B10 is kept: above zero, F1 +0.011 and containment +0.009, no fold under
+  -0.01, and 2wiki's rule held on 12 Dec. It is the size expected and wins
+  where it was aimed: 9 of the 10 won had the answer dropped or never
+  retrieved before and in what is read now, Linda Howard's state among them.
+  Complete evidence on one-lookup plans goes from 0.802 to 0.885 and from
+  0.658 to 0.769. The planner said DONE at once on 153 of the 248. Of the 128
+  lookups it added, 24 are only an earlier answer again ("David Spade"), about
+  three calls each for something already known.
+- B11 is kept for the agent: F1 +0.033, containment +0.031 over the three
+  folds, the lowest fold +0.008.
+- B11 is kept for ircot by the same rule, F1 +0.017 and containment +0.015,
+  and all of it is 2wiki's. On hotpot it loses 10 and wins 3 bridge questions
+  that hold an "or" and compare nothing. The agent gets the read only with two
+  lookups or more planned, on 19 such bridge questions against ircot's 28.
+- Over the three folds ircot with B11 is the better of the two (0.510 against
+  0.495), but not on hotpot (0.521 against 0.527). The rule above picks one for
+  both datasets; that would hand the agent hotpot's weaker one, so the next
+  preregistration asks it to be ahead of both.
+- The agent with B10 and B11 is ahead of either over the same folds: 0.573
+  against 0.510, +0.063 [+0.041, +0.085], and on hotpot alone +0.052 [+0.024,
+  +0.080] against ircot with B11 and +0.046 [+0.019, +0.073] without. All of
+  this is on questions the changes were chosen on. The next step is the
+  preregistration on fresh ones.
+
 N3, one corpus instead of a pool (12 Dec). Every search so far went over
 the question's own ~10 paragraphs, about 41 sentences that always hold the
 gold, so search was easy: on explore the chosen ircot ends with every gold
