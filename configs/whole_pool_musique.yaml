@@ -1,0 +1,17 @@
+# no search: every paragraph of the question's pool in one read, the read that
+# ircot gets on musique (hybrid_guard_titles_unsup_musique.yaml; docs/plan.md,
+# Stage 6b, the whole pool)
+run:
+  name: whole_pool_musique_explore
+dataset:
+  name: musique
+retrieval:
+  method: pool
+pipeline:
+  mode: multihop_ircot
+  max_hops: 1
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+generation:
+  backend: mlx

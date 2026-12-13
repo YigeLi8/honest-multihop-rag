@@ -2865,6 +2865,37 @@ that do not read as a comparison.
   this is on questions the changes were chosen on. The next step is the
   preregistration on fresh ones.
 
+The whole pool in one read (13 Dec). Written before its runs. A question's
+pool is small: 32 sentences on 2wiki and 42 on hotpot on average (600 and 900
+words), 20 paragraphs on musique (1600 words). All of it fits in one prompt,
+so before anything is claimed for searching, or for planning the searches, the
+plain control is to search nothing and read everything once. It matters most
+for the agent: it ends with all the gold retrieved on 0.87 of the questions
+against ircot's 0.67 to 0.77, with 18 sentences against 13, so "it only sees
+more" is the first thing to be said against its lead.
+
+- `retrieval.method: pool` (`src/retrieval/pool.py`, `test_whole_pool`)
+  hands over every chunk of the pool in the dataset's order. The read is
+  ircot's: titles in front, the guard, B6, and B11 on hotpot and 2wiki. One
+  call a question, no loop (`configs/whole_pool_compare{,_2wiki}.yaml`,
+  `configs/whole_pool_musique.yaml`).
+- Runs, 500 questions each: 2wiki_explore, hotpot_explore, hotpot_train_hard,
+  musique_explore.
+- Read: EM paired on the same ids against the agent (with B10 and B11; on
+  musique N1's frozen one) and against ircot, exact McNemar, F1 and
+  containment beside it.
+- Rule: where it is above the better ircot on a dataset's development
+  questions, it is what the agent has to be ahead of there in the next
+  preregistration, with the ircots. Where it is not, it is still run on the
+  fresh questions and reported beside them.
+- Expected: above ircot by a point or two, since the evidence is always all
+  there (k=20 gave ircot +0.010 on hotpot_confirm), and below the agent, since
+  five sentences in six are beside the point and a 7B reader pays for that. If
+  it is level with the agent or above, then on pools of this size the agent's
+  searches buy nothing that one long prompt does not, and that goes in front
+  of every number of the agent's here. Where searching cannot be avoided is
+  N3's corpus, not these pools.
+
 N3, one corpus instead of a pool (12 Dec). Every search so far went over
 the question's own ~10 paragraphs, about 41 sentences that always hold the
 gold, so search was easy: on explore the chosen ircot ends with every gold

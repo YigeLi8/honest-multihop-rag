@@ -9,4 +9,7 @@ def get_retriever(cfg):
     if method == "hybrid":
         from .hybrid import HybridRetriever
         return HybridRetriever(cfg)
+    if method == "pool":
+        from .pool import PoolRetriever
+        return PoolRetriever(cfg)
     raise ValueError(f"unknown retrieval method: {method}")

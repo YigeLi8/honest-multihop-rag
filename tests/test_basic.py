@@ -743,6 +743,41 @@ def test_compare_read():
             assert run(q, mode, one, **on)[1] == run(q, mode, one)[1]
 
 
+def test_whole_pool():
+    """retrieval.method: pool (src/retrieval/pool.py): one read of everything."""
+    from src.config import load_config
+    from src.pipeline.multihop import COMPARE_PROMPT, PROMPT, MultiHopPipeline
+    from src.retrieval.base import get_retriever
+    from src.serving.runner_mlx import GenMetrics
+    from src.types import Example
+
+    pool = [Chunk(chunk_id=f"{t}::{j}", title=t, text=f"{t} line {j}.", sent_idx=j)
+            for t in ("Osmund", "Arle", "Tirren") for j in range(8)]   # 24, more than any k
+    facts = "\n".join(f"- ({c.title}) {c.text}" for c in pool)
+
+    class Gen:
+        def __init__(self):
+            self.prompts = []
+
+        def generate(self, prompt, max_tokens=None):
+            self.prompts.append(prompt)
+            m = GenMetrics(tokens_per_s=10.0, ttft_s=0, peak_memory_mb=1.0, completion_tokens=3)
+            return "Answer: Tirren" if "side by side" in prompt else "Tirren", m
+
+    for name in ("whole_pool_compare", "whole_pool_compare_2wiki", "whole_pool_musique"):
+        cfg = load_config(f"configs/{name}.yaml")
+        for q, prompt in (("Which lake is deeper, Tirren or Osmund?",
+                           COMPARE_PROMPT if "compare" in name else PROMPT),
+                          ("Which lake did Ann Lee swim in?", PROMPT)):
+            p = MultiHopPipeline.__new__(MultiHopPipeline)
+            p.cfg, p.retriever, p.reranker, p.generator = cfg, get_retriever(cfg), None, Gen()
+            res = p.run_example(Example(id="q", question=q, answer="Tirren", hops=2,
+                                        chunks=pool, gold_chunk_ids=["Arle::7"]))
+            assert p.generator.prompts == [prompt.format(context=facts, question=q)]
+            assert res.answer == "Tirren" and res.gen_calls == len(res.hops) == 1
+            assert [h.chunk for h in res.hops[0].retrieved] == pool
+
+
 def test_compose():
     """One flag's effect out of a run with two (src/eval/compose.py)."""
     from src.eval.compose import compose
@@ -1308,6 +1343,7 @@ if __name__ == "__main__":
     test_closed_book()
     test_replan()
     test_compare_read()
+    test_whole_pool()
     test_compose()
     test_score_row()
     test_paragraph_recall()

@@ -13,7 +13,7 @@ chunking:
   max_tokens: 256
 
 retrieval:
-  method: bm25          # bm25 | dense | hybrid
+  method: bm25          # bm25 | dense | hybrid | pool (no search: the question's whole pool, in its own order)
   top_k: 10
   bm25:
     variant: bm25s

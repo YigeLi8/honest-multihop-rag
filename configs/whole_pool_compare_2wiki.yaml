@@ -1,0 +1,18 @@
+# no search: every sentence of the question's pool in one read, the read that
+# ircot with the compare read gets (hybrid_guard_titles_unsup_compare_2wiki.yaml;
+# docs/plan.md, Stage 6b, the whole pool)
+run:
+  name: whole_pool_compare_2wiki_explore
+dataset:
+  name: 2wiki
+retrieval:
+  method: pool
+pipeline:
+  mode: multihop_ircot
+  max_hops: 1
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+  compare_read: true
+generation:
+  backend: mlx
