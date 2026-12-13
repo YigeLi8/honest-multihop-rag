@@ -2543,6 +2543,27 @@ hotpot-shaped.
   more on longer chains, and a notebook of musique paragraphs is close to
   what ircot reads anyway.
 
+Outcome on 2wiki (12 Dec; musique is still to run). The agent 0.468, ircot
+0.430: +0.038 [-0.002, +0.078], 43 lost and 62 won, p 0.078 before Holm. The
+interval holds 0, so no difference is shown, and by the rule 2wiki's
+confirmation fold stays closed. F1 +0.023 [-0.016, +0.061], containment
++0.030 [-0.012, +0.072]; 9.0 calls against 3.2, 5.2 s against 2.0
+(`results/n1_2wiki_explore_{losses,paired,moves}.csv`).
+
+- The agent has all the gold evidence on 0.812 of the questions, ircot on
+  0.666. On the 119 bridge comparisons that buys nothing: evidence 0.975
+  against 0.639, EM 0.630 against 0.647. Those questions choose between two
+  names, or yes and no, and ircot is right as often with a third of the
+  evidence missing.
+- By the shape of the plan: two lookups 0.506 against 0.432 (271
+  questions), four 0.643 each (115), three 0.250 against 0.375 (8), one
+  0.198 each (106).
+- The 106 one-lookup plans are the failure round 5 below is about, and here
+  it is common: 84 compositional and 22 inference questions, the agent's
+  evidence complete on 0.519. Of the 85 wrong, 43 were never retrieved, 18
+  dropped and 24 read. Of 16 wrong ones read by eye (seed 3), 12 stop at
+  the first hop: who directed the film, and not where they were born.
+
 Round 5, the plan's missing lookup (12 Dec). Written before its runs. Held
 out, one-lookup bridge plans were right 0.466 of the time against 0.578 for
 chains, and the answer was never retrieved on 70 of 504 against 14 of 695
@@ -2641,6 +2662,32 @@ Either way this is choosing on development folds, and the counts that sent
 me here are from the folds preregistration 3 has spent. The confirmed agent
 stays the frozen one. If B10 is kept, any claim for it needs fresh
 questions, in no run so far.
+
+B10 on 2wiki, added 12 Dec after N1's 2wiki pair and before any run of B10.
+One-lookup plans are 106 of 500 there and right 0.198 of the time; two-lookup
+plans of the same two types get 0.359 (compositional, 128) and 0.250
+(inference, 36). The prompt is the one above, written before I had seen a
+2wiki plan, and is not changed for it.
+
+- Run: `configs/orchestrator_guard_wide_unsup_keepans_thin_replan_2wiki.yaml`
+  on 2wiki_explore, 500 questions, up to four lookups. Control: N1's run of
+  the frozen agent on the same ids. Into `results/agent_dev5_2wiki_explore_
+  {losses,paired}.csv`. The 394 questions with two or more planned lookups
+  must come out as in the control, as above.
+- Rule: EM up with exact McNemar p < 0.05, and F1 and containment not down,
+  and the follow-up fixes the failure where it is common. Anything else is
+  not shown. The hotpot rule above stays as it is. Kept on both: the agent
+  with B10 is what a next preregistration tests, on fresh questions. Kept
+  here and not there, with no hotpot fold under -0.01: a setting for 2wiki,
+  and called that. A hotpot fold under -0.01: dropped.
+- Expected: one-lookup plans at the rate of the two-lookup ones would turn
+  21 right into about 36, +0.029; I expect +0.01 to +0.03. The agent with
+  B10 against ircot is printed beside it and decides nothing.
+
+Looked at on the same day and not built, no run needed: the plan's shape
+choosing who answers, ircot when it is one lookup and the agent otherwise.
+From the committed runs on explore and train_hard that is -0.005 [-0.018,
++0.008] against the agent (25 lost, 20 won) at 7.45 calls against 7.79.
 
 Next, in the order the losses table gives after these runs (one or two
 changes a day, each written here with its control before it runs):

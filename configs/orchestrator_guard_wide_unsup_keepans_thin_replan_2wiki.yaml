@@ -1,0 +1,21 @@
+# orchestrator_guard_wide_unsup_keepans_thin_2wiki.yaml with the planner asked
+# after a one-lookup plan whether another is missing (docs/plan.md, round 5, B10)
+run:
+  name: orchestrator_guard_wide_unsup_keepans_thin_replan_2wiki_explore
+dataset:
+  name: 2wiki
+retrieval:
+  method: hybrid
+  top_k: 10
+pipeline:
+  mode: orchestrator
+  max_subquestions: 4
+  sub_max_hops: 2
+  answer_guard: true
+  guard_context: wide
+  guard_unsupported: true
+  keep_answer_sentence: true
+  final_min_notebook: 2
+  replan: single
+generation:
+  backend: mlx

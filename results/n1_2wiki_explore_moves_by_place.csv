@@ -1,0 +1,4 @@
+pair,qtype,n,won,lost,net,won_in_context,lost_in_context,won_dropped,lost_dropped,won_not_retrieved,lost_not_retrieved,won_yesno_gold,lost_yesno_gold,split
+n1_2wiki,all,500,62,43,19,36,27,0,9,17,6,9,1,1
+n1_2wiki,bridge,0,0,0,0,0,0,0,0,0,0,0,0,0
+n1_2wiki,comparison,103,15,11,4,8,7,0,2,0,2,7,0,1
