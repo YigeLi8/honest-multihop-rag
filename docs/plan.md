@@ -2929,6 +2929,21 @@ goes to musique's fresh questions unless it is more than 0.01 below the frozen
 one on musique_explore, B4's rule for a fold; then the frozen one goes. Into
 `results/agent_dev6_musique_explore_{losses,paired}.csv`.
 
+Preregistration 4, the same number of calls (13 Dec, `docs/preregistration_4.
+md`, Outcomes). M1 holds, narrowly: the frozen agent 0.553 against 0.5315 for
+ircot voted over three chains, +0.0215 [+0.0025, +0.040], 210 won and 167
+lost, p 0.030, with 7.8 calls against 8.6. The vote gives ircot nothing
+(+0.0005, 16 won and 15 lost): its chains give one answer on 1646 of the 2000
+questions, and three of them bring back 14.4 sentences where one brings 13.1.
+
+- The agent is level where the chains agree (0.580 against 0.587) and ahead on
+  the 354 questions where they do not (0.427 against 0.271). The 4 Nov agent
+  has the same split and is behind overall, so this is no explanation.
+- Not tested, read from the same runs: two chains first and the agent only
+  where they differ would have 0.542 or 0.557 (seed 1 or 2) at 6.6 calls,
+  against the agent's 0.553 at 7.8. About level, a sixth cheaper, and the sign
+  depends on the seed, so it gets no stage.
+
 N3, one corpus instead of a pool (12 Dec). Every search so far went over
 the question's own ~10 paragraphs, about 41 sentences that always hold the
 gold, so search was easy: on explore the chosen ircot ends with every gold

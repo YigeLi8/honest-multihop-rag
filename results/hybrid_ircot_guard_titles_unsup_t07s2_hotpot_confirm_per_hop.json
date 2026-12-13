@@ -1,0 +1,26 @@
+{
+ "0": {
+  "precision": 0.19938333333333333,
+  "recall": 0.8299904761904762,
+  "cumulative_recall": 0.8299904761904762,
+  "n": 1000,
+  "retrieved_mean": 9.988,
+  "retrieved_var": 0.055856
+ },
+ "1": {
+  "precision": 0.1893342093736312,
+  "recall": 0.7906795569739065,
+  "cumulative_recall": 0.8948438771040611,
+  "n": 761,
+  "retrieved_mean": 9.984231274638633,
+  "retrieved_var": 0.0733387323201887
+ },
+ "2": {
+  "precision": 0.18698630136986302,
+  "recall": 0.7698358338769298,
+  "cumulative_recall": 0.9252609262883236,
+  "n": 438,
+  "retrieved_mean": 10.0,
+  "retrieved_var": 0.0
+ }
+}
