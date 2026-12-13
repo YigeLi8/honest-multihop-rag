@@ -1,0 +1,19 @@
+# orchestrator_guard_wide_unsup_keepans_thin.yaml (the frozen agent) with each
+# sentence indexed behind its paragraph title (docs/plan.md, N4)
+run:
+  name: orchestrator_guard_wide_unsup_keepans_thin_ititles_hotpot_explore
+retrieval:
+  method: hybrid
+  index_titles: true
+  top_k: 10
+pipeline:
+  mode: orchestrator
+  max_subquestions: 3
+  sub_max_hops: 2
+  answer_guard: true
+  guard_context: wide
+  guard_unsupported: true
+  keep_answer_sentence: true
+  final_min_notebook: 2
+generation:
+  backend: mlx

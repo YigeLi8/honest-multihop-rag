@@ -18,9 +18,9 @@ class HybridRetriever:
         self.bm25 = Bm25Retriever(cfg)
         self.dense = DenseRetriever(cfg)
 
-    def index(self, chunks):
-        self.bm25.index(chunks)
-        self.dense.index(chunks)
+    def index(self, chunks, texts=None, cache=None):
+        self.bm25.index(chunks, texts)
+        self.dense.index(chunks, texts, cache)
 
     def retrieve(self, query, top_k):
         alpha = self.cfg.retrieval.hybrid.alpha

@@ -1,0 +1,16 @@
+# the confirmation's ircot (hybrid_guard_titles_unsup.yaml, preregistration 3's
+# IT) over one corpus of every dev question's paragraphs in place of each
+# question's own pool, titles in the index (docs/plan.md, N3)
+run:
+  name: hybrid_ircot_guard_titles_unsup_corpus_hotpot_explore
+retrieval:
+  method: hybrid
+  corpus: data/processed/corpus_hotpotqa_dev.jsonl
+  index_titles: true
+pipeline:
+  mode: multihop_ircot
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+generation:
+  backend: mlx

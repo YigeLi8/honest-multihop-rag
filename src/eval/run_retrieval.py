@@ -14,6 +14,7 @@ from pathlib import Path
 from src.config import load_config
 from src.eval.per_hop_precision import precision_recall
 from src.retrieval.base import get_retriever
+from src.retrieval.corpus import index_corpus
 from src.types import Chunk
 
 
@@ -54,6 +55,8 @@ def main():
     data_file = Path(cfg.paths.data_dir) / f"{cfg.dataset.name}_dev.jsonl"
     examples = load_examples(data_file, args.n or cfg.dataset.subset_size, ids)
     retriever = get_retriever(cfg)
+    if cfg.retrieval.corpus:          # every question searches it, as in the pipeline
+        index_corpus(retriever, cfg)
     k = cfg.retrieval.top_k
 
     rows = []
@@ -61,7 +64,8 @@ def main():
         chunks = [Chunk(chunk_id=c["chunk_id"], text=c["text"],
                         title=c["title"], sent_idx=c["sent_idx"])
                   for c in ex["chunks"]]
-        retriever.index(chunks)
+        if not cfg.retrieval.corpus:
+            retriever.index(chunks)
         hits = retriever.retrieve(ex["question"], k)
         got = [h.chunk.chunk_id for h in hits]
         gold = ex["gold_chunk_ids"]

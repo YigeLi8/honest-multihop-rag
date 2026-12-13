@@ -24,6 +24,8 @@ retrieval:
     batch_size: 64
   hybrid:
     alpha: 0.5          # weight on the dense score
+  corpus: null          # a file data/corpus.py wrote: every question searches all of it, indexed once, in place of its own pool
+  index_titles: false   # each sentence is indexed as "title. text", in a pool or a corpus; what a prompt shows is the same
 
 rerank:
   enabled: false

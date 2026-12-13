@@ -1,11 +1,15 @@
 """Dense retrieval: BGE via sentence-transformers, flat faiss index.
 
 The per-question candidate sets are small (tens of sentences) so a flat
-inner-product index is plenty. Embeddings are normalized, so IP = cosine.
+inner-product index is plenty, and it still is for one corpus of 270k
+sentences (retrieval.corpus), where only the embedding takes long.
+Embeddings are normalized, so IP = cosine.
 """
 import numpy as np
 
 from src.types import RetrievedChunk
+
+from .corpus import cached_embeddings
 
 
 class DenseRetriever:
@@ -34,10 +38,25 @@ class DenseRetriever:
                                 convert_to_numpy=True, show_progress_bar=False)
         return np.asarray(emb, dtype=np.float32)
 
-    def index(self, chunks):
-        import faiss
+    def index(self, chunks, texts=None, cache=None):
+        """texts: what is embedded in place of the chunks' own text. cache:
+        the .npy that keeps the embeddings (a corpus; src/retrieval/corpus.py)."""
         self.chunks = list(chunks)
-        emb = self._encode([c.text for c in self.chunks])
+        texts = texts or [c.text for c in self.chunks]
+        # faiss searches an index as large as a corpus in parallel, which the few
+        # sentences of a pool never were. On macOS faiss and torch each bring an
+        # OpenMP of their own, and the one loaded second hangs or crashes once it
+        # starts threads. So with a corpus the encoder is loaded first, also when
+        # the embeddings are only read, and faiss gets one thread.
+        if cache:
+            emb = cached_embeddings(cache, [c.chunk_id for c in self.chunks], texts, self._encode)
+            if self.model is None:
+                self._load_model()
+        import faiss
+        if cache:
+            faiss.omp_set_num_threads(1)
+        else:
+            emb = self._encode(texts)
         self.faiss_index = faiss.IndexFlatIP(emb.shape[1])
         self.faiss_index.add(emb)
 

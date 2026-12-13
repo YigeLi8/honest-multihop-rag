@@ -15,10 +15,11 @@ the subagents' notebooks.
                 notebooks in the order kept; empty union falls back to
                 everything retrieved, as in the single agent
 
-Every subagent searches the question's own pool. pipeline.max_subquestions
-caps the plan (default 3) and pipeline.sub_max_hops each subagent's searches
-(default 2). A plan that cannot be read becomes the original question as the
-only sub-question, logged as plan_fallback.
+Every subagent searches the question's own pool, or the one corpus under
+retrieval.corpus. pipeline.max_subquestions caps the plan (default 3) and
+pipeline.sub_max_hops each subagent's searches (default 2). A plan that
+cannot be read becomes the original question as the only sub-question,
+logged as plan_fallback.
 
 pipeline.final_notes (off by default; docs/plan.md, Stage 6b): the final read
 also gets the lookups and the subagents' answers, written under the kept

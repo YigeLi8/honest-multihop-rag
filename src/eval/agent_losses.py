@@ -39,14 +39,20 @@ in:
         --data data/processed/hotpotqa_dev.jsonl data/processed/hotpotqa_train.jsonl \
         --compare orchestrator_guard_hotpot_explore+orchestrator_guard_hotpot_train_hard=\
 orchestrator_guard_wide_hotpot_explore+orchestrator_guard_wide_hotpot_train_hard
+
+A run under retrieval.corpus also retrieves sentences of other questions'
+paragraphs, whose text is not in its question's record: --corpus FILE (the
+corpus it searched) has them.
 """
 import argparse
 import csv
 import json
+from collections import ChainMap
 from pathlib import Path
 
 from src.eval.answer_metrics import correct_by, em, normalize
 from src.eval.stats import holm, mcnemar, paired_bootstrap
+from src.retrieval.corpus import load_corpus
 
 PLACES = ("in_context", "dropped", "not_retrieved", "yesno_gold")
 REPLIES = ("yesno", "inside_gold", "around_gold", "other", "empty")
@@ -66,10 +72,12 @@ def load_run(results_dir, run):
     return rows, traces
 
 
-def load_gold(data_files, ids):
+def load_gold(data_files, ids, corpus=None):
     """{id: (gold answers, {chunk_id: text})} for the ids asked, from one data
-    file or several."""
+    file or several. With corpus (its file) an id outside the question's own
+    pool has its text from there."""
     want, out = set(ids), {}
+    rest = {c.chunk_id: c.text for c in load_corpus(corpus)} if corpus else {}
     for data_file in [data_files] if isinstance(data_files, (str, Path)) else data_files:
         with open(data_file) as f:
             for line in f:
@@ -77,8 +85,16 @@ def load_gold(data_files, ids):
                 if line[:80].split('"')[3] in want:
                     d = json.loads(line)
                     golds = [d["answer"]] + [a for a in d.get("answer_aliases", []) if a]
-                    out[d["id"]] = (golds, {c["chunk_id"]: c["text"] for c in d["chunks"]})
+                    texts = {c["chunk_id"]: c["text"] for c in d["chunks"]}
+                    out[d["id"]] = (golds, ChainMap(texts, rest) if corpus else texts)
     return out
+
+
+def without_text(rows, traces, gold):
+    """How many retrieved sentences have no text in gold. place_of passes
+    over them, so an answer only they hold would count as never retrieved."""
+    return sum(c not in gold[i][1] for i in rows for h in traces[i]["hops"]
+               for c in h["retrieved"])
 
 
 def holds(text, answer):
@@ -235,6 +251,8 @@ def main(argv=None):
                     help="base=arm1,arm2,...; Holm within each group")
     ap.add_argument("--out", required=True, help="results/<out>_{losses,paired}.csv")
     ap.add_argument("--data", nargs="+", default=["data/processed/hotpotqa_dev.jsonl"])
+    ap.add_argument("--corpus", default=None,
+                    help="the corpus file, when a run searched one (retrieval.corpus)")
     ap.add_argument("--results", default="results")
     args = ap.parse_args(argv)
 
@@ -243,7 +261,12 @@ def main(argv=None):
     for base, arms in groups:
         names += [r for r in [base] + arms if r not in names]
     runs = {r: load_run(args.results, r) for r in names}
-    gold = load_gold(args.data, {i for rows, _ in runs.values() for i in rows})
+    gold = load_gold(args.data, {i for rows, _ in runs.values() for i in rows}, args.corpus)
+    for r in names:
+        n = without_text(*runs[r], gold)
+        if n:
+            raise SystemExit(f"{r}: no text for {n} retrieved sentences; a run that searched "
+                             "a corpus needs that corpus's file in --corpus")
 
     table = [losses(r, *runs[r], gold) for r in args.runs]
     if table:

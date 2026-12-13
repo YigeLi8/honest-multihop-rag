@@ -1,0 +1,21 @@
+# the frozen agent (orchestrator_guard_wide_unsup_keepans_thin.yaml, preregistration
+# 3's A4) over one corpus of every dev question's paragraphs in place of each
+# question's own pool, titles in the index (docs/plan.md, N3)
+run:
+  name: orchestrator_guard_wide_unsup_keepans_thin_corpus_hotpot_explore
+retrieval:
+  method: hybrid
+  top_k: 10
+  corpus: data/processed/corpus_hotpotqa_dev.jsonl
+  index_titles: true
+pipeline:
+  mode: orchestrator
+  max_subquestions: 3
+  sub_max_hops: 2
+  answer_guard: true
+  guard_context: wide
+  guard_unsupported: true
+  keep_answer_sentence: true
+  final_min_notebook: 2
+generation:
+  backend: mlx

@@ -1,0 +1,16 @@
+# one hybrid search over the corpus, the question as the query, read as
+# hybrid_guard_titles_unsup_corpus.yaml reads: what either loop adds to a
+# single search there (docs/plan.md, N3)
+run:
+  name: hybrid_corpus_hotpot_explore
+retrieval:
+  method: hybrid
+  corpus: data/processed/corpus_hotpotqa_dev.jsonl
+  index_titles: true
+pipeline:
+  mode: single_hop
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+generation:
+  backend: mlx

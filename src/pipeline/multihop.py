@@ -28,6 +28,15 @@ pipeline.answer_titles shows every sentence of an answer read with its
 paragraph title in front, "(title) text", the form the agent's keep step
 already shows; the ircot loop's own step is left as it is.
 
+retrieval.corpus (off by default; docs/plan.md, N3): every search goes over
+one corpus, the paragraphs of every question of the dataset (data/corpus.py),
+in place of the question's own pool. It is indexed once, when the pipeline is
+made, so latency_s holds a question's searches and not the indexing.
+
+retrieval.index_titles (off by default; docs/plan.md, N4): each sentence is
+indexed with its paragraph title in front, "title. text", in the question's
+own pool or in the corpus. What a prompt shows is the same with it or without.
+
 With memory.enabled and memory.mode == log in the config, every retrieval step
 is also handed to an ExperienceLogger (src/memory), together with the hits of
 any shadow retrievers listed in memory.log_arms. That path only reads: the
@@ -41,6 +50,7 @@ import time
 from src.eval.answer_metrics import normalize
 from src.pipeline.generate import Generator
 from src.retrieval.base import get_retriever
+from src.retrieval.corpus import index_corpus, index_texts
 from src.retrieval.rerank import Reranker
 from src.types import HopTrace, PipelineResult
 
@@ -150,6 +160,7 @@ class MultiHopPipeline:
     _memory_s = 0.0  # seconds the current question spent in the logging path
     lessons = None   # agent mode: what the experience memory shows the model
     guards = None    # answer_guard on: the second reads of the current question
+    corpus = None    # retrieval.corpus: the file every question searches, already indexed
 
     def __init__(self, cfg):
         self.cfg = cfg
@@ -159,6 +170,9 @@ class MultiHopPipeline:
         mem = getattr(cfg, "memory", None)
         if (self.retriever is not None and getattr(mem, "enabled", False)
                 and getattr(mem, "mode", "none") == "log"):
+            if getattr(cfg.retrieval, "corpus", None):
+                raise ValueError("the experience log ranks a question's own pool: "
+                                 "memory.enabled does not go with retrieval.corpus")
             from src.memory.experience import ExperienceLogger, shadow_retrievers
             self.memory = ExperienceLogger(cfg, cfg.run.name)
             self.shadow = shadow_retrievers(cfg)
@@ -166,9 +180,20 @@ class MultiHopPipeline:
         if cfg.pipeline.mode in ("agent", "orchestrator") and getattr(amem, "enabled", False):
             from src.agent.memory import ExperienceMemory
             self.lessons = ExperienceMemory.from_config(cfg, self)
+        if self.retriever is not None and getattr(cfg.retrieval, "corpus", None):
+            t = time.perf_counter()
+            n = index_corpus(self.retriever, cfg)
+            self.corpus = cfg.retrieval.corpus
+            print(f"corpus: {n} sentences of {self.corpus} indexed in "
+                  f"{time.perf_counter() - t:.0f} s", flush=True)
 
     def _index(self, ex):
-        self.retriever.index(ex.chunks)
+        if self.corpus:       # indexed once, in __init__, for every question
+            return
+        if getattr(self.cfg.retrieval, "index_titles", False):
+            self.retriever.index(ex.chunks, index_texts(ex.chunks, True))
+        else:
+            self.retriever.index(ex.chunks)
         if self.shadow:
             t = time.perf_counter()
             for r in self.shadow.values():

@@ -11,9 +11,11 @@ class Bm25Retriever:
         self.bm25 = None
         self.chunks = []
 
-    def index(self, chunks):
+    def index(self, chunks, texts=None, cache=None):
+        """texts: what is indexed in place of the chunks' own text. cache is
+        the dense side's and not used here."""
         self.chunks = list(chunks)
-        tokens = bm25s.tokenize([c.text for c in self.chunks],
+        tokens = bm25s.tokenize(texts or [c.text for c in self.chunks],
                                 stopwords="en", show_progress=False)
         self.bm25 = bm25s.BM25()
         self.bm25.index(tokens, show_progress=False)

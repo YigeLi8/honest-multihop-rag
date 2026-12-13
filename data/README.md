@@ -16,7 +16,12 @@ One record per question:
 `python -m data.make_twins --dataset hotpotqa` writes `hotpotqa_twins_dev.jsonl`:
 copies of dev questions with the pool or one entity mention changed, ids
 `<id>::twin:<kind>` plus `twin_of`, `twin_kind`, `twin_rule` and `twin_change`
-(docs/plan.md, Part B, look-alike pairs). Gold chunk ids
-come from a heuristic mapping of the datasets' supporting facts onto chunks
-(src/eval/gold_mapping.py); the mapping error gets measured and reported, since
-every precision number downstream inherits it.
+(docs/plan.md, Part B, look-alike pairs).
+`python -m data.corpus` writes `corpus_hotpotqa_dev.jsonl`: the paragraphs of
+every dev question as one corpus, a line per distinct chunk, for
+`retrieval.corpus` (docs/plan.md, N3). Its embeddings are kept beside it as
+`.npy` files, made by the first process that needs them.
+
+Gold chunk ids come from a heuristic mapping of the datasets' supporting facts
+onto chunks (src/eval/gold_mapping.py); the mapping error gets measured and
+reported, since every precision number downstream inherits it.

@@ -73,6 +73,341 @@ def test_hybrid_fusion():
     assert len(out) == 3 and [r.rank for r in out] == [1, 2, 3]
 
 
+def _para_record(qid, paras, gold, question="q", answer="a"):
+    """A processed record with paras = [(title, [sentence, ...]), ...]."""
+    return {"id": qid, "question": question, "answer": answer, "gold_chunk_ids": gold,
+            "chunks": [{"chunk_id": f"{t}::{i}", "title": t, "sent_idx": i, "text": s}
+                       for t, sents in paras for i, s in enumerate(sents)]}
+
+
+def test_corpus_builder():
+    """data.corpus: one line per chunk id in the order first met, the first
+    text kept, and the counts that say whether that was safe."""
+    import json
+    import tempfile
+    from data import corpus
+    from src.retrieval.corpus import load_corpus
+    records = [
+        _para_record("q1", [("Ed Wood", ["Ed Wood is a film.", " It is from 1994."]),
+                            ("Lyon", ["Lyon is a city."])], ["Ed Wood::0"]),
+        # Lyon with a no-break space, and a reworded Ed Wood with a sentence more
+        _para_record("q2", [("Lyon", ["Lyon is a\xa0city."]),
+                            ("Ed Wood", ["Ed Wood is a movie.", " It is from 1994.", " More."])],
+                     ["Lyon::0"]),
+        _para_record("q3", [("Ed Wood", ["Ed Wood is a film."])], ["Ed Wood::0"]),
+    ]
+    chunks, n = corpus.build(records)
+    assert [c["chunk_id"] for c in chunks] == ["Ed Wood::0", "Ed Wood::1", "Lyon::0", "Ed Wood::2"]
+    assert chunks[0]["text"] == "Ed Wood is a film." and chunks[2]["text"] == "Lyon is a city."
+    assert set(chunks[0]) == {"chunk_id", "title", "sent_idx", "text"}       # no word of gold
+    assert (n["questions"], n["pooled"], n["paragraphs"], n["sentences"]) == (3, 8, 2, 4)
+    assert (n["other"], n["reworded"]) == (2, 1)                # Lyon::0 by spacing, Ed Wood::0
+    assert (n["gold_other"], n["gold_reworded"]) == (1, 0)      # q2's Lyon::0
+    assert n["mixed"] == 1                                      # Ed Wood has a sentence of q2's
+    with tempfile.TemporaryDirectory() as d:
+        data, out = Path(d) / "dev.jsonl", Path(d) / "corpus.jsonl"
+        data.write_text("".join(json.dumps(r) + "\n" for r in records))
+        corpus.main(["--data", str(data), "--out", str(out)])
+        assert [vars(c) for c in load_corpus(out)] == chunks
+
+
+def test_corpus_indexed_once():
+    """retrieval.corpus: the retriever is indexed over the corpus when the
+    pipeline is made and never again. Without it every question's own pool
+    is indexed, with that call alone, as before the setting was there."""
+    import json
+    import tempfile
+    from src.config import BASE, load_config
+    from src.eval.run_qa import score_row
+    from src.memory.features import compute_features
+    from src.pipeline import multihop
+    from src.types import example_from_json
+
+    class Recorder:
+        def __init__(self):
+            self.calls = []
+
+        def index(self, *args):
+            self.calls.append(args)
+
+        def retrieve(self, query, k):
+            return [RetrievedChunk(chunk=c, score=1.0, rank=i + 1)
+                    for i, c in enumerate(self.calls[-1][0][:k])]
+
+    records = [_para_record("q1", [("Ed Wood", ["Ed Wood is a film.", " It is from 1994."])], ["Ed Wood::1"]),
+               _para_record("q2", [("Lyon", ["Lyon is a city."])], ["Lyon::0"])]
+    exs = [example_from_json(r) for r in records]
+
+    def run(cfg):
+        r = Recorder()
+        real, multihop.get_retriever = multihop.get_retriever, lambda cfg: r
+        try:
+            pipe = multihop.MultiHopPipeline(cfg)
+        finally:
+            multihop.get_retriever = real
+        made = len(r.calls)
+        return r, made, [pipe.run_example(ex) for ex in exs]
+
+    r, made, res = run(load_config(BASE))
+    assert made == 0 and r.calls == [(exs[0].chunks,), (exs[1].chunks,)]
+    assert [h.chunk.chunk_id for h in res[1].hops[0].retrieved] == ["Lyon::0"]
+
+    cfg = load_config(BASE)                  # titles in a pool's own index
+    cfg.retrieval.index_titles = True
+    r, made, res = run(cfg)
+    assert made == 0 and [c[0] for c in r.calls] == [ex.chunks for ex in exs]
+    assert [c[1:] for c in r.calls] == [(["Ed Wood. Ed Wood is a film.", "Ed Wood. It is from 1994."],),
+                                        (["Lyon. Lyon is a city."],)]
+    assert [h.chunk for h in res[0].hops[0].retrieved] == exs[0].chunks     # shown as they stand
+
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "corpus_x.jsonl"
+        path.write_text("".join(json.dumps(c) + "\n" for rec in records for c in rec["chunks"]))
+        for titles, texts in ((False, ["Ed Wood is a film.", " It is from 1994.", "Lyon is a city."]),
+                              (True, ["Ed Wood. Ed Wood is a film.", "Ed Wood. It is from 1994.",
+                                      "Lyon. Lyon is a city."])):
+            cfg = load_config(BASE)
+            cfg.retrieval.corpus, cfg.retrieval.index_titles = str(path), titles
+            r, made, res = run(cfg)
+            assert made == 1 and len(r.calls) == 1
+            assert r.calls[0][0] == exs[0].chunks + exs[1].chunks and r.calls[0][1] == texts
+            assert r.calls[0][2].parent == path.resolve().parent       # the embeddings' file
+        # both questions got all three sentences, as they stand in the pools
+        for ex, out in zip(exs, res):
+            hits = out.hops[0].retrieved
+            assert [h.chunk for h in hits] == exs[0].chunks + exs[1].chunks
+            row = score_row(ex, out)
+            assert row["retrieval_correct"] == 1 and row["n_context"] == 3
+            # hits from outside the question's pool; the pool features stay the pool's
+            f = compute_features(ex.question, hits, ex.chunks, 0, ex.question)
+            assert f["n_hits"] == 3 and f["n_pool_chunks"] == len(ex.chunks)
+        cfg.memory.enabled = True            # its log ranks a question's own pool
+        try:
+            run(cfg)
+            raise AssertionError("memory logging over a corpus must stop")
+        except ValueError:
+            pass
+
+
+def test_index_texts():
+    """A title in the index finds the sentence; the hit is the sentence alone."""
+    from src.retrieval.bm25 import Bm25Retriever
+    from src.retrieval.corpus import index_texts
+    chunks = [Chunk("Ed Wood::1", " It is from 1994.", "Ed Wood", 1),
+              Chunk("Lyon::0", "Lyon is a city.", "Lyon", 0),
+              Chunk("Rhone::0", "The Rhone is a river.", "Rhone", 0)]
+    assert index_texts(chunks, False) == [c.text for c in chunks]
+    r = Bm25Retriever(None)
+    r.index(chunks)
+    assert r.retrieve("Ed Wood", 1)[0].score == 0.0
+    r.index(chunks, index_texts(chunks, True))
+    top = r.retrieve("Ed Wood", 1)[0]
+    assert top.score > 0 and top.chunk == chunks[0]
+
+
+def test_embedding_cache():
+    """The corpus's .npy is read when it was made from the same ids and texts,
+    and made again when anything about them differs."""
+    import os
+    import tempfile
+    import numpy as np
+    from src.retrieval import corpus
+    made = []
+
+    def encode(texts):
+        made.append(len(texts))
+        return np.array([[len(t), t.count("a")] for t in texts], dtype=np.float64)
+    ids, texts = ["A::0", "A::1", "B::0"], ["a man", "a plan", "Panama"]
+    block, corpus.BLOCK = corpus.BLOCK, 2
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            p = corpus.cache_path(Path(d) / "corpus_x.jsonl", "BAAI/bge-small-en-v1.5", False)
+            assert p.name == "corpus_x.BAAI_bge-small-en-v1.5.npy"
+            assert corpus.cache_path(Path(d) / "corpus_x.jsonl", "m", True).name == "corpus_x.m.titles.npy"
+            first = corpus.cached_embeddings(p, ids, texts, encode)
+            assert made == [2, 1] and first.dtype == np.float32 and first.tolist() == [[5, 2], [6, 2], [6, 3]]
+            assert np.array_equal(corpus.cached_embeddings(p, ids, texts, encode), first)
+            assert made == [2, 1]                                  # read, not made
+            assert np.array_equal(np.load(p), first)               # an .npy like any other
+            assert os.listdir(d) == [p.name]
+            stale = [(ids, ["a man", "a plan", "Panamas"]),        # a text
+                     (["A::0", "A::1", "C::0"], texts),            # an id
+                     (ids[::-1], texts[::-1]),                     # the order
+                     (ids[:2], texts[:2])]                         # the number of rows
+            for i, t in stale:
+                n = len(made)
+                got = corpus.cached_embeddings(p, i, t, encode)
+                assert len(made) > n and np.array_equal(got, encode(t).astype(np.float32))
+                n = len(made)
+                corpus.cached_embeddings(p, i, t, encode)          # written over the stale one
+                assert len(made) == n
+            # a checkout that only links the corpus file reads the same cache
+            other = Path(d) / "checkout"
+            other.mkdir()
+            (Path(d) / "corpus_x.jsonl").write_text("")
+            os.symlink(Path(d) / "corpus_x.jsonl", other / "corpus_x.jsonl")
+            assert corpus.cache_path(other / "corpus_x.jsonl", "BAAI/bge-small-en-v1.5", False) == p.resolve()
+    finally:
+        corpus.BLOCK = block
+
+
+def test_dense_over_a_corpus():
+    """With a cache the encoder is there before faiss is used and faiss gets
+    one thread, also when the embeddings are only read: the other way round
+    a run over the corpus hangs on macOS. A pool is indexed as before."""
+    import sys
+    import tempfile
+    from types import ModuleType
+    import numpy as np
+    from src.config import BASE, load_config
+    from src.retrieval.dense import DenseRetriever
+    log = []
+
+    class FlatIP:
+        def __init__(self, dim):
+            log.append("index")
+
+        def add(self, emb):
+            self.emb = emb
+
+        def search(self, q, k):
+            s = q @ self.emb.T
+            ids = np.argsort(-s, axis=1)[:, :k]
+            return np.take_along_axis(s, ids, axis=1), ids
+
+    class Encoder:
+        def encode(self, texts, **kw):
+            log.append(f"encode {len(texts)}")
+            return np.array([["Lyon" in t, "wood" in t.lower()] for t in texts], dtype=np.float32)
+
+    class Dense(DenseRetriever):
+        def _load_model(self):
+            log.append("encoder")
+            self.model = Encoder()
+
+    faiss = ModuleType("faiss")
+    faiss.IndexFlatIP, faiss.omp_set_num_threads = FlatIP, lambda n: log.append(f"threads {n}")
+    chunks = [Chunk("Ed Wood::1", " It is from 1994.", "Ed Wood", 1),
+              Chunk("Lyon::0", "Lyon is a city.", "Lyon", 0)]
+    real = sys.modules.get("faiss")
+    sys.modules["faiss"] = faiss
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            for cache, want in ((None, ["encoder", "encode 2", "index"]),
+                                (Path(d) / "c.npy", ["encoder", "encode 2", "threads 1", "index"]),
+                                (Path(d) / "c.npy", ["encoder", "threads 1", "index"])):    # read
+                log.clear()
+                r = Dense(load_config(BASE))
+                r.index(chunks, ["Ed Wood. It is from 1994.", "Lyon. Lyon is a city."], cache)
+                assert log == want
+                assert r.retrieve("the film Ed Wood", 1)[0].chunk == chunks[0]
+    finally:
+        if real is None:
+            del sys.modules["faiss"]
+        else:
+            sys.modules["faiss"] = real
+
+
+def test_losses_over_a_corpus():
+    """agent_losses --corpus: a sentence of another question's paragraph has
+    its text from the corpus file. Without the option such a run stops the
+    table rather than being counted as never retrieved."""
+    import csv
+    import json
+    import tempfile
+    from src.eval import agent_losses as al
+    own = _para_record("q1", [("Ann", ["Ann was born there."])], ["Ann::0"], answer="Lyon")
+    other = _para_record("q2", [("Bob", ["Bob and Ann are both from Lyon."])], ["Bob::0"], answer="yes")
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        (d / "dev.jsonl").write_text(json.dumps(own) + "\n" + json.dumps(other) + "\n")
+        (d / "corpus.jsonl").write_text(
+            "".join(json.dumps(c) + "\n" for c in own["chunks"] + other["chunks"]))
+        (d / "r_qa.csv").write_text("id,qtype,answer_gold,answer_pred,em,f1\nq1,bridge,Lyon,Paris,0.0,0.0\n")
+        (d / "r_trace.jsonl").write_text(json.dumps(
+            {"id": "q1", "hops": [{"hop": 0, "query": "q", "retrieved": ["Ann::0", "Bob::0"]}],
+             "notebook": ["Ann::0"], "steps": []}) + "\n")
+        plain = al.load_gold(d / "dev.jsonl", ["q1"])
+        assert plain == {"q1": (["Lyon"], {"Ann::0": "Ann was born there."})}
+        golds, texts = al.load_gold(d / "dev.jsonl", ["q1"], d / "corpus.jsonl")["q1"]
+        assert golds == ["Lyon"] and texts["Bob::0"] == "Bob and Ann are both from Lyon."
+        assert texts["Ann::0"] == "Ann was born there." and "Eve::0" not in texts
+        args = ["--runs", "r", "--out", "t", "--data", str(d / "dev.jsonl"), "--results", str(d)]
+        al.main(args + ["--corpus", str(d / "corpus.jsonl")])
+        with open(d / "t_losses.csv") as f:
+            (row,) = csv.DictReader(f)
+        assert [row[p] for p in al.PLACES] == ["0", "1", "0", "0"]     # dropped: Bob::0 was not kept
+        try:
+            al.main(args)
+            raise AssertionError("a corpus run without its corpus must stop")
+        except SystemExit:
+            pass
+
+
+def test_corpus_configs():
+    """Each corpus config is the one it copies plus the corpus and a run name
+    of its own, with the same corpus and index form in all three."""
+    from src.config import as_dict, load_config
+    configs = Path(__file__).resolve().parent.parent / "configs"
+
+    def parts(name):
+        cfg = as_dict(load_config(configs / f"{name}.yaml"))
+        corpus = cfg["retrieval"].pop("corpus"), cfg["retrieval"].pop("index_titles")
+        return cfg.pop("run")["name"], corpus, cfg
+    run, corpus, single = parts("hybrid_corpus")
+    assert run == "hybrid_corpus_hotpot_explore" and corpus[0] is not None
+    for name in ("hybrid_guard_titles_unsup", "orchestrator_guard_wide_unsup_keepans_thin"):
+        pool_run, none, pool_cfg = parts(name)
+        corpus_run, same, cfg = parts(name + "_corpus")
+        assert none == (None, False) and same == corpus and cfg == pool_cfg
+        assert corpus_run == pool_run.replace("_hotpot_explore", "_corpus_hotpot_explore") != pool_run
+        ititles_run, ititles, cfg = parts(name + "_ititles")       # N4: the pool, titles indexed
+        assert ititles == (None, True) and cfg == pool_cfg
+        assert ititles_run == pool_run.replace("_hotpot_explore", "_ititles_hotpot_explore")
+    ircot = parts("hybrid_guard_titles_unsup_corpus")[2]       # one search, read as ircot reads
+    assert (single["pipeline"].pop("mode"), ircot["pipeline"].pop("mode")) == ("single_hop", "multihop_ircot")
+    assert single == ircot
+
+
+def test_corpus_recall():
+    from src.eval.corpus_recall import recall_row
+    from src.types import Example
+    exs = [Example(id="a", question="", answer="", hops=2, gold_chunk_ids=["X::0", "X::1", "Y::2"]),
+           Example(id="b", question="", answer="", hops=2, gold_chunk_ids=["Z::0", "W::0"])]
+    # a: one of its three gold sentences and a neighbour of another, both gold paragraphs
+    # touched; b: everything
+    row = recall_row(exs, [["X::0", "Y::0", "Q::0"], ["W::0", "Z::0"]])
+    assert (row["n"], row["all_gold"], row["all_gold_para"]) == (2, 0.5, 1.0)
+    assert abs(row["gold_recall"] - (1 / 3 + 1) / 2) < 1e-9
+    assert recall_row(exs, [["Y::2"], []]) == {"n": 2, "all_gold": 0.0, "all_gold_para": 0.0,
+                                               "gold_recall": 1 / 6}
+
+
+def test_margin_shift():
+    """The arm's lead in one setting minus its lead in the other, question by
+    question, the four scores of a question kept together."""
+    from src.eval.margin_shift import margin_shift
+    from src.eval.stats import paired_bootstrap
+
+    def rows(*em):
+        return {f"q{k}": {"em": str(float(x))} for k, x in enumerate(em)}
+    pool = rows(1, 1, 0, 0, 1), rows(1, 0, 1, 0, 1)           # level: one lost, one won
+    corpus = rows(1, 0, 0, 0, 0), rows(1, 0, 1, 0, 1)         # two won
+    t = margin_shift(pool, corpus)
+    assert (t["n"], t["pool_base"], t["pool_arm"], t["pool_margin"]) == (5, 0.6, 0.6, 0.0)
+    assert (t["corpus_base"], t["corpus_arm"], t["corpus_margin"]) == (0.2, 0.6, 0.4)
+    assert abs(t["shift"] - 0.4) < 1e-9
+    d, lo, hi = paired_bootstrap([0, -1, 1, 0, 0], [0, 0, 1, 0, 1])
+    assert (t["shift"], t["shift_lo"], t["shift_hi"]) == (d, lo, hi) and lo <= d <= hi
+    assert margin_shift(pool, pool)["shift"] == margin_shift(pool, pool)["shift_hi"] == 0.0
+    try:
+        margin_shift(pool, (corpus[0], rows(1, 1)))
+    except AssertionError:
+        pass
+    else:
+        raise ValueError("runs on other questions must stop")
+
+
 def test_answer_metrics():
     from src.eval.answer_metrics import em, f1
     assert em("The Beatles", "beatles") == 1.0
@@ -833,6 +1168,15 @@ if __name__ == "__main__":
     test_build_record()
     test_minmax()
     test_hybrid_fusion()
+    test_corpus_builder()
+    test_corpus_indexed_once()
+    test_index_texts()
+    test_embedding_cache()
+    test_dense_over_a_corpus()
+    test_losses_over_a_corpus()
+    test_corpus_configs()
+    test_corpus_recall()
+    test_margin_shift()
     test_answer_metrics()
     test_capped_containment()
     test_criteria_ladder()

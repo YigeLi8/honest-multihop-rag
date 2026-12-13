@@ -2548,7 +2548,8 @@ Outcome on 2wiki (12 Dec; musique is still to run). The agent 0.468, ircot
 interval holds 0, so no difference is shown, and by the rule 2wiki's
 confirmation fold stays closed. F1 +0.023 [-0.016, +0.061], containment
 +0.030 [-0.012, +0.072]; 9.0 calls against 3.2, 5.2 s against 2.0
-(`results/n1_2wiki_explore_{losses,paired,moves}.csv`).
+(`results/n1_2wiki_explore_
+{losses,paired,moves_by_place}.csv`).
 
 - The agent has all the gold evidence on 0.812 of the questions, ircot on
   0.666. On the 119 bridge comparisons that buys nothing: evidence 0.975
@@ -2688,6 +2689,126 @@ Looked at on the same day and not built, no run needed: the plan's shape
 choosing who answers, ircot when it is one lookup and the agent otherwise.
 From the committed runs on explore and train_hard that is -0.005 [-0.018,
 +0.008] against the agent (25 lost, 20 won) at 7.45 calls against 7.79.
+
+N3, one corpus instead of a pool (12 Dec). Every search so far went over
+the question's own ~10 paragraphs, about 41 sentences that always hold the
+gold, so search was easy: on explore the chosen ircot ends with every gold
+sentence in context on 0.772 of the questions and the agent on 0.860.
+Whether planning the lookups pays more when search is hard cannot be seen
+there. Here every question searches one corpus of every dev question's
+paragraphs, the way the IRCoT paper made its corpora for 2WikiMultihopQA and
+MuSiQue (for HotpotQA it searched Wikipedia). This is not Wikipedia.
+
+- What changes is only what is searched. `python -m data.corpus` writes the
+  sentences of all 7405 dev questions, each id once, to one file,
+  `retrieval.corpus` names it, and a run indexes it once, at its start.
+  With `retrieval.index_titles` the index holds "title. sentence" for each.
+  What does not change: the prompts and what they show of a sentence, the
+  retrievers and their fusion, k=10, 3 searches for ircot and 3 lookups of
+  2 searches for the agent, the answer read and its second read, the model,
+  the 500 ids. With `corpus: null`, the default, every config runs as
+  before.
+- The corpus: 269,602 sentences of 66,581 paragraphs (306,487 over the
+  pools). 62 sentence ids come with another text in another question, each
+  time a no-break space against a plain one, which neither retriever tells
+  apart; 11 questions have such a gold sentence, none of them on explore.
+  The first text met is kept.
+- The embeddings are made once (CPU, about 11 minutes a form) and kept
+  beside the corpus file, and every run reads the same ones. With them
+  there the indexing takes about 6 s at the start of a run, outside any
+  question's seconds. A pool run's seconds hold the indexing of the
+  question's own pool, so seconds are compared within a setting only.
+- Search alone, the question as the query, on the 500 explore questions
+  (`src/eval/corpus_recall.py`, `results/corpus_recall_hotpot_explore.csv`).
+  In a cell: share of questions with every gold sentence retrieved / with
+  every gold paragraph touched / mean share of the gold sentences retrieved.
+
+| search, index           | pool, k=10            | pool, k=20            | corpus, k=10          | corpus, k=20          |
+|-------------------------|-----------------------|-----------------------|-----------------------|-----------------------|
+| bm25, sentence          | 0.512 / 0.810 / 0.758 | 0.754 / 0.976 / 0.895 | 0.234 / 0.460 / 0.539 | 0.312 / 0.584 / 0.612 |
+| bm25, title. sentence   | 0.616 / 0.842 / 0.823 | 0.830 / 0.952 / 0.929 | 0.390 / 0.566 / 0.668 | 0.492 / 0.676 / 0.741 |
+| dense, sentence         | 0.612 / 0.936 / 0.814 | 0.846 / 0.986 / 0.935 | 0.374 / 0.676 / 0.630 | 0.436 / 0.780 / 0.697 |
+| dense, title. sentence  | 0.682 / 0.836 / 0.856 | 0.872 / 0.958 / 0.947 | 0.498 / 0.634 / 0.734 | 0.580 / 0.722 / 0.788 |
+| hybrid, sentence        | 0.628 / 0.934 / 0.831 | 0.846 / 0.994 / 0.938 | 0.368 / 0.700 / 0.655 | 0.446 / 0.786 / 0.714 |
+| hybrid, title. sentence | 0.704 / 0.882 / 0.873 | 0.878 / 0.972 / 0.953 | 0.524 / 0.682 / 0.762 | 0.602 / 0.768 / 0.808 |
+
+- The index form. The rule, fixed before any of these numbers: every system
+  uses the form with the higher mean gold sentence recall for hybrid at
+  k=10 over the corpus. That is titles in the index, 0.762 against 0.655.
+  It costs some breadth, since a paragraph's sentences then come up together
+  (7.3 paragraphs among the 10 sentences against 9.2, counted once and not
+  in the csv): every gold paragraph is touched on 0.682 of the questions
+  against 0.700. In the same form one search finds every gold sentence on
+  0.524 of the questions here and on 0.704 in the pools.
+- The runs, 500 questions each on hotpot_explore: the chosen ircot
+  (`configs/hybrid_guard_titles_unsup_corpus.yaml`), the frozen agent
+  (`configs/orchestrator_guard_wide_unsup_keepans_thin_corpus.yaml`) and a
+  single search whose answer is read as the ircot's is
+  (`configs/hybrid_corpus.yaml`).
+- Read: EM of the agent against the ircot over the corpus, paired, exact
+  McNemar (`agent_losses --corpus`). Then the shift: that margin minus the
+  margin of the same two in the questions' own pools with the same index
+  form (N4's two runs), so that only the size of what is searched differs,
+  with a paired bootstrap interval (`src/eval/margin_shift.py`). The shift
+  against the committed pool runs, sentence alone, margin +0.028 [-0.010,
+  +0.066] on these ids (41 lost / 55 won), is printed beside it. For both
+  systems: retrieval correct and gold recall, searches, calls and seconds.
+  The single search says what either loop adds to it.
+- What would count: the shift's interval above 0 is planning paying more
+  when search is hard. An interval that holds 0 is not shown. Below 0, the
+  agent loses more than ircot does to a larger corpus. Either way it is
+  exploration only, and a claim needs a preregistration on fresh questions.
+- Size: at the pools' discordance (96 of 500) a margin's interval is about
+  +-0.038 and, if the two margins vary independently, the shift's about
+  +-0.054. A true shift is then found 8 times in 10 only from about +0.08.
+- Expected, before the runs. For: a lookup names one entity, and a short
+  query for one entity should lose less than the whole question does when 41
+  sentences become 270,000, so the agent's margin should grow. Against: the
+  plan is written before anything is read and its first answer is pasted
+  into the next lookup, so a wrong first answer now always finds something
+  to read about, while ircot words its next query after reading, and the
+  margin may as well shrink.
+- Limits. Not Wikipedia: the gold paragraphs are always there, and HotpotQA
+  picked each pool's distractors as the paragraphs nearest the question, so
+  a search with the question itself still brings back 7 of its 10 sentences
+  from the question's own pool. A gold fact may also be stated in another
+  paragraph (10 of explore's 1209 gold sentences are, nearly word for word;
+  paraphrases are not counted), so "gold evidence missing" is looser here.
+- Two things besides the plan can move the margin. The agent may search 6
+  times and ircot 3 (3.4 against 2.1 in the pools), which buys more where
+  one search finds less. And each shows paragraph titles in one place only:
+  ircot words its next query from bare sentences and reads its answer with
+  titles, the agent keeps sentences by title and reads its answers without.
+  In a pool a bare "He was born in Lyon." is about one of ten paragraphs,
+  here it can be about anyone. If the margin grows, an ircot with titles in
+  its step and 6 searches is the control before any preregistration.
+
+N4, titles in the index of the question's own pool (12 Dec). N3's table has a
+second thing in it. With each sentence indexed behind its paragraph title,
+one hybrid search over the question's own pool brings back every gold
+sentence on 0.704 of explore's questions against 0.628, and 0.873 of the gold
+sentences against 0.831. Every run so far indexed the sentence alone. The
+flag is `retrieval.index_titles`, off by default (`test_corpus_indexed_once`);
+the prompts and what they show of a sentence do not change.
+
+- Runs, 500 questions each on hotpot_explore: the chosen ircot and the frozen
+  agent with it (`configs/hybrid_guard_titles_unsup_ititles.yaml`,
+  `configs/orchestrator_guard_wide_unsup_keepans_thin_ititles.yaml`). The
+  controls are their committed runs on the same ids. The two are also the
+  pool side of N3's shift.
+- Read: each against its control, EM paired, exact McNemar, Holm over the
+  two; F1, containment, retrieval correct and calls. Beside them the agent
+  against ircot, both with titles in the index.
+- Rule: explore chooses, train_hard checks. A system whose EM is above its
+  control's with F1 and containment not down gets a train_hard run, and B4's
+  rule over the two folds decides. Nothing else follows from explore alone,
+  and the confirmed agent stays the frozen one.
+- Expected: small, 0 to +0.02 for either. 182 of ircot's 226 wrong answers
+  on explore had the gold string in what was read and 42 never retrieved it;
+  for the agent 149 of 212 were read, 32 dropped and 28 never retrieved, so a
+  better search can win only the smaller part. Against: a paragraph's
+  sentences come up together, and one search touches every gold paragraph on
+  0.882 of the questions against 0.934, which is what the next hop needs.
 
 Next, in the order the losses table gives after these runs (one or two
 changes a day, each written here with its control before it runs):

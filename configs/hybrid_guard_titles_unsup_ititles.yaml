@@ -1,0 +1,14 @@
+# hybrid_guard_titles_unsup.yaml (the confirmation's ircot) with each sentence
+# indexed behind its paragraph title (docs/plan.md, N4)
+run:
+  name: hybrid_ircot_guard_titles_unsup_ititles_hotpot_explore
+retrieval:
+  method: hybrid
+  index_titles: true
+pipeline:
+  mode: multihop_ircot
+  answer_guard: true
+  answer_titles: true
+  guard_unsupported: true
+generation:
+  backend: mlx

@@ -18,7 +18,10 @@ retrieved (stop_reason gets a "+fallback" suffix).
 The memory is anything with lessons(step) -> list[str] and, optionally,
 on_episode(ex, res, row); `pipe.lessons` is None for the no-memory agent.
 Gold never enters an episode: the step log holds the prompt, the reply, the
-kept ids, the lessons shown and the Stage 1 features of the search.
+kept ids, the lessons shown and the Stage 1 features of the search. Under
+retrieval.corpus the pool features still describe the question's own pool,
+not the corpus that was searched; without a memory nothing in a run reads
+them.
 """
 import re
 
