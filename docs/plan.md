@@ -4031,6 +4031,54 @@ their order is the dataset's; the hand groups are one reading of 24
 questions; and this is the exploration fold, so nothing here is a
 confirmed difference.
 
+14 Dec, the read with the string there on musique (explore only). The largest
+place in N1's musique table: 228 of the frozen agent's 338 wrong answers had
+the gold string in what the final read was given, and 235 of ircot's 371.
+`agent_reads` gives little here (93 same_sentence, 54 in_read, 22 nowhere,
+no bridge_entity: musique's titles are seldom the entity a hop answers with),
+so `python -m src.eval.agent_hop_reads` (`test_agent_hop_reads`; the call is
+in `scripts/run_all.sh`) sets the same wrong reads against the question's own
+hops and writes `results/agent_hop_reads_musique_explore_{rows,reply}.csv`.
+The reply is part of the gold, holds an intermediate hop's answer, or
+neither; its string is looked for in the last hop's paragraph (the answer's
+own), an earlier hop's, another paragraph read, one retrieved and not read.
+String tests as in `agent_hops`; gold read only to score.
+
+- The answer's own paragraph was read on 216 of the agent's 228 (227 of
+  ircot's 235), at a median position of 3 among 5 read. The reply's string is
+  in that same paragraph on 126 (ircot 116): a span of the right paragraph
+  that is not the answer. Elsewhere: an earlier hop's paragraph 29 (29),
+  another paragraph read 36 (51), retrieved and not read 12, none 25 (39).
+- What the reply is (`_reply.csv`): part of the gold 46 (44), an intermediate
+  hop's answer 57 (51), neither 125 (140). The hop answers are hop 1 on 36,
+  hop 2 on 13, hop 3 on 8; 56 of the 57 had the answer's paragraph read, and
+  44 of them took the entity from it. The last lookup's answer held the gold on 68 of the 228
+  and the final read answered otherwise; 19 of those 68 answered with a hop's
+  answer. The reply repeats the last lookup's answer on 54.
+- Not the agent's own. 165 of the agent's 228 are among ircot's 235 on the
+  same ids, and 127 of the 165 get the same class of reply from both.
+- Read by hand, 12 of the agent's 41 "neither, from the answer's paragraph"
+  at random (seed 7): 9 are another entry of the same list in that paragraph
+  (another member of the band, another actor of the cast, the second pick of
+  another year, the ranking of another year, another count of plague years),
+  1 a number of titles for "what series of wins" ("six" for "continental
+  treble"), 2 "China" for where a man declared he would intervene, gold "the
+  Politburo". Two pairs in the 12 are the same last hop reached by different
+  chains, which musique has often.
+
+What this suggests for the next change, not decided here: on musique the read
+loss is mostly a reader that has the answer's paragraph and takes another
+span of it, a bridge entity on about a quarter of them and a neighbouring
+entry of a list on others; ircot does the same on most of the same
+questions, so nothing in the agent's search or plan is behind it, and a
+change aimed here is about what the final read is told to return (the hop's
+slot, the type the question asks for), not what it is given. The 68 where the
+last lookup already held the gold are the part a read that leans on the
+last lookup's answer could take at most. What the count cannot show: "part
+of the gold" is a span inside or around it, which EM rejects for a word;
+"holds a hop's answer" also counts a long reply that names it in passing; the hand groups
+are one reading of 12; and this is the exploration fold.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

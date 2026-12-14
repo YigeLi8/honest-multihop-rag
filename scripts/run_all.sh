@@ -486,6 +486,9 @@ if stage analyses cpu; then
   # how far the lookups got along musique's gold hops, N1's explore runs (13 Dec)
   $PY -m src.eval.agent_hops --results "$RES" --data-file $MUSIQUE --out agent_hops_musique_explore \
       --run ${KT}_musique_explore --base hybrid_ircot_guard_titles_unsup_musique_explore
+  # the read with the string there on musique, against the gold hops, both N1 runs (14 Dec)
+  $PY -m src.eval.agent_hop_reads --results "$RES" --data-file $MUSIQUE --out agent_hop_reads_musique_explore \
+      --runs ${KT}_musique_explore hybrid_ircot_guard_titles_unsup_musique_explore
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py

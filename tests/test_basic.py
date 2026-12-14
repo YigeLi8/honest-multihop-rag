@@ -1387,6 +1387,53 @@ def test_agent_hops():
                                                         "pred_bridge": 1}
 
 
+def test_agent_hop_reads():
+    """agent_hop_reads: a wrong read on MuSiQue set against the gold hops."""
+    from src.eval import agent_hop_reads as R
+
+    path = [("Kevin Drew", "p1::Darlings"), ("Toronto", "p2::Kevin Drew"), ("Casa Loma", "p3::Casa Loma")]
+    golds = ["Casa Loma"]
+    texts = {"p1::Darlings": "Darlings is by Kevin Drew.", "p2::Kevin Drew": "Drew formed a band in Toronto.",
+             "p3::Casa Loma": "Casa Loma is a castle in Toronto, near Spadina House.",
+             "p4::Other": "Fort York is in Toronto."}
+    # reply classes: part of the gold, the latest hop answer held, neither
+    assert R.reply_class("Loma", golds, path) == ("part_gold", 0)
+    assert R.reply_class("Kevin Drew of Toronto", golds, path) == ("hop_answer", 2)
+    assert R.reply_class("Spadina House", golds, path) == ("other", 0)
+
+    def trace(notebook, retrieved, answers):
+        steps = [{"role": "planner", "plan": ["q"] * len(answers)}]
+        steps += [{"role": "subagent", "sub": k, "sub_question": "q", "planned": "q", "sub_answer": a}
+                  for k, a in enumerate(answers)]
+        return {"steps": steps, "notebook": notebook, "hops": [{"retrieved": retrieved}]}
+    everything = ["p1::Darlings", "p2::Kevin Drew", "p3::Casa Loma", "p4::Other"]
+    t = trace(["p2::Kevin Drew", "p3::Casa Loma"], everything, ["Kevin Drew", "Casa Loma"])
+    # the reply's string is in the answer's paragraph, an earlier hop's, another read one, unread, none
+    assert R.reply_source("Spadina House", path, t, texts) == "answer_para"
+    assert R.reply_source("band", path, t, texts) == "hop_para"
+    assert R.reply_source("Fort York", path, dict(t, notebook=["p3::Casa Loma", "p4::Other"]),
+                          texts) == "other_read"
+    assert R.reply_source("Fort York", path, t, texts) == "retrieved_only"
+    assert R.reply_source("Paris", path, t, texts) == "none"
+    # the last lookup: repeated by the reply, holding the gold; no lookups in a mode
+    assert R.last_lookup("Casa Loma castle", golds, t) == (False, True)
+    assert R.last_lookup("Casa Loma", golds, {"steps": []}) == (None, None)
+
+    # only wrong answers with the gold string read are counted
+    paths = {i: ("q", golds, path, texts) for i in "abc"}
+    rows = {"a": {"em": "0.0", "answer_pred": "Toronto"}, "b": {"em": "1.0", "answer_pred": "Casa Loma"},
+            "c": {"em": "0.0", "answer_pred": "Spadina House"}}
+    traces = {"a": t, "b": t, "c": dict(t, notebook=["p2::Kevin Drew"],
+                                        hops=[{"retrieved": ["p1::Darlings", "p2::Kevin Drew"]}])}
+    f = R.facts("r", rows, traces, paths)
+    assert [r["id"] for r in f] == ["a"]
+    assert (f[0]["reply"], f[0]["hop"], f[0]["source"], f[0]["answer_read"], f[0]["read_pos"]) == \
+        ("hop_answer", 2, "answer_para", 1, 2)
+    allrow = R.reply_table(f)[-1]
+    assert allrow["hops"] == "all" and allrow["wrong_read"] == 1 and allrow["hop2"] == 1
+    assert allrow["answer_para_hop_answer"] == 1 and allrow["repeats_last"] == 0 and allrow["last_right"] == 1
+
+
 if __name__ == "__main__":
     test_map_facts()
     test_build_record()
@@ -1429,4 +1476,5 @@ if __name__ == "__main__":
     test_sample_seed()
     test_vote()
     test_agent_hops()
+    test_agent_hop_reads()
     print("all good")
