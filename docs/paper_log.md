@@ -3,6 +3,64 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-14
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 341 distinct ids
+without replacements, none already logged); every title screened, 22
+abstracts read, one body in part (from the PDF; no HTML). Premature
+completion claims in tool chains steered through a residual direction
+(2612.17897; tool calling, not QA, and the fix is an activation
+intervention), a token-level evidential-support probe that cannot tell
+a wrong value read from present evidence from a right one (2612.18702,
+10-K filings), a recursive dense retriever trained for multi-hop chains
+(2612.18472, open corpora, MuSiQue Recall@5 only), outcome-level
+uncertainty for multi-step agents (2612.17799), evidence displacement
+when a listwise reranker's pool grows (2612.18476) and evidence handoff
+between EHR agents (2612.17996) read and left out.
+
+- 2026, ADMIT: Support-Gated Memory-Write Admission for Document QA
+  Agents (arXiv 2612.18217). Before an agent stores an intermediate
+  answer for later steps, it checks that the value occurs as a substring
+  of the text the reader was given; on failure it rereads once, and if
+  that also fails the value is kept out of memory while the answer stays
+  visible as unverified. Frozen Qwen3-VL-8B reader, text only. Its
+  appendix B.13 runs a sub-question agent close to the one here: a
+  planner writes one sub-question at a time from the stored (sub-question,
+  value) records, BM25 returns six paragraphs, the reader answers, at most
+  four hops or until the planner says the records answer the question,
+  then a final read over the records plus six paragraphs for the main
+  question. 2Wiki and MuSiQue over the paragraphs of a 1,000-question
+  sample (a shared pool, not each question's own), arms and analysis
+  script recorded before the run on unused questions, paired bootstrap.
+  Gating the sub-answers changes final substring EM by -0.13 [-0.67,
+  0.27] on 2Wiki and -0.13 [-0.80, 0.40] on MuSiQue; on a second
+  registered run of 1,000 questions each with an improved agent it is
+  0.00 on 2Wiki and -0.60 [-1.10, -0.20] on MuSiQue. A planted-distractor
+  audit (on their document set, M3DocVQA) says why it cannot help with
+  wrong bridges: the gate admitted 111 of 114 answers that copied the
+  planted distractor, because a wrong entity read from the text is in
+  the text. Their default check on the
+  final answer (it must occur in the final read's own six paragraphs)
+  fails 25.9-50.2% of synthesized answers, since those are composed from
+  earlier records, and the reread replaced 29-74 correct answers per
+  setting, of which 4-11 came back correct; letting the check also see the stored
+  values raised ADMIT's final EM by 5.25 points [4.48, 6.07], averaged
+  over the four confirmation settings. For this work: the
+  obvious guard against the wrong entity pasted into a #k lookup (8 of
+  the 32 dropped answers on explore), "only paste a lookup answer that
+  appears in the sentences it was read from", has been tried on a
+  sub-question agent over 2Wiki and MuSiQue with an 8B reader and does
+  nothing for accuracy; in the distractor setting a wrong bridge here
+  is normally a string from the pool, so it would pass. A check on a
+  lookup answer has to test the relation (their annotators found 18% of
+  rejected initial writes relation-supported, and model verifiers add
+  3.24-5.98 calls per question), not presence. Their final-answer check is
+  also a warning for any grounding check on the final read: required
+  against the main question's paragraphs alone, it rejects answers the
+  notebooks support and the repair loses most of them. Cite with
+  SupportChain and B1/B5 as the tested null for string gating of hop
+  answers.
+
 ## 2026-12-11
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 331 distinct ids
