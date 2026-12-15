@@ -3,6 +3,57 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-15
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 604 distinct ids
+without replacements, none already logged); every title screened, 16
+abstracts read, two bodies in part (HTML). DISC (2612.20834, a retrieval
+policy and a sufficiency policy trained apart with RL on four multi-hop
+sets; nothing for a frozen 7B with fixed prompts beyond the point,
+already made under N3, that a sound decomposition can still be a poor
+set of queries), relation evidence retrieval over Wikipedia (2612.19826,
+a benchmark only), explicit verifier verdicts in revise loops
+(2612.19424, maths and detoxification), an evidence-retention benchmark
+for context compression (2612.22551, not QA over pools) and ExperienceCompiler
+(2612.22033, tool libraries from verified traces in stateful
+environments) read and left out.
+
+- 2026, When Does Structure Earn Its Cost? Graph Paths, Model-Guided Flat
+  Search and the Judge in Multi-Hop Fact-Checking (arXiv 2612.21944).
+  Eight passages are chosen from the same forty candidates either by
+  ranking each against the claim or by reserving slots for the passages a
+  chain or follow-up led to. On generated worlds the reranked hybrid arm
+  puts the whole chain in the packet for 14.6% of multi-hop claims;
+  reserving an extracted graph's path from the same candidates gains 74.0
+  points (71 claims improved, none worsened, n=96), and on 400 HoVer
+  claims reservation lifts model-guided flat search from 40.2% to 72.2%
+  with MiniLM as the final ranker (a gain of 16.5 with BGE).
+  On the same stored HoVer packets the accuracy gain of guided search over
+  hybrid retrieval is 2.2 points with a 9B judge and 13.0 with a reasoning
+  27B judge (paired change 10.8 [5.8, 16.0]). For this work: the
+  eviction of a bridge by a selection made against the question alone is
+  what the illusion study's dropped cell and the agent's keep steps both
+  are, measured here with the pool held fixed, which is the control the
+  dropped counts lack. The agent already reserves in their sense (each
+  lookup keeps its own sentences), and its remaining dropped answers come
+  from a subagent's keep step, not a reranker. The judge result is a
+  second reason to write "one 7B reader" into every claim: how much more
+  complete evidence buys depended on the reader by a factor of six there.
+
+- 2026, Near-Miss Context Contamination and Language-Asymmetric Evidence
+  Arbitration in LLMs (arXiv 2612.19806). Single-hop QA (Mintaka,
+  PopQA): adding a true, relation-matched fact about a nearby entity, no
+  contradiction, raises adoption of that entity's object over the
+  no-context rate, on every model and language tested (2.3 to 6.0 points
+  on English Mintaka, up to 64.8 on English PopQA for the weakest model),
+  less than a direct contradiction does. For this work: a controlled
+  measure of the reply class the 14 Dec musique count found by hand,
+  another entry of the same list or a neighbouring entity read from the
+  answer's own paragraph, and of what HotpotQA's distractors are built to
+  be. It is single-hop and closed-domain, so it says nothing about where
+  in a chain it happens; cite beside the decomposition's wrong-bridge
+  share, not as evidence for it.
+
 ## 2026-12-14
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 341 distinct ids
