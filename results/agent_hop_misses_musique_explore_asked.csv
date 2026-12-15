@@ -1,0 +1,5 @@
+hops,never,not_in_pool,asked,stopped,reached,pasted_wrong,no_bridge,where_first_search,where_second_only,where_never,title_named,s2_none,s2_same,s2_narrower,s2_new_terms,s2_bridge,s2_earlier,base_never,base_right,base_named,n_right,named_right,base_n_right,base_named_right,n_in_context,named_in_context,base_n_in_context,base_named_in_context,n_dropped,named_dropped,base_n_dropped,base_named_dropped,n_not_retrieved,named_not_retrieved,base_n_not_retrieved,base_named_not_retrieved
+2,32,5,1,12,1,6,7,5,0,27,1,6,3,8,15,2,0,20,3,10,88,0.7045,66,0.6364,118,0.6864,116,0.4569,12,0.75,0,,32,0.1562,68,0.0588
+3,24,0,1,7,0,6,10,1,0,23,1,5,1,7,11,1,4,19,1,4,42,0.6667,38,0.3158,72,0.4722,81,0.358,17,0.1765,0,,24,0.0417,36,0.0
+4,14,0,3,2,0,6,3,3,0,11,0,0,0,2,12,3,6,13,0,0,32,0.4688,25,0.56,38,0.3684,38,0.2105,11,0.0909,0,,14,0.2143,32,0.0
+all,70,5,5,21,1,18,20,9,0,61,2,11,4,17,38,6,10,52,4,14,162,0.6481,129,0.5271,228,0.5658,235,0.383,40,0.325,0,,70,0.1286,136,0.0294

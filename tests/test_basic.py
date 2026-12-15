@@ -1434,6 +1434,80 @@ def test_agent_hop_reads():
     assert allrow["answer_para_hop_answer"] == 1 and allrow["repeats_last"] == 0 and allrow["last_right"] == 1
 
 
+def test_agent_hop_misses():
+    """agent_hop_misses: a never-retrieved MuSiQue answer by what the searches asked."""
+    from src.eval import agent_hop_misses as M
+
+    path = [("Kevin Drew", "p1::Darlings"), ("Toronto", "p2::Kevin Drew"), ("Casa Loma", "p3::Casa Loma")]
+    golds = ["Casa Loma"]
+    texts = {"p1::Darlings": "Darlings is by Kevin Drew.", "p2::Kevin Drew": "Drew formed a band in Toronto.",
+             "p3::Casa Loma": "Casa Loma is a castle in Toronto.", "p4::Other": "Fort York is a fort."}
+
+    def trace(plan, answers, queries, retrieved=("p1::Darlings", "p2::Kevin Drew")):
+        """queries: per lookup, its first and (optionally) second search."""
+        steps = [{"role": "planner", "plan": plan}]
+        for k, (q, a) in enumerate(zip(plan, answers)):
+            for x in queries[k]:
+                steps.append({"role": "subagent", "sub": k, "query": x, "shown": [], "kept": []})
+            steps.append({"role": "subagent", "sub": k, "sub_question": queries[k][0],
+                          "planned": q, "sub_answer": a, "kept": []})
+        return {"steps": steps, "notebook": [], "hops": [{"query": "", "retrieved": list(retrieved)}]}
+
+    # a search named the bridge and the answer's paragraph never came up: asked, first search
+    t = trace(["Who made Darlings?", "Where did #1 form?", "What castle is in #2?"],
+              ["Kevin Drew", "Toronto", "Fort York"],
+              [["Who made Darlings?"], ["Where did Kevin Drew form?"], ["What castle is in Toronto?"]])
+    assert M.asked_class(t, golds, path, texts) == "asked"
+    assert M.bridge_where(M.agent_queries(t), "Toronto") == "first_search"
+    # named only by a second search
+    t2 = trace(["Who made Darlings?", "What castle is in #1's city?"], ["Kevin Drew", "Fort York"],
+               [["Who made Darlings?"], ["What castle is in Kevin Drew's city?", "castles Toronto"]])
+    assert M.bridge_where(M.agent_queries(t2), "Toronto") == "second_only"
+    assert M.last_search2(t2, path) == ("new_terms", 1, 0)
+    # the bridge reached by the last lookup and never searched: stopped
+    t3 = trace(["Where was the performer of Darlings formed?"], ["Toronto"],
+               [["Where was the performer of Darlings formed?", "performer of Darlings"]])
+    assert M.asked_class(t3, golds, path, texts) == "stopped"
+    assert M.last_search2(t3, path) == ("narrower", 0, 0)
+    # reached by an earlier lookup, the next one asked something else: reached
+    t4 = trace(["Where was the performer of Darlings formed?", "Who founded the band?"],
+               ["Toronto", "Kevin Drew"],
+               [["Where was the performer of Darlings formed?"], ["Who founded the band?", "Kevin Drew band"]])
+    assert M.asked_class(t4, golds, path, texts) == "reached"
+    assert M.last_search2(t4, path) == ("new_terms", 0, 1)  # the second search holds hop 1's answer
+    # a wrong entity pasted on, and nothing pasted
+    t5 = trace(["Who made Darlings?", "Where did #1 form?"], ["Feist", "Montreal"],
+               [["Who made Darlings?"], ["Where did Feist form?"]])
+    assert M.asked_class(t5, golds, path, texts) == "pasted_wrong"
+    t6 = trace(["Who made Darlings?", "What castles are there?"], ["Feist", "Fort York"],
+               [["Who made Darlings?"], ["What castles are there?"]])
+    assert M.asked_class(t6, golds, path, texts) == "no_bridge"
+    assert M.last_search2(t6, path) == ("none", 0, 0)
+    # the gold string in no paragraph of the pool
+    assert M.asked_class(t, ["Spadina House"], path, texts) == "not_in_pool"
+    # a title is named when all its words (without a parenthesis) are in the query
+    assert M.names_title("castle Casa Loma Toronto", "p3::Casa Loma (castle)")
+    assert not M.names_title("castle in Toronto", "p3::Casa Loma")
+
+    # only wrong answers never retrieved are rows; the table counts places for every question
+    paths = {i: ("q", golds, path, texts) for i in "abc"}
+    rows = {"a": {"em": "0.0", "answer_pred": "Fort York"}, "b": {"em": "1.0", "answer_pred": "Casa Loma"},
+            "c": {"em": "0.0", "answer_pred": "Fort York"}}
+    found = trace(["Where was the performer of Darlings formed?"], ["Toronto"],
+                  [["castle in Toronto"]], retrieved=("p2::Kevin Drew", "p3::Casa Loma"))
+    traces = {"a": t3, "b": found, "c": found}
+    base = {"a": {"hops": [{"query": "castle in Toronto", "retrieved": ["p2::Kevin Drew"]}]},
+            "b": found, "c": found}
+    f = M.facts(rows, traces, paths, rows, base)
+    assert [r["id"] for r in f] == ["a"]
+    assert (f[0]["asked"], f[0]["where"], f[0]["base_place"], f[0]["base_named"]) == \
+        ("stopped", "never", "not_retrieved", 1)
+    allrow = M.asked_table(f, rows, traces, paths, rows, base)[-1]
+    assert allrow["hops"] == "all" and allrow["never"] == 1 and allrow["stopped"] == 1
+    assert allrow["n_right"] == 1 and allrow["named_right"] == 1.0 and allrow["n_in_context"] == 1
+    assert allrow["named_not_retrieved"] == 0.0 and allrow["base_named_not_retrieved"] == 1.0
+
+
 if __name__ == "__main__":
     test_map_facts()
     test_build_record()
@@ -1477,4 +1551,5 @@ if __name__ == "__main__":
     test_vote()
     test_agent_hops()
     test_agent_hop_reads()
+    test_agent_hop_misses()
     print("all good")

@@ -4079,6 +4079,71 @@ of the gold" is a span inside or around it, which EM rejects for a word;
 "holds a hop's answer" also counts a long reply that names it in passing; the hand groups
 are one reading of 12; and this is the exploration fold.
 
+15 Dec, the never retrieved on musique (explore only), the next place in N1's
+musique table: 70 of the frozen agent's 338 wrong answers had the gold string
+in no retrieved paragraph, and 136 of ircot's 371. A chunk is a whole
+paragraph there, so these are the questions whose answer paragraph never came
+up, and what that paragraph is about is the bridge, the answer of the hop
+before the last. `python -m src.eval.agent_hop_misses` (`test_agent_hop_misses`;
+the call is in `scripts/run_all.sh`) asks whether any search named the bridge
+(the string in the query, both searches of every lookup) and writes
+`results/agent_hop_misses_musique_explore_{rows,asked}.csv`. Gold read only to
+score.
+
+- By what was asked (`_asked.csv`): some search named the bridge and the
+  paragraph still did not come up on 5; the gold string is in no paragraph of
+  the pool on 5. On the other 60 no search named it: a lookup's answer held
+  the bridge and that lookup was the last, so the plan stopped one hop short,
+  21 (12 of them one-lookup plans); the bridge reached earlier and not asked
+  after, 1; never reached and a wrong entity pasted into a later lookup by #k,
+  18; never reached and nothing pasted (one lookup, or lookups that do not
+  use each other), 20. By hops: two 32 (stopped 12), three 24, four 14
+  (pasted 6).
+- Against the other outcomes, the share of questions on which some search
+  named the bridge: right 0.648 (162), read with another answer 0.566 (228),
+  dropped 0.325 (40), never retrieved 0.129 (70). Ircot's searches name it on
+  0.527, 0.383 and 0.029 of its right, read and never retrieved (129, 235,
+  136). Of the 256 questions on which some search of the agent's named the
+  bridge, 9 ended never retrieved (4 of them with the gold in no paragraph);
+  the misses are searches that never had the bridge to search with.
+- What the second search asked. The last lookup's second search, on the 70:
+  none 11, the same words 4, a subset of them 17, new words 38; it named the
+  bridge on 6 and held an earlier hop's answer on 10 (the entity before the
+  bridge searched again). The second search is written before the lookup
+  answers, so on the 21 stopped it cannot hold the bridge the same lookup
+  then reads; on these it is a subset of the first's words on 8, new words
+  on 8, none on 5.
+- Not the agent's own. 52 of the 70 are never retrieved for ircot too, and
+  ircot is right on 4 of them; ircot's queries name the bridge on 14 of the 70.
+- Read by eye, 16 of the 70 at random (4 a class, seed 7): the stopped ones
+  are one-lookup plans that end at the bridge (Erik Erikson for his wife,
+  Matt Cohen for his university) and lookups that merge two hops ("Who owns
+  the record label of Steve Stevens?" -> Warner Bros. Records, one hop short
+  of its owner); pasted_wrong are first answers from the wrong paragraph
+  ("Israeli government" for the operator of Operation Entebbe, Tim Long for a
+  cast member of Politically Incorrect) followed faithfully; no_bridge are
+  one-lookup plans (one of them the whole question restated) and parallel
+  plans of 3hop2 and 4hop3 questions; 3 of the 4 asked are one question family whose answer is a
+  clause ("The dynasty regrouped and defeated the Portuguese"). The 70 have
+  53 distinct last-hop sub-questions.
+
+What this suggests for the next change, not decided here: the 21 stopped are
+B10's target by construction for the 12 one-lookup plans among them; the other
+9 are plans of two or three lookups whose last came back with the bridge (the
+one read by eye, a lookup that merges two hops), which B10 does not ask about, since it acts
+on one-lookup plans only; and B10 and B11 on musique are still to run, so
+this is their bound among the never retrieved. The 18 pasted wrong are a first answer read
+wrong, not a search that failed; the 20 no_bridge are plans that never write
+the bridge as its own lookup. Nothing here points at the second search itself:
+on the questions it could have helped it searches without the bridge, because
+the bridge does not exist yet when it is written. What the count cannot show:
+the bridge test is a string match, so a bridge named in another form ("U.S." for
+"United States") counts as not named and "asked" is a lower bound; for 3hop2, 4hop2
+and 4hop3 questions the hop before the last in the dataset's order is taken as the
+bridge though they are not single chains; one-lookup and merged plans are
+told apart here only by number of lookups; the hand sample is one reading of
+16; and this is the exploration fold.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve
