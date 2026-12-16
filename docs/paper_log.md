@@ -3,6 +3,69 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-16
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 378 distinct ids
+without replacements, none already logged); every title screened, 19
+abstracts read, one body in part (HTML). More Agents, More Echo
+(2612.24280, shared facts outweigh one agent's private fact in
+orchestrator-worker systems; the agent here passes kept sentences, not
+messages, so the mechanism does not carry), the Evidence-Bottleneck Agent
+(2612.23655, restricting what the deciding model reads beats telling it
+what to ignore, psychiatric text; the same point B1 to B9 already rest on),
+SAADI (2612.23014, index-time document state for long documents),
+CertMem (2612.24625, conversational memory), SkillRefiner (2612.22969,
+no QA), DocsQA (2612.23599), a form-bias survey (2612.24877) and a
+judge-correction note (2612.25066, nothing here is judged by a model)
+read and left out.
+
+- 2026, T²-Cache: Selective Procedural Memory Intervention for Search
+  Agents (arXiv 2612.24730). Procedure cards written from verified
+  trajectories are inserted into a frozen Search-R1 agent's prompt, at
+  most one per question, by a two-head selector (expected gain, risk of
+  harm) trained on 90,000 matched with-card and without-card rollouts;
+  the selector abstains on about half the questions. Four-set multi-hop
+  macro EM goes from 25.1 to 32.0 (3B) and 32.5 to 38.1 (7B), and
+  as the card bank grows, always-on and similarity-retrieved cards lose
+  accuracy while the selector holds. For this work: the closest published
+  counterpart of the memory study, and its gain is entirely in deciding
+  where a card goes, learned from paired rollouts at a scale the memory
+  study never had. That matches what A7 found at small scale: where a
+  lesson is shown mattered a little (region above flat, +0.030
+  uncorrected), what it says did not (shuffled level with region), and
+  nothing beat no memory. Cite beside the five closed gates as the
+  positive case and its cost, not as a contradiction: a learned selector
+  over paired outcomes is a different method from lessons with a utility
+  count, and Search-R1 was trained to search, the 7B here was not.
+
+- 2026, In-Context Skill Libraries (ICSL): A Framework Study for
+  Training-Free Skill Learning from Raw Experiences (arXiv 2612.23799).
+  Prose skills extracted from an agent's own successful and failed
+  rollouts, placed in the actor's prompt with no weight update, raise
+  task success on TextCraft (+0.104) and ALFWorld (+0.260); on HotPotQA
+  the best library scores 0.825 answer F1 against 0.828 without skills.
+  For this work: an independent null for training-free experience memory
+  on the same dataset, from a different method (whole skill libraries,
+  not regional lessons) and a stronger setting. Together with the A5 and
+  A7 tables it says the gain such memories show on embodied tasks does
+  not appear on multi-hop QA over a fixed pool. Cite in the negative
+  results section; the abstract gives no interval, so the claim is level,
+  not shown equal.
+
+- 2026, Faithful but Wrong: Romanized Code-Mixed Queries Break Retrieval
+  While Faithfulness Metrics Barely Move (arXiv 2612.23682). 421 queries
+  in romanized Tamil, Telugu and Hindi: retrieval falls (nDCG@10 -0.143
+  against English queries) and answer correctness by 21.6 points, while
+  lexical groundedness is unchanged and two entailment faithfulness
+  scores fall 4.2 and 6.6 points. Among answers produced, correctness is
+  68.5% when the answer is in the retrieved context and 2.3% when it is
+  not. For this work: the illusion study's 2x2 in another setting, with
+  the opposite corner. On a single-hop, open-domain pool the correct
+  answer almost never arrives without its evidence; that is the
+  comparison that makes the multi-hop distractor setting's cell worth
+  measuring, and a second reason the paper reports evidence and answer
+  apart instead of a faithfulness score.
+
 ## 2026-12-15
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 604 distinct ids
