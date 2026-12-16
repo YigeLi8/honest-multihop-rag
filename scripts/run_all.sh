@@ -492,6 +492,9 @@ if stage analyses cpu; then
   # the never retrieved on musique, by what the searches asked of the bridge, both N1 runs (15 Dec)
   $PY -m src.eval.agent_hop_misses --results "$RES" --data-file $MUSIQUE --out agent_hop_misses_musique_explore \
       --run ${KT}_musique_explore --base hybrid_ircot_guard_titles_unsup_musique_explore
+  # the dropped on musique, by who was shown the answer's paragraph and what was asked, both N1 runs (16 Dec)
+  $PY -m src.eval.agent_hop_drops --results "$RES" --data-file $MUSIQUE --out agent_hop_drops_musique_explore \
+      --run ${KT}_musique_explore --base hybrid_ircot_guard_titles_unsup_musique_explore
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py

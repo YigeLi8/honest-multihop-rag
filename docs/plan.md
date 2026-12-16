@@ -4144,6 +4144,90 @@ bridge though they are not single chains; one-lookup and merged plans are
 told apart here only by number of lookups; the hand sample is one reading of
 16; and this is the exploration fold.
 
+16 Dec, the dropped on musique (explore only), the last place in N1's musique
+table with no count: 40 of the frozen agent's 338 wrong answers had the gold
+string in a retrieved paragraph and in none the final read was given. On
+hotpot (16 Nov, 24 Nov) the dropped were mostly one keep step, the last
+subagent shown the sentence and keeping something else. `python -m
+src.eval.agent_hop_drops` (`test_agent_hop_drops`; the call is in
+`scripts/run_all.sh`) asks the same of musique against the question's own
+hops: which paragraph held the string, which lookup was shown it, what the
+deciding lookup (the last one shown a holder) had been asked, what it kept
+and answered, and what broke the chain first. It writes
+`results/agent_hop_drops_musique_explore_{rows,by,keep}.csv`. String tests as
+in `agent_hops`; gold read only to score.
+
+- Who saw it (`_by.csv`). On all 40 the holder is the answer's own paragraph,
+  never only an earlier hop's or a paragraph off the path. It was shown to the
+  last lookup on 36 and only to an earlier one on 4, first in the list on 8.
+  So, as on hotpot, a subagent had the paragraph in front of it every time.
+- What that lookup had been asked. It named the bridge (the answer of the hop
+  before the last, as asked with #k filled) on 4 of the 40. On 16 it was
+  filled by #k with something else, and on 20 it had no #k and did not name
+  the bridge (one-lookup plans, lookups that merge two hops, lookups that do
+  not use each other). On 5 of those 36 the lookup holds a word of the bridge
+  and not all of it ("Weimar" for "Weimar Republic"), so the string test
+  undercounts the right entity by about that much. The 15 Dec count agrees
+  from the other side: some search of the question named the bridge on 13 of
+  these 40 (0.325), the deciding lookup as asked on 4 of them.
+- What it kept and answered. Kept other paragraphs 24, nothing 16. Its answer
+  was an intermediate hop's answer 13 (12 of them from the 20 without the
+  bridge), another string 24, a non-answer 3, the gold never; the final reply
+  repeats it on 6.
+- What broke the chain first: a pasted answer holding no hop's answer 13, the
+  plan ran out on an intermediate answer 7 (4 one-lookup plans), lookups that
+  never use each other 8, the plan's reply cut to fewer lookups 2, the last
+  lookup a non-answer 1, a non-answer pasted on 0, none of these 9 (3 of the 4
+  that named the bridge among them). By `agent_hops`' frontier: the frontier
+  hop's paragraph kept and not answered 16, retrieved and not kept 13,
+  stopped 9, never retrieved 2, every hop reached 0.
+- The keep step itself, over every question (`_keep.csv`): when a lookup that
+  names the bridge is shown the answer's paragraph, its keep steps keep it on
+  137 of 171 (0.801), 63 of 72 where the final answer is right and 74 of 99
+  where it is wrong; by position 104 of 127 first, 31 of 40 second or third.
+  Of its 34 misses, 20 end read with another answer, 9 right anyway (a later
+  step or the fallback puts the paragraph back), 4 dropped and 1 never
+  retrieved by the string test.
+- Not the agent's own. Ircot on the same 40 ids is right on 4, has the
+  string in its read on 22 (it reads all it retrieved, so it cannot drop) and
+  never retrieved it on 14.
+- Read by hand, 12 at random (4 per class of what was asked, all 4 that named
+  the bridge, seed 7). Named the bridge: two answer paragraphs that name both
+  people and not the relation asked (a cast list with Amy Poehler and Will
+  Arnett for her spouse, a film starring Katharine Ross and Sam Elliott for
+  his), one answer paragraph about another man for where Baz Luhrmann was
+  educated, one clause gold ("The dynasty regrouped and defeated the
+  Portuguese") the lookup called not applicable; in none of the four is the
+  keep step plainly wrong. Filled with something else: two wrong first answers
+  followed faithfully (George Washington for who started the State of the
+  Union address, Đakovo Cathedral for the basilica of Saint Peter), one bridge
+  in a shorter form ("Weimar") with a clause gold, one lookup merging two hops
+  ("the newly declared independent country from Indonesia"). Without the
+  bridge: three one-lookup plans ending on it (James Chadwick, Bharat Ratna,
+  Queen Elizabeth II), one of them with the gold inside the reply ("Philip
+  Mountbatten Duke of Edinburgh"), and three unlinked lookups about a wrong
+  volcano. Over the 40, the reply holds a gold form on 2 and every gold form
+  is longer than four words on 4.
+
+What this suggests for the next change, not decided here: on musique the
+dropped are not a keep-step loss. The answer's paragraph reached a subagent on
+all 40, but the subagent was asking about the right entity on 4 at most by the
+string test (9 with the shorter forms), and by hand those 4 were shown
+paragraphs that do not state the answer. The other 36 are the never-retrieved
+count of 15 Dec seen one step later: the plan stopped short, merged two hops,
+or carried a wrong first answer, and the answer's paragraph came up in passing
+under another lookup. A change aimed at the keep prompt would act on few of
+them; one aimed at the plan's last lookup or at how a first answer is read
+would act on most, and B10 (one-lookup plans only) reaches at most the 4
+one-lookup plans among them. The keep table says the keep step keeps the
+answer's paragraph four times in five when it is asked the right thing.
+What the count cannot show: bridge_named is a string test and a lower bound,
+and a lookup that merges two hops asks the last hop without naming the bridge
+and counts as unfilled; "holder" means the paragraph holds the gold string,
+which on musique can be a passing mention (two of the four by hand); BREAK takes
+the first failure only; the keep table's lookups are chosen by the same string
+test; the hand reading is one reading of 12; and this is the exploration fold.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

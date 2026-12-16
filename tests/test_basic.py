@@ -1508,6 +1508,95 @@ def test_agent_hop_misses():
     assert allrow["named_not_retrieved"] == 0.0 and allrow["base_named_not_retrieved"] == 1.0
 
 
+def test_agent_hop_drops():
+    """agent_hop_drops: a dropped MuSiQue answer by who was shown it and what was asked."""
+    from src.eval import agent_hop_drops as D
+
+    path = [("Kevin Drew", "p1::Darlings"), ("Toronto", "p2::Kevin Drew"), ("Casa Loma", "p3::Casa Loma")]
+    golds = ["Casa Loma"]
+    texts = {"p1::Darlings": "Darlings is by Kevin Drew.", "p2::Kevin Drew": "Drew formed a band in Toronto.",
+             "p3::Casa Loma": "Casa Loma is a castle in Toronto.", "p4::Other": "Fort York is a fort.",
+             "p5::Castles": "Casa Loma and Fort York are visited."}
+
+    def trace(plan, subs, notebook, reply=None):
+        """subs: per lookup (as asked, answer, [(shown, kept) per search])."""
+        steps = [{"role": "planner", "question": "q", "plan": plan,
+                  "reply": reply or "\n".join(f"{k + 1}. {p}" for k, p in enumerate(plan))}]
+        hops = []
+        for k, (asked, answer, searches) in enumerate(subs):
+            for shown, kept in searches:
+                steps.append({"role": "subagent", "sub": k, "query": asked, "shown": shown, "kept": kept})
+                hops.append({"query": asked, "retrieved": shown})
+            steps.append({"role": "subagent", "sub": k, "sub_question": asked, "planned": plan[k],
+                          "sub_answer": answer, "kept": [c for _, kp in searches for c in kp]})
+        return {"steps": steps, "notebook": notebook, "hops": hops, "stop_reason": ""}
+
+    # the right chain, and the last lookup shown the answer's paragraph second and keeping another
+    plan = ["Who made Darlings?", "Where did #1 form?", "What castle is in #2?"]
+    t = trace(plan, [("Who made Darlings?", "Kevin Drew", [(["p1::Darlings"], ["p1::Darlings"])]),
+                     ("Where did Kevin Drew form?", "Toronto", [(["p2::Kevin Drew"], ["p2::Kevin Drew"])]),
+                     ("What castle is in Toronto?", "Fort York", [(["p4::Other", "p3::Casa Loma"], ["p4::Other"])])],
+              ["p1::Darlings", "p2::Kevin Drew", "p4::Other"])
+    assert D.holder_role({"p3::Casa Loma", "p5::Castles"}, path) == "answer_para"
+    assert D.holder_role({"p5::Castles"}, path) == "other_para"
+    assert D.shown_where(t, {"p3::Casa Loma"}) == "last" and D.shown_where(t, {"p1::Darlings"}) == "earlier"
+    assert D.shown_where(t, {"p5::Castles"}) == "none"
+    subs = t["steps"]
+    last = [s for s in subs if "sub_answer" in s][-1]
+    assert D.asked_kind(last, path) == "bridge_named" and D.answer_kind(last, golds, path) == "other"
+    assert D.chain_break(t, golds, path) == ("intact", 2, "not_kept")
+    assert D.best_pos(t, 2, {"p3::Casa Loma"}) == 2
+    # a wrong first answer pasted on: pasted_other, pasted_wrong; the bridge in a shorter form
+    t2 = trace(plan[:2], [("Who made Darlings?", "Feist", [(["p1::Darlings"], [])]),
+                          ("Where did Feist form?", "Montreal", [(["p3::Casa Loma"], [])])], [])
+    s2 = [s for s in t2["steps"] if "sub_answer" in s]
+    assert D.asked_kind(s2[1], path) == "pasted_other" and D.chain_break(t2, golds, path)[0] == "pasted_wrong"
+    assert D.bridge_part({"sub_question": "What castle is in Toronto?"}, path) is False
+    assert D.bridge_part({"sub_question": "castle in old Toronto town"}, [("Toronto Ontario", "x"), ("y", "z")])
+    # one lookup ending on the bridge: unfilled, a hop's answer, stopped
+    t3 = trace(["Where was the performer of Darlings formed?"],
+               [("Where was the performer of Darlings formed?", "Toronto",
+                 [(["p2::Kevin Drew", "p3::Casa Loma"], ["p2::Kevin Drew"])])], ["p2::Kevin Drew"])
+    s3 = [s for s in t3["steps"] if "sub_answer" in s][0]
+    assert D.asked_kind(s3, path) == "unfilled" and D.answer_kind(s3, golds, path) == "hop_answer"
+    assert D.chain_break(t3, golds, path)[0] == "stopped"
+    assert D.answer_kind({"sub_question": "Which castle?", "sub_answer": "not provided"}, golds, path) == \
+        "non_answer"
+    assert D.answer_kind({"sub_question": "Which castle?", "sub_answer": "the Casa Loma"}, golds, path) == "gold"
+    # the plan's reply cut to fewer lookups; lookups that never use each other
+    assert D.chain_break(dict(t3, steps=[dict(t3["steps"][0], reply="1. a\n2. b")] + t3["steps"][1:]),
+                         golds, path)[0] == "cut"
+    t4 = trace(["Who made Darlings?", "What castles are there?"],
+               [("Who made Darlings?", "Kevin Drew", [(["p1::Darlings"], ["p1::Darlings"])]),
+                ("What castles are there?", "Fort York", [(["p3::Casa Loma"], [])])], ["p1::Darlings"])
+    assert D.chain_break(t4, golds, path)[0] == "no_chain"
+    assert D.long_gold(["consisting largely of war veterans"]) and not D.long_gold(["Casa Loma", "a b c d e"])
+
+    # only dropped wrong answers are rows; the keep table reads every question
+    paths = {i: ("q", golds, path, texts) for i in "abcd"}
+    rows = {"a": {"em": "0.0", "answer_pred": "Fort York"}, "b": {"em": "1.0", "answer_pred": "Casa Loma"},
+            "c": {"em": "0.0", "answer_pred": "Toronto"}, "d": {"em": "0.0", "answer_pred": "x"}}
+    kept = trace(plan, [("Who made Darlings?", "Kevin Drew", [(["p1::Darlings"], ["p1::Darlings"])]),
+                        ("Where did Kevin Drew form?", "Toronto", [(["p2::Kevin Drew"], ["p2::Kevin Drew"])]),
+                        ("What castle is in Toronto?", "Casa Loma", [(["p3::Casa Loma"], ["p3::Casa Loma"])])],
+                 ["p3::Casa Loma"])
+    never = trace(["Who made Darlings?"], [("Who made Darlings?", "Feist", [(["p1::Darlings"], [])])], [])
+    traces = {"a": t, "b": kept, "c": t3, "d": never}
+    base = {i: kept for i in "abcd"}
+    f = D.facts(rows, traces, paths, rows, base)
+    assert [r["id"] for r in f] == ["a", "c"]
+    assert (f[0]["holder"], f[0]["shown"], f[0]["asked"], f[0]["kept"], f[0]["deciding"], f[0]["pos"]) == \
+        ("answer_para", "last", "bridge_named", "other", 3, 2)
+    assert (f[1]["asked"], f[1]["break"], f[1]["answer"], f[1]["reply_repeats"], f[1]["base_place"]) == \
+        ("unfilled", "stopped", "hop_answer", 1, "in_context")
+    allrow = D.by_table(f)[-1]
+    assert allrow["hops"] == "all" and allrow["dropped"] == 2 and allrow["asked_unfilled"] == 1
+    assert allrow["break_stopped"] == 1 and allrow["one_lookup"] == 1 and allrow["base_in_context"] == 2
+    keep = {(r["outcome"], r["pos"]): r for r in D.keep_table(rows, traces, paths)}
+    assert keep[("right", "1")]["kept"] == 1 and keep[("wrong", "2-3")]["n"] == 1
+    assert keep[("all", "all")]["n"] == 2 and keep[("all", "all")]["kept_share"] == 0.5
+
+
 if __name__ == "__main__":
     test_map_facts()
     test_build_record()
@@ -1552,4 +1641,5 @@ if __name__ == "__main__":
     test_agent_hops()
     test_agent_hop_reads()
     test_agent_hop_misses()
+    test_agent_hop_drops()
     print("all good")
