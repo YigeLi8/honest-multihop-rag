@@ -3,6 +3,84 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-17
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 301 distinct ids
+without replacements, none already logged); every title screened, 24
+abstracts read, four bodies (HTML). A preference signal from answers with
+and without retrieval (2612.25176, F1 up and judged correctness not,
++0.60 pp [-0.79, +2.04]: the EM gain is form), ViOMuRe (2612.27085,
+citation gaps in Vietnamese multi-document QA, conjunctive and not bridge
+items), a served-against-written memory priority study (2612.25252) and
+16 others (domain systems, training methods, serving) read and left out.
+
+- 2026, Sentence Filtering for Adaptive Retrieval-Augmented Generation in
+  Multi-Hop Question Answering (arXiv 2612.25581). Two untuned sentence
+  filters inside SeaKR (LLaMA-2-Chat-7B, BM25 over Wikipedia, 3 passages a
+  step, at most 5 steps): within each passage keep sentences with cosine
+  at least 0.3 to the question, or keep the top 5 over all passages. On
+  the full HotpotQA and 2Wiki dev sets neither differs from SeaKR
+  (HotpotQA EM 0.290 and 0.278 against 0.285; 2Wiki 0.284 and 0.278
+  against 0.280; paired t-tests, Bonferroni), and the per-passage filter
+  beats the pooled one. The filtered text is not carried to later steps,
+  which the authors say causes repeated queries and early stops, and the
+  filtered arms answer from the rationales only while SeaKR picks the
+  less uncertain of two answers, so the arms differ in more than the
+  filter. By hand on 25 2Wiki questions: right answers from two errors
+  cancelling, and a model sure of a wrong bridge that never searched. For
+  this work: the closest published counterpart of the agent's keep step
+  (a reader-side selection of sentences in a 7B multi-hop loop), and a
+  null. It is the other side of what Stage 6b found: the notebook reads
+  better than ircot's full context where the string is there (0.618
+  against 0.500) and pays in the dropped. A similarity filter keeps
+  nearly everything (99 of 110 checked sentences) and so drops little and
+  gains little. Their confound (the selection not carried to the next
+  step) is what the agent's notebook avoids by construction. Cite beside
+  B1 to B9 as a null for untuned pruning, with its arm confound named;
+  their right-by-cancellation cases are the illusion cell seen from the
+  other study.
+
+- 2026, TRIDENT: Post-Selection Evidence Accountability for Token-Efficient
+  RAG (arXiv 2612.25259). Checking whether a shortlisted passage supports
+  a claim is post-selection inference: a verifier calibrated on random
+  passage-claim pairs accepts too many unsupported shortlisted pairs (at
+  nominal 0.05 it rejects 0.157, 0.087 and 0.180 of the null pairs on
+  HotpotQA, 2Wiki and MuSiQue as wrongly supported, 1.7 to 3.6 times
+  nominal; 0.047, 0.035, 0.045 when calibrated on shortlisted pairs).
+  Certified support is rare (at least one certificate on 2.7% to 16.8% of
+  queries, complete cover on at most 0.6%). A facet-covering selector
+  under 500 tokens reaches mean F1 41.7 at 408 evidence tokens against
+  RECOMP's 41.0 at 488 (RECOMP ahead on two of three sets), and dropping
+  facet cover costs 13 to 17 F1; raw NLI scores come within 1.7 F1 of the
+  calibrated ones. For this work: two things. A support check run on what
+  a retriever already ranked high is optimistic unless calibrated on that
+  ranking, which bears on any reading of "the reader judged this
+  sufficient" in the stop audit; and the certified-answer EM gain (+16.6
+  on 2Wiki) is observational, the same caveat the 2x2 carries for
+  complete evidence. Cite in the evidence sufficiency paragraph, not as
+  a method to adopt: the facet cover needs a decomposition and the gain
+  over RECOMP is within what one set flips.
+
+- 2026, EnterpriseSaga: A Billion-Token Benchmark for Evidence Retrieval
+  and Reasoning over Evolving Enterprise Knowledge (arXiv 2612.25235). 966
+  questions (802 multi-hop) over 809,170 synthetic company files. Agents
+  lead pipelines on multi-hop questions (an end-to-end agent 45.1 against
+  hybrid with a reranker 35.3) and trail them on synthesis (29.6 against
+  44.0); with the gold files given the score is 96.2. Multi-hop questions
+  where a value found at one step selects the next step's evidence score
+  32.3 against 48.1 for the others (descriptive). Growing the background
+  from 50k files to the full corpus with the gold fixed takes the agent
+  from 82.0 to 55.0 and Recall@20 from 78% to 57%. Cost: 94,558 tokens a
+  question against 29,825 for the pipeline, for +6.3 points; a shell
+  agent spends 1.3M tokens for 2.2 more. For this work: N3's question
+  (does planning pay more when search is hard) answered in one direction
+  on a far larger corpus, with no paired test and an LLM judge, and the
+  same pattern as N1 by question family: the agent's gain is in chains,
+  not where everything is read at once. The dependent-step gap is the
+  pasted-wrong count of 15 and 16 Dec on musique at scale. Cite beside N3
+  and the cost columns (7.8 calls against 8.6, preregistration 4); its
+  numbers are not comparable to the pools here.
+
 ## 2026-12-16
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 378 distinct ids
