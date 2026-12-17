@@ -1597,6 +1597,57 @@ def test_agent_hop_drops():
     assert keep[("all", "all")]["n"] == 2 and keep[("all", "all")]["kept_share"] == 0.5
 
 
+def test_agent_hop_plans():
+    """agent_hop_plans: the plan's #k graph against MuSiQue's gold graph."""
+    from src.eval import agent_hop_plans as P
+
+    chain3 = ["Who made Darlings?", "Where did #1 form?", "What castle is in #2?"]
+    join3 = ["Where was A born?", "Where was B born?", "What separates #1 and #2?"]
+    assert P.gold_graph(chain3) == ((), (0,), (1,)) and P.gold_graph(join3) == ((), (), (0, 1))
+    # a #k that points at itself, forward or past the plan is dropped
+    assert P.plan_graph(["Who is #1?", "What of #3?", "And #1 and #9?"]) == ((), (), (0,))
+    assert P.depth(((), (0,), (1,))) == 3 and P.depth(((), (), (0, 1))) == 2 and P.depth(()) == 0
+    # the same graph up to the order of the lookups
+    assert P.same_graph(((), (), (0, 1)), ((), (), (1, 0)))
+    assert P.same_graph(((), (0,), (), (1, 2)), ((), (), (1,), (0, 2)))
+    assert not P.same_graph(((), (0,), (1,)), ((), (), (0, 1)))
+    gold = P.gold_graph(chain3)
+    assert P.relation(((), (0,), (1,)), gold) == "same"
+    assert P.relation(((), (), ()), gold) == "same_n"
+    assert P.relation(((), (0,)), gold) == "short" and P.relation(((),) * 4, gold) == "long"
+    assert P.depth_rel(((), (0,)), gold) == "shallower" and P.depth_rel(((), (0,), (1,)), gold) == "level"
+    assert P.show(((), (0,), (0, 1))) == "-|1|1,2"
+    assert P.qtype_of("3hop2__1_2_3") == "3hop2" and P.qtype_of("x", {"qtype": "2hop"}) == "2hop"
+
+    def trace(plan, answers):
+        steps = [{"role": "planner", "question": "q", "plan": plan,
+                  "reply": "\n".join(f"{k + 1}. {p}" for k, p in enumerate(plan))}]
+        for k, a in enumerate(answers):
+            steps.append({"role": "subagent", "sub": k, "sub_question": plan[k], "planned": plan[k],
+                          "sub_answer": a, "kept": []})
+        return {"steps": steps, "notebook": [], "hops": [], "stop_reason": ""}
+
+    path = [("Kevin Drew", "p1"), ("Toronto", "p2"), ("Casa Loma", "p3")]
+    gold_d = {i: (["Casa Loma"], path, chain3) for i in ("3hop1__a", "3hop1__b", "3hop1__c")}
+    traces = {"3hop1__a": trace(chain3, ["Kevin Drew", "Toronto", "Casa Loma"]),
+              "3hop1__b": trace(["Where was the performer of Darlings formed?"], ["Toronto"]),
+              "3hop1__c": trace(chain3[:2], ["Kevin Drew", "Toronto"])}
+    rows = {"3hop1__a": {"em": "1.0"}, "3hop1__b": {"em": "0.0"}, "3hop1__c": {"em": "1.0"}}
+    base = {"3hop1__a": {"em": "0.0"}, "3hop1__b": {"em": "0.0"}, "3hop1__c": {"em": "1.0"}}
+    f = {r["id"]: r for r in P.facts(rows, traces, gold_d, base)}
+    assert (f["3hop1__a"]["rel"], f["3hop1__a"]["front"], f["3hop1__a"]["plan_graph"]) == \
+        ("same", "reached_all", "-|1|2")
+    assert (f["3hop1__b"]["rel"], f["3hop1__b"]["depth"], f["3hop1__b"]["front"]) == \
+        ("short", "shallower", "stopped")
+    by_type, by_depth = P.tables(list(f.values()))
+    cell = {(r["qtype"], r["rel"]): r for r in by_type}
+    assert cell[("3hop1", "short")]["n"] == 2 and cell[("3hop1", "short")]["em"] == 0.5
+    assert cell[("3hop1", "short")]["stopped"] == 1.0 and cell[("3hop1", "same_n")]["n"] == 0
+    a = cell[("all", "all")]
+    assert (a["n"], a["won"], a["lost"], a["base_em"]) == (3, 1, 0, round(1 / 3, 4))
+    assert {(r["qtype"], r["depth"]): r["n"] for r in by_depth}[("3hop1", "level")] == 1
+
+
 if __name__ == "__main__":
     test_map_facts()
     test_build_record()
@@ -1642,4 +1693,5 @@ if __name__ == "__main__":
     test_agent_hop_reads()
     test_agent_hop_misses()
     test_agent_hop_drops()
+    test_agent_hop_plans()
     print("all good")

@@ -4228,6 +4228,67 @@ which on musique can be a passing mention (two of the four by hand); BREAK takes
 the first failure only; the keep table's lookups are chosen by the same string
 test; the hand reading is one reading of 12; and this is the exploration fold.
 
+17 Dec, the plan's shape on musique against the gold hops (explore only;
+the plan item of Next, read on hotpot on 25 Nov, where every question has two
+hops). MuSiQue writes each question's hops as sub-questions that point at
+earlier answers with #k, and the planner writes its lookups the same way, so
+both have a graph: 2hop, 3hop1 and 4hop1 are chains, 3hop2 joins two first
+hops in the third, 4hop2 joins two and asks one more, 4hop3 is a chain of two
+beside a single hop, joined in the fourth. `python -m src.eval.agent_hop_plans`
+(`test_agent_hop_plans`; the call is in `scripts/run_all.sh`) sets the frozen
+agent's plan against the gold graph, the same graph up to the order of the
+lookups, as many lookups with another graph, fewer, or more, and puts ircot's
+EM on the same ids beside every group, paired, with won / lost and an
+uncorrected McNemar p. It writes `results/agent_hop_plans_musique_explore_{rows,
+type,depth}.csv`. Gold is read only to score; the totals are N1's (0.324
+against 0.258, 64 won and 31 lost).
+
+- How the plans sit (`_type.csv`): the same graph 158 of 500, as many lookups
+  with another graph 58, fewer lookups 261, more 23. By type, the same graph
+  on 134 of 250 2hop, 18 of 123 3hop1, 3 of 57 4hop1, and on 3 of the 70
+  questions whose gold joins two hops (3hop2, 4hop2, 4hop3). Fewer lookups
+  than hops is the common plan above two hops: 81 of 123 3hop1 (77 of them two
+  lookups) and 52 of 57 4hop1. The 3hop2 plans are mostly two lookups that
+  never meet (12 of 32) or a two-step chain (6).
+- Where the margin over ircot is. The same graph: 0.354 against 0.215, +0.139
+  [+0.070, +0.215], 29 won and 7 lost. Fewer lookups: 0.307 against 0.272,
+  +0.035 [-0.019, +0.084], 28 and 19. As many with another graph +0.052
+  (6 and 3), more lookups -0.043 (1 and 2). Inside 2hop alone the same split:
+  a two-lookup chain +0.127 [+0.052, +0.202] (134, 23 and 6), a one-lookup
+  plan +0.026 [-0.091, +0.143] (77, 11 and 9), which is N1's one-lookup plans
+  seen through the gold. By depth (`_depth.csv`), plans as deep as the gold
+  +0.122 [+0.061, +0.182] (181), shallower +0.032 [-0.016, +0.080] (314).
+- Not easier questions, by the one control there is: ircot is lower on the
+  questions the planner matched (0.215) than on those it shortened (0.272),
+  and in 2hop 0.202 against 0.364. So the planner does not match the gold
+  where the question is easy for a reader that never plans; if anything the
+  other way round.
+- What follows the plan. The same graph reaches every hop on 0.570 and stops
+  on an intermediate answer on 0.006; fewer lookups reach every hop on 0.295
+  and stop on 0.241 (`agent_hops`' FRONT). Of the 3hop2 questions both
+  systems answer almost none (0.031 against 0.063, 1 lost); their gold is
+  often a phrase about a difference ("two cities"), and the plan shape cannot
+  be read apart from that.
+
+What this suggests for the next change, not decided here: on musique the
+agent's margin over ircot is carried by the plans whose graph is the gold's,
+and on the half of the questions where the plan has fewer lookups than hops
+it is level with ircot. That is the same place as the stopped and merged
+lookups of 13, 15 and 16 Dec, seen from the plan instead of the hop, and it
+reaches past B10 (one-lookup plans only, 86 here): the 175 plans of two or
+three lookups that are short of the gold (77 3hop1, 52 4hop1) are 0.286
+against 0.240, +0.046 [-0.011, +0.103], 17 won and 9 lost (read from
+`_rows.csv`, not a column of the tables), an interval that holds 0. A change that lets the plan grow when a lookup comes back
+with an entity rather than the asked type would aim here; one aimed at the
+join questions has 70 to work with, most of which neither side answers. What
+the count cannot show: the planner chose the plan, so a group is a set of
+questions it planned that way and not a treatment, and ircot's EM is one
+difficulty control, not the only one; a same graph says the lookups point at
+each other as the gold's sub-questions do, not that they ask them (a lookup
+can merge two hops and another split one); the 3hop2, 4hop2 and 4hop3 graphs
+are MuSiQue's; the subgroups are post hoc and their p uncorrected; and this
+is the exploration fold, so none of it is a confirmed difference.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve
