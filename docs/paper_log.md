@@ -3,6 +3,60 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-18
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 419 distinct ids
+without replacements, none already logged); every title screened, 24
+abstracts read, three bodies (two HTML, one PDF). Value-aware memory
+selection (2612.29081, the HotpotQA "memory unit" is an evidence passage,
+100 questions, no-memory scores 0.000 F1 and is not explained), RAG
+components under a factorial design (2612.27580, no multi-hop set),
+query-aware truncation (2612.27807, long-context, not retrieval) and a
+source-inconsistency check for web agents (2612.28658) read and left out
+with 16 others.
+
+- 2026, What Do Additional Agents Buy? A Controlled Comparison of
+  Single- & Multi-Agent Systems (arXiv 2612.28759). Each multi-agent
+  system is set against its own program run as sequential turns in one
+  context (same prompts, tools and model-call budget at 1x, 2x, 4x),
+  paired on the same tasks, Holm-corrected. On the newest backbones the
+  single context matches or beats every multi-agent design (SWE-bench
+  Lite -1.7 and -3.0 points; on BrowseComp-Plus at 4x, multi minus
+  single +1.6 on Sonnet 5 and -0.3 on Gemini 3.8 Flash), at 1.2 to 1.6
+  times less cost. The exception is weaker backbones on evidence search:
+  BrowseComp-Plus at 4x +15.8 [+7.5, +24.2] on Qwen3-235B and +5.4
+  [+1.9, +9.0] on Sonnet 4.6. The authors trace it to the single context
+  stopping early or plateauing, which fresh subagent contexts undo. For
+  this work: the main agent over subagents has so far been set against
+  ircot and the single agent, which run a different procedure at fewer
+  calls (7.2 against 2.8 for ircot on explore, before any round). None of
+  these separates what the decomposition buys from what separate
+  contexts buy. Their control would: the same plan, its lookups run in
+  turn in one context with one growing notebook, at the same calls. A 7B
+  model is on the weak side of their split, so their result predicts
+  that separate contexts help here. Cite beside 2612.04274 and 2611.17610
+  in the cost paragraph; the one-context run of the plan belongs on the
+  open list beside ircot at matched calls.
+
+- 2026, Closed-Book Thinking: Cutting the Decoding Cost of Long-Context
+  Reasoning with Notes (arXiv 2612.28085). One tool call writes notes
+  from the document, after which the document is hidden for the rest of
+  decoding. Long-context QA (RULER, QMSum, LongBench v2, LooGLE,
+  ZeroSCROLLS), Qwen3.6-27B and Gemma-4-31B, a 4B judge, paired bootstrap
+  over questions. Zero-shot with thinking, Qwen loses 3.8 points (83.5
+  against 87.3); after SFT and RL with a read-cost penalty it is level
+  (87.7) at 0.17 times the modeled decode time. The notes keep 61% of
+  evidence words on single-span questions and 35% on multi-span ones,
+  and against vanilla given the same training the cost is in multi-span
+  sources only (-3.3 [-5.6, -0.9], n=551; single-span -0.2). For this
+  work: the agent's keep step and notebook read are this protocol in
+  retrieval form (the final read never sees the full retrieved text),
+  and their loss sits where the agent's dropped losses sit, evidence
+  spread over several places. Their gap closed with training against a
+  read penalty, not with prompting, which bears on how far a prompt
+  change to the keep step should be expected to move dropped. Cite in
+  the paragraph on what the final read is given, beside 2612.25581.
+
 ## 2026-12-17
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 301 distinct ids
