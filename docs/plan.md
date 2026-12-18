@@ -4777,3 +4777,45 @@ is the exploration fold, so none of it is a confirmed difference.
       `agent_losses` calls are in `run_all.sh` yet. Next: those commands,
       the qa runs as [model] steps by config and fold and the scoring as cpu
       steps, then a recorded pass.
+      18 Dec, the runs of 12 and 13 Dec into `run_all.sh`. The agents stage
+      now lists the agent with B10 and B11 and ircot with B11 on explore and
+      train_hard, N1's pair on musique_explore, the five 2wiki_explore runs
+      (N1's pair, B10 alone, both, ircot with B11) and preregistration 4's
+      four sampled chains (`--seed 1` and `2` on both confirmation folds),
+      read back from the configs and the paired tables' base and arm
+      columns. The analyses stage composes B10 and B11 alone out of the run
+      with both (`src.eval.compose --plan one` and `--plan more`), votes the
+      three chains (`src.eval.vote`), and makes the 23 hotpot and musique
+      tables behind `agent_dev5`, `agent_dev6`, `ircot_dev6`, `agent_calls`
+      and `n1_musique` (`agent_moves --pair` for the by-place one). Every
+      comparison there is its own Holm group: with two arms under one
+      `--compare` the committed p_holm do not come back (agent_dev6 0.146
+      against 0.292), with one each all do. The retrieval stage gets N3's
+      corpus and `corpus_recall` (skipped under --smoke, it embeds the
+      whole corpus). Run here into a scratch dir first: the four composed
+      runs, both votes and all 23 tables byte-identical to the committed
+      ones. Then the recorded pass (`run_all.sh --only data,analyses
+      --record`, 28 minutes on linux, 4 cores): the folds and every table of
+      the analyses stage byte-identical, the four decomposition plots in
+      bytes only, as before. The 2wiki compose and the eight 2wiki tables
+      are in the script with the grouping read from their paired tables and
+      not run (no 2wiki file here), and `agent_losses` has no by-name rule,
+      so the eleven stay written by no command in the manifest until the
+      Mac records them. The corpus step, run here into a scratch
+      dir (the corpus itself as N3 describes it, 269,602 sentences), is not
+      byte-identical where its rows are in so far: the sentence form's
+      dense and hybrid rows match the committed table, its bm25 rows at
+      k=20 do not (all gold in the pool 0.756 against 0.754, every gold
+      paragraph touched over the corpus 0.582 against 0.584), the same
+      platform difference in bm25's order of equal scores as the two bm25
+      retrieval tables (19 Nov). The titled form's embeddings were still
+      being made when this was written. The table stays the Mac's, written
+      by no command in the manifest. Manifest (`--keep-observed`): 786
+      committed files, 346 rows observed (301 before: the 35 composed runs,
+      votes and tables of 12-13 Dec and the three `agent_hop_plans` tables of
+      17 Dec), 492 by name (417 before: the 75 files of the 15 hotpot and
+      musique runs and the 2wiki ones, under the agents stage), and 62
+      written by no command (172 before): the eleven 2wiki tables, the
+      corpus table and the 50 that were outside before 12 Dec. Next: the
+      corpus table recorded, and on the Mac `--only analyses --record` with
+      the 2wiki file to turn the eleven into observed rows.

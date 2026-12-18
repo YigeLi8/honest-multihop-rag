@@ -170,6 +170,16 @@ if stage retrieval cpu; then
   [ "$HAVE_2WIKI" = 1 ] && $PY -m src.eval.run_retrieval --config "$(cfg bm25_2wiki)" ${NSMOKE[@]+"${NSMOKE[@]}"}
   # configs/{dense,hybrid}_*_retrieval.yaml and dense_bge.yaml run the same way;
   # their tables are not committed
+  # N3 (12 Dec): one corpus of every hotpot dev question's paragraphs, and how
+  # often one search with the question finds the gold there against the pool.
+  # The bge embeddings of the corpus are made once beside it (about 11 minutes
+  # a form on 6 threads; 40 minutes for both on 4 busy ones), so --smoke skips it.
+  $PY -m data.corpus --data $HOTPOT --out data/processed/corpus_hotpotqa_dev.jsonl
+  if [ "$SMOKE" = 1 ]; then
+    echo "corpus recall: embeds the whole corpus, skipped under --smoke"
+  else
+    $PY -m src.eval.corpus_recall --results "$RES" --ids "$F/hotpot_explore.txt" --out corpus_recall_hotpot_explore
+  fi
 fi
 
 # ---------------------------------------------------------------- qa [model]
@@ -287,6 +297,34 @@ if stage agents model; then
     qa $c hotpot_confirm2 ${r}_hotpot_confirm2
   done
   qa hybrid hotpot_confirm2 hybrid_ircot_hotpot_confirm2
+  # 12-13 Dec. Rounds 5 and 6 (B10 replan, B11 compare read): the agent with
+  # both and ircot with B11 on explore and train_hard; B10 and B11 alone on
+  # hotpot are read out of the run with both (analyses, src.eval.compose).
+  # B10 alone and both on 2wiki_explore, beside N1 (the frozen agent and the
+  # chosen ircot on musique_explore and 2wiki_explore).
+  KT=orchestrator_guard_wide_unsup_keepans_thin
+  qa ${KT}_replan_compare hotpot_explore ${KT}_replan_compare_hotpot_explore
+  qa ${KT}_replan_compare hotpot_train_hard ${KT}_replan_compare_hotpot_train_hard train
+  qa hybrid_guard_titles_unsup_compare hotpot_explore hybrid_ircot_guard_titles_unsup_compare_hotpot_explore
+  qa hybrid_guard_titles_unsup_compare hotpot_train_hard hybrid_ircot_guard_titles_unsup_compare_hotpot_train_hard train
+  qa ${KT}_musique musique_explore ${KT}_musique_explore
+  qa hybrid_guard_titles_unsup_musique musique_explore hybrid_ircot_guard_titles_unsup_musique_explore
+  if [ "$HAVE_2WIKI" = 1 ]; then
+    qa ${KT}_2wiki 2wiki_explore ${KT}_2wiki_explore
+    qa hybrid_guard_titles_unsup_2wiki 2wiki_explore hybrid_ircot_guard_titles_unsup_2wiki_explore
+    qa ${KT}_replan_2wiki 2wiki_explore ${KT}_replan_2wiki_explore
+    qa ${KT}_replan_compare_2wiki 2wiki_explore ${KT}_replan_compare_2wiki_explore
+    qa hybrid_guard_titles_unsup_compare_2wiki 2wiki_explore hybrid_ircot_guard_titles_unsup_compare_2wiki_explore
+  fi
+  # preregistration 4: ircot's chain sampled at temperature 0.7 with seeds 1
+  # and 2 on both confirmation folds (the vote over them and the greedy run
+  # is in analyses, src.eval.vote)
+  for fold in hotpot_confirm hotpot_confirm2; do
+    for s in 1 2; do
+      $PY -m src.eval.run_qa --config "$(cfg hybrid_guard_titles_unsup_t07)" --ids "$(ids $fold)" \
+        --seed $s --name hybrid_ircot_guard_titles_unsup_t07s${s}_$fold
+    done
+  done
 fi
 
 # ---------------------------------------------------------------- analyses
@@ -426,6 +464,65 @@ if stage analyses cpu; then
       --compare "$IT=$(s $KT)" --compare "$IB6=$(s $KT)" --compare "$A0=$(s $KT)" \
       --compare "$(s hybrid_ircot)=$A0" --compare "$IG=$IT,$IB6"
   done
+  # 12-13 Dec, rounds 5 and 6: B10 (replan) and B11 (compare read) alone read
+  # out of the run with both, the control put back on what the other touches
+  RP=${KT}_replan; CP=${KT}_compare; RC=${KT}_replan_compare
+  IT=hybrid_ircot_guard_titles_unsup; ITC=${IT}_compare
+  for f in $E $T; do
+    $PY -m src.eval.compose --results "$RES" --base $KT$f --arm $RC$f --plan one --out $RP$f
+    $PY -m src.eval.compose --results "$RES" --base $KT$f --arm $RC$f --plan more --out $CP$f
+  done
+  # each comparison its own Holm group, as the committed tables were made
+  losses --out agent_dev5_hotpot_explore --runs $KT$E $RP$E --compare $KT$E=$RP$E
+  losses --out agent_dev5_hotpot_train_hard --data $HOTPOT_TRAIN --runs $KT$T $RP$T --compare $KT$T=$RP$T
+  losses --out agent_dev5_hotpot_pooled --data $HOTPOT $HOTPOT_TRAIN --compare $KT$E+$KT$T=$RP$E+$RP$T
+  losses --out agent_dev6_hotpot_explore --runs $KT$E $CP$E $RC$E --compare $KT$E=$CP$E --compare $KT$E=$RC$E
+  losses --out agent_dev6_hotpot_train_hard --data $HOTPOT_TRAIN --runs $KT$T $CP$T $RC$T \
+    --compare $KT$T=$CP$T --compare $KT$T=$RC$T
+  losses --out agent_dev6_hotpot_pooled --data $HOTPOT $HOTPOT_TRAIN \
+    --compare $KT$E+$KT$T=$CP$E+$CP$T --compare $KT$E+$KT$T=$RC$E+$RC$T
+  losses --out ircot_dev6_hotpot_explore --runs $IT$E $ITC$E \
+    --compare $IT$E=$ITC$E --compare $IT$E=$RC$E --compare $ITC$E=$RC$E
+  losses --out ircot_dev6_hotpot_train_hard --data $HOTPOT_TRAIN --runs $IT$T $ITC$T \
+    --compare $IT$T=$ITC$T --compare $IT$T=$RC$T --compare $ITC$T=$RC$T
+  losses --out ircot_dev6_hotpot_pooled --data $HOTPOT $HOTPOT_TRAIN \
+    --compare $IT$E+$IT$T=$ITC$E+$ITC$T --compare $IT$E+$IT$T=$RC$E+$RC$T --compare $ITC$E+$ITC$T=$RC$E+$RC$T
+  # N1 on musique: the frozen agent against the chosen ircot, and by place
+  M=_musique_explore
+  losses --out n1_musique_explore --data $MUSIQUE --runs $IT$M $KT$M --compare $IT$M=$KT$M
+  $PY -m src.eval.agent_moves --results "$RES" --data $MUSIQUE --out n1_musique_explore_moves --pair n1_musique $IT$M $KT$M
+  if [ "$HAVE_2WIKI" = 1 ]; then
+    # the same on 2wiki_explore (not run on linux: the groupings below are
+    # read from the committed paired tables and have not been checked here)
+    W=_2wiki_explore
+    $PY -m src.eval.compose --results "$RES" --base $KT$W --arm $RC$W --plan more --out $CP$W
+    losses --out n1_2wiki_explore --data $WIKI --runs $IT$W $KT$W --compare $IT$W=$KT$W
+    $PY -m src.eval.agent_moves --results "$RES" --data $WIKI --out n1_2wiki_explore_moves --pair n1_2wiki $IT$W $KT$W
+    losses --out agent_dev5_2wiki_explore --data $WIKI --runs $KT$W $RP$W --compare $KT$W=$RP$W
+    losses --out agent_dev6_2wiki_explore --data $WIKI --runs $KT$W $CP$W $RC$W --compare $KT$W=$CP$W --compare $KT$W=$RC$W
+    losses --out ircot_dev6_2wiki_explore --data $WIKI --runs $IT$W $ITC$W \
+      --compare $IT$W=$ITC$W --compare $IT$W=$RC$W --compare $ITC$W=$RC$W
+    A3() { echo "$1$W+$1$E+$1$T"; }
+    losses --out agent_dev6_pooled --data $WIKI $HOTPOT $HOTPOT_TRAIN \
+      --compare $(A3 $KT)=$(A3 $CP) --compare $(A3 $KT)=$(A3 $RC)
+    losses --out ircot_dev6_pooled --data $WIKI $HOTPOT $HOTPOT_TRAIN \
+      --compare $(A3 $IT)=$(A3 $ITC) --compare $(A3 $IT)=$(A3 $RC) --compare $(A3 $ITC)=$(A3 $RC) \
+      --compare $(A3 $IT)=$(A3 $KT)
+  else
+    echo "2wiki rounds 5 and 6 and N1: no data, skipped"
+  fi
+  # preregistration 4: ircot voted over its greedy chain and two sampled ones,
+  # then M1 (the frozen agent against the vote) and the vote and each chain
+  # against the greedy one, by fold and pooled
+  for f in hotpot_confirm hotpot_confirm2; do
+    $PY -m src.eval.vote --results "$RES" --runs ${IT}_$f ${IT}_t07s1_$f ${IT}_t07s2_$f --out ${IT}_vote3_$f
+    losses --out agent_calls_$f --runs ${IT}_$f ${IT}_vote3_$f ${KT}_$f \
+      --compare ${IT}_vote3_$f=${KT}_$f --compare ${IT}_$f=${IT}_vote3_$f \
+      --compare ${IT}_$f=${IT}_t07s1_$f --compare ${IT}_$f=${IT}_t07s2_$f
+  done
+  P() { echo "$1_hotpot_confirm+$1_hotpot_confirm2"; }
+  losses --out agent_calls_hotpot_pooled --compare $(P ${IT}_vote3)=$(P $KT) --compare $(P $IT)=$(P ${IT}_vote3) \
+    --compare $(P $IT)=$(P ${IT}_t07s1) --compare $(P $IT)=$(P ${IT}_t07s2)
   # From the traces (explore fold only)
   $PY -m src.eval.agent_traces --results "$RES" --run orchestrator_guard_wide$E --out agent_traces_hotpot_explore
   $PY -m src.eval.agent_reads --results "$RES" --run orchestrator_guard_wide_unsup$E --out agent_reads_hotpot_explore
