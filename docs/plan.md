@@ -4819,3 +4819,25 @@ is the exploration fold, so none of it is a confirmed difference.
       corpus table and the 50 that were outside before 12 Dec. Next: the
       corpus table recorded, and on the Mac `--only analyses --record` with
       the 2wiki file to turn the eleven into observed rows.
+      19 Dec, the readme draft gets preregistration 4 and the runs beyond
+      hotpot, read by `scripts/readme_draft.py` from the three
+      `agent_calls_hotpot_*_paired.csv`, the two vote `_qa.csv` files, both
+      `n1_*_explore_paired.csv`, `ircot_dev6_2wiki_explore_paired.csv` and
+      `agent_dev6_2wiki_explore_paired.csv` (56 files read, 47 before). M1
+      with its exact p recomputed from the per-question files (167 lost /
+      210 won, p 0.030, as the scoring file), each thousand, bridge against
+      comparison, the vote and each sampled chain against the greedy chain,
+      and EM by whether the chains agree, from the vote's `n_answers` column
+      (1646 agree: 0.587 for the vote, 0.580 for the agent; 354 do not:
+      0.271 and 0.427), with the lost / won checked to add up to M1's. The
+      vote gives the greedy chain's answer on 1944 of the 2000, which the
+      prose's "nearly every question" is checked against. Beyond hotpot, one
+      table marked exploration only: N1 on musique and 2wiki with Holm over
+      the two done in the script (musique 0.002, 2wiki 0.079), then on
+      2wiki B11 for ircot, the agent with B10 and B11 against ircot with
+      B11 and against the round 4 agent. The Limitations lines that said
+      nothing compared the two at equal compute and that musique and 2wiki
+      had no agent runs are rewritten. Checks stop the script if M1 stops
+      holding, if the vote stops being level with the greedy chain, if the
+      agreement split turns, or if N1 on 2wiki clears zero. The rest of the
+      draft regenerates byte-identical; README.md is untouched.

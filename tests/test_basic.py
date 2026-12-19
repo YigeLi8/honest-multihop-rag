@@ -1251,6 +1251,16 @@ def test_readme_draft():
             raise AssertionError("an id in both folds must stop")
         except SystemExit:
             pass
+    # preregistration 4's split by whether the three chains agree: the vote's
+    # n_answers against the agent's em, pooled over both folds
+    with tempfile.TemporaryDirectory() as d:
+        files = {f"{m.V3}_confirm": "id,em,n_answers\nq1,1.0,1\nq2,0.0,2\nq3,1.0,1\n",
+                 f"{m.V3}_confirm2": "id,em,n_answers\nq4,0.0,3\n",
+                 f"{m.A4}_confirm": "id,em\nq1,1.0\nq2,1.0\nq3,0.0\n", f"{m.A4}_confirm2": "id,em\nq4,1.0\n"}
+        for run, text in files.items():
+            (Path(d) / f"{run}_qa.csv").write_text(text)
+        ag = m.vote_agreement(m.Results(d))
+        assert ag[True] == (2, 1.0, 0.5, 1, 0) and ag[False] == (2, 0.0, 1.0, 0, 2)
 
 
 def test_sample_seed():

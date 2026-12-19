@@ -12,7 +12,8 @@ Every difference below is paired on identical question ids (exact McNemar and
 a paired bootstrap, Holm across the primary tests). The confirmation folds
 (n=1000 per dataset, 2000 for the agent on hotpot) were read once, under
 criteria written first (`docs/preregistration.md`, `docs/preregistration_2.md`,
-`docs/preregistration_3.md`). Nothing here is a new method.
+`docs/preregistration_3.md`, `docs/preregistration_4.md`). Nothing here is a
+new method.
 
 ## The cell, on the confirmation folds
 
@@ -225,14 +226,49 @@ by a narrow margin, at about 2.7 times the model calls. The margin is exact
 match only (F1 does not separate), it is on bridge questions, and it is
 mostly the first thousand: on hotpot_confirm2 alone the two are level. Of its
 lead over ircot with the same answer step (P2), about two thirds is what
-paragraph titles in ircot's read close (P1). Not shown: a gain at equal
-compute, on comparison questions, beyond hotpot, or with another reader.
+paragraph titles in ircot's read close (P1). Not shown: a gain on
+comparison questions, beyond hotpot, or with another reader; equal compute is
+the next test, for one way of spending ircot's calls only.
 
 | descriptive, both folds | n | EM | diff [95% CI] | lost / won | p | calls |
 |---|---|---|---|---|---|---|
 | 4 Nov agent vs ircot as first run (A0 vs I) | 2000 | 0.478 -> 0.514 | +0.036 [+0.017, +0.056] | 162 / 234 | 0.0003 | 2.8 -> 7.3 |
 | ircot: titles and B6 vs the guard alone (IT vs IG) | 2000 | 0.490 -> 0.531 | +0.041 [+0.025, +0.057] | 86 / 168 | < 1e-4 | 2.8 -> 2.9 |
 | ircot: B6 alone vs the guard alone (IB6 vs IG) | 2000 | 0.490 -> 0.491 | +0.002 [-0.001, +0.004] | 2 / 5 | 0.453 | 2.8 -> 2.9 |
+
+At about the same number of calls (`docs/preregistration_4.md`, written before
+its runs, on the same 2000 questions): ircot voted over its greedy chain and
+two chains sampled at temperature 0.7, against the same round 4 agent. M1 is
+its one test at 0.05; the other rows are descriptive. From
+`results/agent_calls_hotpot_{pooled,confirm,confirm2}_paired.csv`, with M1's
+exact p recomputed from the runs' `_qa.csv` files:
+
+| test | comparison | n | EM | diff [95% CI] | lost / won | p | F1 diff [95% CI] | calls | file |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | round 4 agent vs ircot voted over three chains (V3) | 2000 | 0.531 -> 0.553 | +0.021 [+0.003, +0.040] | 167 / 210 | p 0.030 | +0.011 [-0.006, +0.028] | 8.6 -> 7.8 | `agent_calls_hotpot_pooled_paired.csv` |
+| M1, hotpot_confirm |  | 1000 | 0.512 -> 0.544 | +0.032 [+0.007, +0.059] | 71 / 103 | p 0.018 | +0.019 [-0.003, +0.043] | 8.6 -> 7.8 | `agent_calls_hotpot_confirm_paired.csv` |
+| M1, hotpot_confirm2 |  | 1000 | 0.551 -> 0.562 | +0.011 [-0.017, +0.039] | 96 / 107 | p 0.483 | +0.004 [-0.022, +0.029] | 8.6 -> 7.7 | `agent_calls_hotpot_confirm2_paired.csv` |
+| M1, bridge questions |  | 1588 |  | +0.030 [+0.008, +0.052] |  | p 0.008 |  |  | `agent_calls_hotpot_pooled_paired.csv` |
+| M1, comparison questions |  | 412 |  | -0.010 [-0.051, +0.032] |  | p 0.728 |  |  | `agent_calls_hotpot_pooled_paired.csv` |
+| the vote (V3) vs ircot's greedy chain (IT) | descriptive | 2000 | 0.531 -> 0.531 | +0.001 [-0.005, +0.006] | 15 / 16 | p 1.000 | +0.002 [-0.003, +0.007] | 2.9 -> 8.6 | `agent_calls_hotpot_pooled_paired.csv` |
+| sampled chain, seed 1, vs IT | descriptive | 2000 | 0.531 -> 0.521 | -0.010 [-0.020, +0.000] | 63 / 43 | p 0.065 | -0.008 [-0.017, +0.001] | 2.9 -> 2.9 | `agent_calls_hotpot_pooled_paired.csv` |
+| sampled chain, seed 2, vs IT | descriptive | 2000 | 0.531 -> 0.537 | +0.006 [-0.004, +0.017] | 50 / 63 | p 0.259 | +0.004 [-0.005, +0.014] | 2.9 -> 2.9 | `agent_calls_hotpot_pooled_paired.csv` |
+
+M1 holds as narrowly as P1, with fewer calls on the agent's side, again on
+exact match only, on bridge questions and mostly in the first thousand. It is
+not a second confirmation of P1: the agent and the questions are the same,
+and the vote is ircot's greedy answer on nearly every question. The vote buys
+ircot nothing. EM by whether the three chains agree (from the vote's
+`n_answers` column in `results/hybrid_ircot_guard_titles_unsup_vote3_hotpot_{confirm,confirm2}_qa.csv`):
+
+| questions | n | EM, V3 | EM, agent | lost / won |
+|---|---|---|---|---|
+| the three chains give one answer | 1646 | 0.587 | 0.580 | 134 / 122 |
+| they do not | 354 | 0.271 | 0.427 | 33 / 88 |
+
+The agent is level where the chains agree and ahead where they do not. That
+split is read after the test, and it does not say why the agent leads there.
+Other ways of spending ircot's calls are not tested.
 
 Where the wrong answers are, by where the gold string was (an exact
 per-sentence string test, so "read" is a lower bound):
@@ -364,6 +400,26 @@ measured on, so these are not results):
 | explore | 500 | 0.576 | 212 | 149 | 32 | 28 | 3 | 7.7 | `agent_dev4_both_hotpot_explore_losses.csv` |
 | train_hard | 500 | 0.536 | 232 | 167 | 36 | 28 | 1 | 7.9 | `agent_dev4_both_hotpot_train_hard_losses.csv` |
 
+Beyond hotpot, exploration only. The round 4 agent and the confirmation's
+ircot were run unchanged on 500 exploration questions of musique and of 2wiki
+(N1, chains up to four on both sides, Holm over the two datasets), and then
+two changes (B10, a second planning step after a one-lookup plan; B11, a
+compare read for questions that read as comparisons) were chosen on 2wiki
+explore and the two hotpot development folds. Nothing in this table is
+confirmed, and the 2wiki rows are on questions the changes were chosen on:
+
+| comparison | fold | n | EM | diff [95% CI] | lost / won | p | calls | file |
+|---|---|---|---|---|---|---|---|---|
+| round 4 agent vs ircot G+titles+B6 (N1) | musique_explore | 500 | 0.258 -> 0.324 | +0.066 [+0.028, +0.104] | 31 / 64 | Holm p 0.002 | 3.7 -> 8.9 | `n1_musique_explore_paired.csv` |
+| round 4 agent vs ircot G+titles+B6 (N1) | 2wiki_explore | 500 | 0.430 -> 0.468 | +0.038 [-0.002, +0.078] | 43 / 62 | Holm p 0.079 | 3.2 -> 9.0 | `n1_2wiki_explore_paired.csv` |
+| ircot with B11 vs ircot | 2wiki_explore | 500 | 0.430 -> 0.488 | +0.058 [+0.030, +0.088] | 15 / 44 | p 0.0002 | 3.2 -> 3.2 | `ircot_dev6_2wiki_explore_paired.csv` |
+| agent with B10 and B11 vs ircot with B11 | 2wiki_explore | 500 | 0.488 -> 0.574 | +0.086 [+0.050, +0.122] | 23 / 66 | p < 1e-4 | 3.2 -> 10.1 | `ircot_dev6_2wiki_explore_paired.csv` |
+| agent with B10 and B11 vs the round 4 agent | 2wiki_explore | 500 | 0.468 -> 0.574 | +0.106 [+0.074, +0.138] | 9 / 62 | p < 1e-4 | 9.0 -> 10.1 | `agent_dev6_2wiki_explore_paired.csv` |
+
+On musique the agent is ahead of ircot on questions neither was tuned on; on
+2wiki the first run shows no difference, and the lead there comes with the
+changes chosen on it. No musique confirmation run is committed.
+
 ## Plots
 
 - `results/hybrid_ircot_hotpot_confirm_2x2.png`
@@ -416,12 +472,13 @@ results only.
   model; they do not show that no memory could help.
 - The agent's confirmed margin is narrow (the lower end of its interval is
   under a point), on exact match only, mostly on one of the two thousands, and
-  bought with about 2.7 times ircot's model calls; nothing here compares the
-  two at equal compute. Its development rows were chosen on the folds they
-  are reported on.
-- MuSiQue and 2wiki have no agent runs; 2wiki has no ircot run on its
-  confirmation fold.
+  bought with about 2.7 times ircot's model calls. At equal calls it is
+  tested against one way of spending them (a vote over sampled chains), on
+  the same questions as P1. Its development rows were chosen on the folds
+  they are reported on.
+- MuSiQue and 2wiki have agent runs on their exploration folds only; 2wiki
+  has no ircot run on its confirmation fold.
 
 Author: Yige Li
 
-<!-- files read: hotpot_confirm_decomposition.csv, 2wiki_confirm_decomposition.csv, interventions_hotpot_confirm_paired.csv, interventions_musique_confirm_paired.csv, interventions_2wiki_confirm_paired.csv, agent_dev_hotpot_explore_paired.csv, agent_dev4_both_hotpot_pooled_paired.csv, agent_dev4_vs_ircot_hotpot_pooled_paired.csv, agent_dev4_both_hotpot_explore_losses.csv, agent_dev4_both_hotpot_train_hard_losses.csv, agent_confirm_hotpot_pooled_paired.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm2_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm2_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm2_qa.csv, orchestrator_hotpot_confirm_qa.csv, orchestrator_hotpot_confirm2_qa.csv, agent_confirm_hotpot_confirm_paired.csv, agent_confirm_hotpot_confirm2_paired.csv, agent_confirm_hotpot_confirm_losses.csv, agent_confirm_hotpot_confirm2_losses.csv, agent_heldout_hotpot_shares.csv, agent_misses_hotpot_heldout_shape.csv, agent_comparisons_hotpot_heldout_kinds.csv, agent_moves_confirm_hotpot_by_place.csv, agent_against_p1_hotpot_heldout_groups.csv, agent_against_p1_hotpot_explore_groups.csv, agent_against_p1_hotpot_heldout_kind.csv, musique_confirm_decomposition.csv, confirm_prereg.csv, interventions_hotpot_confirm_summary.csv, interventions_musique_confirm_summary.csv, interventions_2wiki_confirm_summary.csv, hotpot_stop_audit_summary.csv, musique_stop_audit_summary.csv, hotpot_arms_routed.csv, musique_mac_arms_routed.csv, 2wiki_arms_routed.csv, arms_foldsplit/musique_mac_arms_routed.csv, hybrid_ircot_hotpot_confirm_qa.csv, hybrid_ircot_k20_hotpot_confirm_qa.csv, reader_ctx_hotpot_confirm_paired.csv, orchestrator_mem_hotpot_explore_paired.csv, orchestrator_mem2_hotpot_explore_paired.csv, agent_memory/build_summary2.csv -->
+<!-- files read: hotpot_confirm_decomposition.csv, 2wiki_confirm_decomposition.csv, interventions_hotpot_confirm_paired.csv, interventions_musique_confirm_paired.csv, interventions_2wiki_confirm_paired.csv, agent_dev_hotpot_explore_paired.csv, agent_dev4_both_hotpot_pooled_paired.csv, agent_dev4_vs_ircot_hotpot_pooled_paired.csv, agent_dev4_both_hotpot_explore_losses.csv, agent_dev4_both_hotpot_train_hard_losses.csv, agent_confirm_hotpot_pooled_paired.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_titles_unsup_hotpot_confirm2_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm_qa.csv, orchestrator_guard_wide_unsup_keepans_thin_hotpot_confirm2_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm_qa.csv, hybrid_ircot_guard_unsup_hotpot_confirm2_qa.csv, orchestrator_hotpot_confirm_qa.csv, orchestrator_hotpot_confirm2_qa.csv, agent_confirm_hotpot_confirm_paired.csv, agent_confirm_hotpot_confirm2_paired.csv, agent_confirm_hotpot_confirm_losses.csv, agent_confirm_hotpot_confirm2_losses.csv, agent_heldout_hotpot_shares.csv, agent_misses_hotpot_heldout_shape.csv, agent_comparisons_hotpot_heldout_kinds.csv, agent_moves_confirm_hotpot_by_place.csv, agent_against_p1_hotpot_heldout_groups.csv, agent_against_p1_hotpot_explore_groups.csv, agent_against_p1_hotpot_heldout_kind.csv, agent_calls_hotpot_pooled_paired.csv, hybrid_ircot_guard_titles_unsup_vote3_hotpot_confirm_qa.csv, hybrid_ircot_guard_titles_unsup_vote3_hotpot_confirm2_qa.csv, agent_calls_hotpot_confirm_paired.csv, agent_calls_hotpot_confirm2_paired.csv, musique_confirm_decomposition.csv, confirm_prereg.csv, interventions_hotpot_confirm_summary.csv, interventions_musique_confirm_summary.csv, interventions_2wiki_confirm_summary.csv, hotpot_stop_audit_summary.csv, musique_stop_audit_summary.csv, hotpot_arms_routed.csv, musique_mac_arms_routed.csv, 2wiki_arms_routed.csv, arms_foldsplit/musique_mac_arms_routed.csv, hybrid_ircot_hotpot_confirm_qa.csv, hybrid_ircot_k20_hotpot_confirm_qa.csv, reader_ctx_hotpot_confirm_paired.csv, orchestrator_mem_hotpot_explore_paired.csv, orchestrator_mem2_hotpot_explore_paired.csv, agent_memory/build_summary2.csv, n1_musique_explore_paired.csv, n1_2wiki_explore_paired.csv, ircot_dev6_2wiki_explore_paired.csv, agent_dev6_2wiki_explore_paired.csv -->

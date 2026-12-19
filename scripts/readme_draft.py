@@ -13,8 +13,11 @@ against the numbers it sits on and the script stops if one no longer holds.
 Nothing here needs the model. The agent's confirmation runs are read since
 preregistration 3 landed (1 Dec); its Holm step over P2 and P3 is redone here
 from the per-question files, since the scoring files' p_holm column holds each
-test's raw p (preregistration 3, Deviations). The development rows stay in
-the draft, labelled as chosen on the folds they are measured on.
+test's raw p (preregistration 3, Deviations). Preregistration 4 (13 Dec, the
+same agent against ircot voted over three chains) is read the same way, M1's
+exact p recomputed from the runs. The development rows stay in the draft,
+labelled as chosen on the folds they are measured on, and so do the runs on
+musique and 2wiki, which are on exploration folds only.
 """
 import argparse
 import csv
@@ -434,6 +437,139 @@ def agent_confirm_tables(R):
     return primary, split, desc, losses
 
 
+# The runs of preregistration 4: ircot voted over its greedy chain and two
+# chains sampled at temperature 0.7, and each sampled chain alone.
+V3 = "hybrid_ircot_guard_titles_unsup_vote3_hotpot"
+S1 = "hybrid_ircot_guard_titles_unsup_t07s1_hotpot"
+S2 = "hybrid_ircot_guard_titles_unsup_t07s2_hotpot"
+
+
+def answers(R, name):
+    """A run's predicted answers in id order."""
+    return [r["answer_pred"] for r in sorted(R.rows(name), key=lambda r: r["id"])]
+
+
+def vote_agreement(R):
+    """EM of the vote and of the agent where the three chains give one answer
+    and where they do not, from the vote's n_answers column, pooled over both
+    confirmation folds: {agree: (n, em vote, em agent, lost, won)}."""
+    agree, agent, vote = {}, pooled_column(R, A4, "em"), {}
+    for fold in CONFIRM_FOLDS:
+        for r in R.rows(f"{V3}_{fold}_qa.csv"):
+            agree[r["id"]] = int(r["n_answers"]) == 1
+            vote[r["id"]] = float(r["em"])
+    check(set(agree) == set(agent), "the vote and the agent answer the same ids")
+    out = {}
+    for side in (True, False):
+        ids = [i for i in agree if agree[i] == side]
+        lost = sum(vote[i] > agent[i] for i in ids)
+        won = sum(agent[i] > vote[i] for i in ids)
+        out[side] = (len(ids), sum(vote[i] for i in ids) / len(ids), sum(agent[i] for i in ids) / len(ids),
+                     lost, won)
+    return out
+
+
+def agent_calls_tables(R):
+    """Preregistration 4: M1 (the round 4 agent against ircot voted over three
+    chains, at about the same number of calls), by fold, the vote and each
+    sampled chain against the greedy ircot, and EM by whether the chains
+    agree."""
+    name = "agent_calls_hotpot_pooled_paired.csv"
+    m1 = R.row(name, base=pooled(V3), arm=pooled(A4))
+    n, lost, won, p = exact_p(R, V3, A4)
+    check((n, lost, won) == (int(m1["n"]), int(m1["lost"]), int(m1["won"])),
+          "M1: the per-question files give the scoring file's n and lost / won")
+    check(abs(p - float(m1["p"])) < 1e-3, "M1: the exact p matches the scoring file")
+    check(float(m1["d_em_lo"]) > 0 and p < 0.05, "M1 holds: the CI excludes 0 and p < 0.05")
+    check(float(m1["d_em_lo"]) < 0.005, "M1's interval starts under half a point")
+    check(float(m1["gen_calls_arm"]) < float(m1["gen_calls_base"]), "the agent makes fewer calls than the vote")
+    check(float(m1["d_f1_lo"]) <= 0 <= float(m1["d_f1_hi"]), "M1 on F1 does not separate")
+    rows = [["M1", "round 4 agent vs ircot voted over three chains (V3)", m1["n"],
+             f"{f3(m1['em_base'])} -> {f3(m1['em_arm'])}", f"{sd(m1['d_em'])} {ci(m1['d_em_lo'], m1['d_em_hi'])}",
+             f"{m1['lost']} / {m1['won']}", f"p {pv(p)}", f"{sd(m1['d_f1'])} {ci(m1['d_f1_lo'], m1['d_f1_hi'])}",
+             calls(m1), f"`{name}`"]]
+    by_fold = {}
+    for fold in CONFIRM_FOLDS:
+        fname = f"agent_calls_hotpot_{fold}_paired.csv"
+        r = by_fold[fold] = R.row(fname, base=f"{V3}_{fold}", arm=f"{A4}_{fold}")
+        rows.append([f"M1, hotpot_{fold}", "", r["n"], f"{f3(r['em_base'])} -> {f3(r['em_arm'])}",
+                     f"{sd(r['d_em'])} {ci(r['d_em_lo'], r['d_em_hi'])}", f"{r['lost']} / {r['won']}",
+                     f"p {pv(r['p'])}", f"{sd(r['d_f1'])} {ci(r['d_f1_lo'], r['d_f1_hi'])}", calls(r), f"`{fname}`"])
+    check(float(by_fold["confirm"]["d_em_lo"]) > 0
+          and float(by_fold["confirm2"]["d_em_lo"]) <= 0 <= float(by_fold["confirm2"]["d_em_hi"]),
+          "M1 clears zero on hotpot_confirm and not on hotpot_confirm2")
+    for qt in ("bridge", "comparison"):
+        rows.append([f"M1, {qt} questions", "", m1[f"n_{qt}"], "",
+                     f"{sd(m1[f'd_em_{qt}'])} {ci(m1[f'd_em_{qt}_lo'], m1[f'd_em_{qt}_hi'])}", "",
+                     f"p {pv(m1[f'p_{qt}'])}", "", "", f"`{name}`"])
+    check(float(m1["d_em_bridge_lo"]) > 0 >= float(m1["d_em_comparison_lo"]),
+          "M1 is on bridge questions; comparison does not separate")
+    for what, arm in (("the vote (V3) vs ircot's greedy chain (IT)", V3), ("sampled chain, seed 1, vs IT", S1),
+                      ("sampled chain, seed 2, vs IT", S2)):
+        r = R.row(name, base=pooled(IT), arm=pooled(arm))
+        rows.append([what, "descriptive", r["n"], f"{f3(r['em_base'])} -> {f3(r['em_arm'])}",
+                     f"{sd(r['d_em'])} {ci(r['d_em_lo'], r['d_em_hi'])}", f"{r['lost']} / {r['won']}",
+                     f"p {pv(r['p'])}", f"{sd(r['d_f1'])} {ci(r['d_f1_lo'], r['d_f1_hi'])}", calls(r), f"`{name}`"])
+    same = sum(a == b for fold in CONFIRM_FOLDS
+               for a, b in zip(*(answers(R, f"{run}_{fold}_qa.csv") for run in (IT, V3))))
+    check(same > 0.95 * int(m1["n"]), "the vote gives the greedy chain's answer on nearly every question")
+    vote = R.row(name, base=pooled(IT), arm=pooled(V3))
+    check(float(vote["d_em_lo"]) <= 0 <= float(vote["d_em_hi"]) and abs(float(vote["d_em"])) < 0.005,
+          "the vote is level with the greedy chain")
+    main = table(["test", "comparison", "n", "EM", "diff [95% CI]", "lost / won", "p", "F1 diff [95% CI]",
+                  "calls", "file"], rows)
+
+    ag = vote_agreement(R)
+    arows = []
+    for side, what in ((True, "the three chains give one answer"), (False, "they do not")):
+        k, e_vote, e_agent, lo_, wo_ = ag[side]
+        arows.append([what, k, f3(e_vote), f3(e_agent), f"{lo_} / {wo_}"])
+    check(ag[True][0] + ag[False][0] == int(m1["n"]), "the agreement split covers every question")
+    check(sum(ag[s][3] for s in ag) == int(m1["lost"]) and sum(ag[s][4] for s in ag) == int(m1["won"]),
+          "the agreement split's lost / won add up to M1's")
+    check(abs(ag[True][2] - ag[True][1]) < 0.02 and ag[False][2] - ag[False][1] > 0.1,
+          "level where the chains agree, ahead where they do not")
+    agreement = table(["questions", "n", "EM, V3", "EM, agent", "lost / won"], arows)
+    return main, agreement
+
+
+def beyond_hotpot_table(R):
+    """N1 (the frozen agent against the confirmation's ircot on musique and
+    2wiki explore, Holm over the two) and 2wiki's rounds 5 and 6, all on
+    exploration folds."""
+    rows, ps = [], {}
+    for ds in ("musique", "2wiki"):
+        name = f"n1_{ds}_explore_paired.csv"
+        r = R.row(name, base=f"hybrid_ircot_guard_titles_unsup_{ds}_explore",
+                  arm=f"orchestrator_guard_wide_unsup_keepans_thin_{ds}_explore")
+        ps[ds] = (r, name)
+    adj = dict(zip(ps, holm([float(ps[ds][0]["p"]) for ds in ps])))
+    for ds, (r, name) in ps.items():
+        rows.append([f"round 4 agent vs ircot G+titles+B6 (N1)", f"{ds}_explore", r["n"],
+                     f"{f3(r['em_base'])} -> {f3(r['em_arm'])}", f"{sd(r['d_em'])} {ci(r['d_em_lo'], r['d_em_hi'])}",
+                     f"{r['lost']} / {r['won']}", f"Holm p {pv(adj[ds])}", calls(r), f"`{name}`"])
+    check(float(ps["musique"][0]["d_em_lo"]) > 0 and adj["musique"] < 0.05, "N1 holds on musique")
+    w = ps["2wiki"][0]
+    check(float(w["d_em_lo"]) <= 0 <= float(w["d_em_hi"]), "N1 on 2wiki: the interval holds 0")
+    name = "ircot_dev6_2wiki_explore_paired.csv"
+    for what, base, arm in (("ircot with B11 vs ircot", "hybrid_ircot_guard_titles_unsup_2wiki_explore",
+                             "hybrid_ircot_guard_titles_unsup_compare_2wiki_explore"),
+                            ("agent with B10 and B11 vs ircot with B11",
+                             "hybrid_ircot_guard_titles_unsup_compare_2wiki_explore",
+                             "orchestrator_guard_wide_unsup_keepans_thin_replan_compare_2wiki_explore")):
+        r = R.row(name, base=base, arm=arm)
+        rows.append([what, "2wiki_explore", r["n"], f"{f3(r['em_base'])} -> {f3(r['em_arm'])}",
+                     f"{sd(r['d_em'])} {ci(r['d_em_lo'], r['d_em_hi'])}", f"{r['lost']} / {r['won']}",
+                     f"p {pv(r['p'])}", calls(r), f"`{name}`"])
+    name = "agent_dev6_2wiki_explore_paired.csv"
+    r = R.row(name, base="orchestrator_guard_wide_unsup_keepans_thin_2wiki_explore",
+              arm="orchestrator_guard_wide_unsup_keepans_thin_replan_compare_2wiki_explore")
+    rows.append(["agent with B10 and B11 vs the round 4 agent", "2wiki_explore", r["n"],
+                 f"{f3(r['em_base'])} -> {f3(r['em_arm'])}", f"{sd(r['d_em'])} {ci(r['d_em_lo'], r['d_em_hi'])}",
+                 f"{r['lost']} / {r['won']}", f"p {pv(r['p'])}", calls(r), f"`{name}`"])
+    return table(["comparison", "fold", "n", "EM", "diff [95% CI]", "lost / won", "p", "calls", "file"], rows)
+
+
 def share(r, side):
     return (f"{r[side + '_k']}/{r[side + '_n']} {f3(r[side + '_share'])} "
             f"[{f3(r[side + '_lo'])}, {f3(r[side + '_hi'])}]")
@@ -607,7 +743,8 @@ Every difference below is paired on identical question ids (exact McNemar and
 a paired bootstrap, Holm across the primary tests). The confirmation folds
 (n=1000 per dataset, 2000 for the agent on hotpot) were read once, under
 criteria written first (`docs/preregistration.md`, `docs/preregistration_2.md`,
-`docs/preregistration_3.md`). Nothing here is a new method.
+`docs/preregistration_3.md`, `docs/preregistration_4.md`). Nothing here is a
+new method.
 
 ## The cell, on the confirmation folds
 
@@ -712,10 +849,33 @@ by a narrow margin, at about 2.7 times the model calls. The margin is exact
 match only (F1 does not separate), it is on bridge questions, and it is
 mostly the first thousand: on hotpot_confirm2 alone the two are level. Of its
 lead over ircot with the same answer step (P2), about two thirds is what
-paragraph titles in ircot's read close (P1). Not shown: a gain at equal
-compute, on comparison questions, beyond hotpot, or with another reader.
+paragraph titles in ircot's read close (P1). Not shown: a gain on
+comparison questions, beyond hotpot, or with another reader; equal compute is
+the next test, for one way of spending ircot's calls only.
 
 {agent_desc}
+
+At about the same number of calls (`docs/preregistration_4.md`, written before
+its runs, on the same 2000 questions): ircot voted over its greedy chain and
+two chains sampled at temperature 0.7, against the same round 4 agent. M1 is
+its one test at 0.05; the other rows are descriptive. From
+`results/agent_calls_hotpot_{{pooled,confirm,confirm2}}_paired.csv`, with M1's
+exact p recomputed from the runs' `_qa.csv` files:
+
+{agent_calls}
+
+M1 holds as narrowly as P1, with fewer calls on the agent's side, again on
+exact match only, on bridge questions and mostly in the first thousand. It is
+not a second confirmation of P1: the agent and the questions are the same,
+and the vote is ircot's greedy answer on nearly every question. The vote buys
+ircot nothing. EM by whether the three chains agree (from the vote's
+`n_answers` column in `results/hybrid_ircot_guard_titles_unsup_vote3_hotpot_{{confirm,confirm2}}_qa.csv`):
+
+{agent_agreement}
+
+The agent is level where the chains agree and ahead where they do not. That
+split is read after the test, and it does not say why the agent leads there.
+Other ways of spending ircot's calls are not tested.
 
 Where the wrong answers are, by where the gold string was (an exact
 per-sentence string test, so "read" is a lower bound):
@@ -798,6 +958,20 @@ measured on, so these are not results):
 
 {agent_losses}
 
+Beyond hotpot, exploration only. The round 4 agent and the confirmation's
+ircot were run unchanged on 500 exploration questions of musique and of 2wiki
+(N1, chains up to four on both sides, Holm over the two datasets), and then
+two changes (B10, a second planning step after a one-lookup plan; B11, a
+compare read for questions that read as comparisons) were chosen on 2wiki
+explore and the two hotpot development folds. Nothing in this table is
+confirmed, and the 2wiki rows are on questions the changes were chosen on:
+
+{agent_beyond}
+
+On musique the agent is ahead of ircot on questions neither was tuned on; on
+2wiki the first run shows no difference, and the lead there comes with the
+changes chosen on it. No musique confirmation run is committed.
+
 ## Plots
 
 {plots}
@@ -845,11 +1019,12 @@ results only.
   model; they do not show that no memory could help.
 - The agent's confirmed margin is narrow (the lower end of its interval is
   under a point), on exact match only, mostly on one of the two thousands, and
-  bought with about 2.7 times ircot's model calls; nothing here compares the
-  two at equal compute. Its development rows were chosen on the folds they
-  are reported on.
-- MuSiQue and 2wiki have no agent runs; 2wiki has no ircot run on its
-  confirmation fold.
+  bought with about 2.7 times ircot's model calls. At equal calls it is
+  tested against one way of spending them (a vote over sampled chains), on
+  the same questions as P1. Its development rows were chosen on the folds
+  they are reported on.
+- MuSiQue and 2wiki have agent runs on their exploration folds only; 2wiki
+  has no ircot run on its confirmation fold.
 
 Author: Yige Li
 
@@ -886,6 +1061,7 @@ def main():
     agent_confirm, agent_split, agent_desc, agent_confirm_losses = agent_confirm_tables(R)
     heldout_places, heldout_shapes, heldout_comps = agent_heldout_tables(R)
     agent_places, agent_groups, agent_groups_note = agent_place_tables(R)
+    agent_calls, agent_agreement = agent_calls_tables(R)
     page = TEMPLATE.format(confirm=confirm_tables(R), prereg=prereg_table(R),
                            decomposition=decomposition_table(R), interventions=interventions_table(R),
                            stop=stop_table(R), stop_note=stop_note(R), gates=gates_table(R), agent_paired=agent_paired,
@@ -893,7 +1069,8 @@ def main():
                            agent_confirm_losses=agent_confirm_losses, agent_heldout_places=heldout_places,
                            agent_heldout_shapes=heldout_shapes, agent_heldout_comps=heldout_comps,
                            agent_places=agent_places, agent_groups=agent_groups,
-                           agent_groups_note=agent_groups_note,
+                           agent_groups_note=agent_groups_note, agent_calls=agent_calls,
+                           agent_agreement=agent_agreement, agent_beyond=beyond_hotpot_table(R),
                            agent_losses=agent_losses, plots=plots(R), used="")
     page = page.replace("<!-- files read:  -->", "<!-- files read: " + ", ".join(R.used) + " -->")
     Path(args.out).write_text(page)
