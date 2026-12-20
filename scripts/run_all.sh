@@ -491,11 +491,13 @@ if stage analyses cpu; then
   M=_musique_explore
   losses --out n1_musique_explore --data $MUSIQUE --runs $IT$M $KT$M --compare $IT$M=$KT$M
   $PY -m src.eval.agent_moves --results "$RES" --data $MUSIQUE --out n1_musique_explore_moves --pair n1_musique $IT$M $KT$M
+  # the composed round 6 run on 2wiki_explore reads the two committed runs only
+  # (no data file), so it runs without the 2wiki zip
+  W=_2wiki_explore
+  $PY -m src.eval.compose --results "$RES" --base $KT$W --arm $RC$W --plan more --out $CP$W
   if [ "$HAVE_2WIKI" = 1 ]; then
     # the same on 2wiki_explore (not run on linux: the groupings below are
     # read from the committed paired tables and have not been checked here)
-    W=_2wiki_explore
-    $PY -m src.eval.compose --results "$RES" --base $KT$W --arm $RC$W --plan more --out $CP$W
     losses --out n1_2wiki_explore --data $WIKI --runs $IT$W $KT$W --compare $IT$W=$KT$W
     $PY -m src.eval.agent_moves --results "$RES" --data $WIKI --out n1_2wiki_explore_moves --pair n1_2wiki $IT$W $KT$W
     losses --out agent_dev5_2wiki_explore --data $WIKI --runs $KT$W $RP$W --compare $KT$W=$RP$W

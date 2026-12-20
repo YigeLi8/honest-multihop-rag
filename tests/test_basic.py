@@ -1205,6 +1205,31 @@ def test_manifest():
     assert m.by_name("python -m src.eval.interventions summarize --name y", {"results/y_qa.csv"}) == []
     assert m.by_name("python -m src.eval.interventions run --config c --name y",
                      {"results/y_qa.csv", "results/y_2x2.png"}) == ["results/y_qa.csv"]
+    # the rules added for the 2wiki analyses, the composed runs and the twin stream
+    assert m.by_name("python -m src.memory.stream --records r --dataset hotpot --twin-records t",
+                     {"results/hotpot_stream.csv", "results/hotpot_twin_stream.csv",
+                      "results/hotpot_twin_stream_revisions.csv"}) \
+        == ["results/hotpot_twin_stream.csv", "results/hotpot_twin_stream_revisions.csv"]
+    assert m.by_name("python -m src.eval.agent_moves --results results --out n_moves --pair a b c",
+                     {"results/n_moves_by_place.csv"}) == ["results/n_moves_by_place.csv"]
+    assert m.by_name("python -m src.eval.corpus_recall --results results --out cr",
+                     {"results/cr.csv"}) == ["results/cr.csv"]
+    assert m.by_name("python -m src.eval.compose --results results --base a --arm b --plan more --out c",
+                     {"results/c_qa.csv", "results/c_trace.jsonl"}) \
+        == ["results/c_qa.csv", "results/c_trace.jsonl"]
+    assert m.by_name("python -m src.eval.compose --results results --touched a --out c", {"results/c_qa.csv"}) == []
+    folds = {"results/folds/2wiki_explore.txt", "results/folds/2wiki_confirm.txt",
+             "results/folds/2wiki_confirm2.txt"}
+    assert m.by_name("python -m data.folds", folds) \
+        == ["results/folds/2wiki_explore.txt", "results/folds/2wiki_confirm.txt"]
+    assert m.by_name("python -m data.folds --confirm3", folds) == ["results/folds/2wiki_confirm2.txt"]
+    assert m.by_name("python -m data.folds --train-hard", folds) == []
+    # a command observed here is credited by name with what it did not write here
+    dry2 = m.parse_lines([f"data{T}cpu{T}python -m data.folds{T}-"])
+    rec2 = m.parse_lines([f"data{T}cpu{T}python -m data.folds{T}results/folds/hotpot_explore.txt"])
+    rows2 = m.build(dry2, rec2, {"results/folds/hotpot_explore.txt", "results/folds/2wiki_explore.txt"})
+    assert [(r["file"], r["how"]) for r in rows2] == [
+        ("results/folds/2wiki_explore.txt", "by name"), ("results/folds/hotpot_explore.txt", "observed")]
 
 
 def test_readme_draft():

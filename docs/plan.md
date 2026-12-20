@@ -4841,3 +4841,30 @@ is the exploration fold, so none of it is a confirmed difference.
       holding, if the vote stops being level with the greedy chain, if the
       agreement split turns, or if N1 on 2wiki clears zero. The rest of the
       draft regenerates byte-identical; README.md is untouched.
+      20 Dec, the manifest's gaps that were only missing names. Of the 62
+      files written by no command, 17 come from commands `run_all.sh`
+      already runs, for which `manifest.py` had no naming rule or which
+      could not run here. `outputs_by_name` now names the outputs of
+      `agent_losses`, `agent_moves`, `corpus_recall`, `compose --base` and
+      `stream --twin-records`, and the 2wiki folds of `data.folds` (plain
+      and `--confirm3`). A command run here is now also credited by name
+      with the committed files it did not write here, which is what
+      `data.folds` does with the 2wiki folds when there is no 2wiki file
+      (`test_manifest`). The 2wiki compose of round 6 reads the two
+      committed 2wiki runs and no data file, so it moved out of the 2wiki
+      gate. Run here, its `_qa.csv` and `_trace.jsonl` come out
+      byte-identical, and both are now observed rows. Manifest
+      (`--keep-observed`): 786 committed files, 348 rows observed (346
+      before), 507 by name (492), and 45 written by no command (62). Only
+      rows were added; no row and no sha256 changed. The 15 new by-name
+      files are the eight 2wiki tables, the three 2wiki folds, the two
+      pooled tables that read 2wiki, the 2wiki moves table and the corpus
+      table. The corpus table stays the Mac's, since its bm25 rows do not
+      come back on linux (18 Dec). The 45 left have no command in the
+      script: the 2wiki memory tables (arms, foldsplit arms, failures,
+      lookalike, stream, twins; 22), the twin tables of hotpot and
+      musique and musique's twin stream (5), the Mac's two
+      `bm25_arms_*_mac` runs (6), the serving corner (11) and the Metal
+      sweep (1). None of them can be checked here: the 2wiki ones need the
+      zip, the twin tables a `lookalike` twins call whose arguments are
+      not written anywhere, and the rest the Mac.

@@ -12,8 +12,9 @@ writes results/manifest.csv, one row per (file, command that writes it):
     how        observed: the file was written when this command ran under
                `scripts/run_all.sh --record`; by name: a command not run here
                (the [model] stages, and on linux the 2wiki and memory steps),
-               credited with the files its arguments name by the module's own
-               naming (outputs_by_name below)
+               or a file a command run here did not write here (the 2wiki
+               folds), credited with the files its arguments name by the
+               module's own naming (outputs_by_name below)
     command    the python command as run_all.sh runs it
     config     the --config it was given, if any
     ids        the --ids fold file, if any
@@ -127,7 +128,26 @@ def outputs_by_name(cmd):
         return [f"{d}_lookalike{tag}_pairs.csv", f"{d}_lookalike{tag}_summary.csv"]
     if mod == "src.memory.stream":
         tag = "_noqtype" if "--no-qtype" in shlex.split(cmd) else ""
+        if arg(cmd, "--twin-records"):
+            tag = "_twin_stream" + tag
+            return [f"{d}{tag}.csv", f"{d}{tag}_revisions.csv"]
         return [f"{d}_stream{tag}.csv", f"{d}_stream{tag}_revisions.csv"]
+    out = arg(cmd, "--out")
+    if mod == "src.eval.agent_losses":
+        return [f"{out}_losses.csv", f"{out}_paired.csv"]
+    if mod == "src.eval.agent_moves":
+        return [f"{out}_by_place.csv"]
+    if mod == "src.eval.corpus_recall":
+        return [f"{out}.csv"]
+    if mod == "src.eval.compose" and arg(cmd, "--base"):
+        return [f"{out}_qa.csv", f"{out}_trace.jsonl"]
+    if mod == "data.folds":
+        # the 2wiki folds; the others are observed wherever data.folds runs
+        toks = shlex.split(cmd)
+        if len(toks) == 3:
+            return ["folds/2wiki_explore.txt", "folds/2wiki_confirm.txt"]
+        if "--confirm3" in toks:
+            return ["folds/2wiki_confirm2.txt"]
     if mod == "src.memory.drift":
         a, b = arg(cmd, "--dataset-a"), arg(cmd, "--dataset-b")
         return [f"{x}_to_{y}_drift{t}.csv" for x, y in ((a, b), (b, a)) for t in ("", "_revisions")]
@@ -173,14 +193,15 @@ def build(dry, recorded, committed):
         rows.append({"file": f, "stage": stage, "kind": kind, "how": how, "command": cmd,
                      "config": arg(cmd, "--config"), "ids": arg(cmd, "--ids")})
 
-    observed_cmds = {cmd for _, _, cmd, _ in recorded}
     for stage, kind, cmd, f in recorded:
         if f:
             add(f, stage, kind, "observed", cmd)
+    # by name for what a command did not write where it ran: all of it for a
+    # command not run here, and e.g. the 2wiki folds of a data.folds run here
+    # without the 2wiki file (add() keeps the observed row of a pair)
     for stage, kind, cmd, _ in dry:
-        if cmd not in observed_cmds:
-            for f in by_name(cmd, committed):
-                add(f, stage, kind, "by name", cmd)
+        for f in by_name(cmd, committed):
+            add(f, stage, kind, "by name", cmd)
     claimed = {r["file"] for r in rows}
     for f in sorted(committed - claimed):
         rows.append({"file": f, "stage": "", "kind": "", "how": "not in run_all.sh",
