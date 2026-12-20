@@ -4868,3 +4868,16 @@ is the exploration fold, so none of it is a confirmed difference.
       sweep (1). None of them can be checked here: the 2wiki ones need the
       zip, the twin tables a `lookalike` twins call whose arguments are
       not written anywhere, and the rest the Mac.
+      The corpus step, run to the end here this time (`run_all.sh --only
+      retrieval`, both embedding forms made on 4 cores, about 2 hours), gives
+      18 of the table's 24 rows byte-identical, among them every dense row
+      and the titled form's dense and hybrid rows over the corpus, which the
+      18 Dec run had not reached. The 6 that differ are five bm25 rows and
+      the sentence form's hybrid row in the pool at k=10, each by at most
+      0.002 in a share and 0.001 in gold recall (titled corpus bm25 at
+      k=10: all gold 0.392 against 0.390). It is bm25's order of equal
+      scores again, carried into the fusion in the hybrid row. The rule
+      the table decides comes out the same: hybrid at k=10 over the corpus,
+      gold recall 0.762 with titles against 0.655 without, so titles in
+      the index. The committed table stays the Mac's and is credited by
+      name, not observed.
