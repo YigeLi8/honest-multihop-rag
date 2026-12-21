@@ -3,6 +3,54 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-21
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 341 distinct ids
+without replacements, none already logged); every title screened, 13
+abstracts read, three bodies (HTML). Distributed-knowledge discussion games
+(2612.30367, story and genre games, not retrieval), date-swap tests for
+conversational memory rerankers (2612.30091), matched-trace fault location
+(2612.30344) and speculative staged RAG (2612.30830) read and left out with
+nine others.
+
+- 2026, AICC Bench: Do Full-Duplex Assistants Search When Needed and
+  Deliver Correct Answers in Time? (arXiv 2612.30293). Each search
+  decision is labelled by whether the results already delivered contain
+  the quotations the question needs. Replaying the same web follow-ups
+  over different retrieval histories, one more search raises a text
+  reader's accuracy by 36 points when the earlier results lack the
+  evidence and by under one point when they hold it; of 1,151 searches on
+  follow-ups citing an earlier source, 605 were made while the evidence
+  was still missing, and each of three assistants skips retrieval on more
+  than a fifth of the questions with evidence missing. For this work: the
+  value of searching again is conditional on what is already held, and
+  the agent's second search is not (89% of lookups search twice before
+  any round, the second adding 0.26 gold and 0.75 other sentences; B3,
+  one search per lookup, not kept). Their split can be counted here from
+  the traces with no model: lookups whose first keep already holds the
+  string their own answer came from, against those where it does not,
+  and what the second search added on each. Cite in the paragraph on
+  when the agent should stop searching.
+
+- 2026, Branch where it Matters: Adaptive Beam Search for Efficient
+  Agentic Search (arXiv 2612.30423). Beam variants for search agents
+  (HLE, BrowseComp, GAIA, SimpleQA; Qwen3.5-397B, Qwen3.5-35B and a
+  closed model), chosen on a tuning set and read on separate questions.
+  Sampling candidates until enough distinct actions exist matches
+  standard beam at 0.2 times the tokens; one verification branch at the
+  first answer, which checks it with the agent's own tools, adds up to
+  11 points over standard beam at 0.15 times its tokens and matches
+  best-of-5 with the same check at a third of its tokens. Repeated
+  actions against earlier turns are common for the open model and rare
+  for the closed one. For this work: two things the plan treats as open
+  are measured here at a much larger scale. A check of the first answer
+  with the tools is an answer-verification arm with a known cost (one
+  more lookup), the opposite of the single final read the agent has
+  now; and repeats against earlier turns are the "lookups that restate
+  the question" of the plan item, which a weaker model makes more of. No
+  multi-hop Wikipedia set and no 7B model, so neither number transfers;
+  cite in the cost paragraph and in the related work on verification.
+
 ## 2026-12-18
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 419 distinct ids
