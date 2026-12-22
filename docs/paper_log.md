@@ -3,6 +3,52 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-22
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 735 distinct ids
+without replacements, none already logged); every title screened, 24
+abstracts read, two bodies (HTML). Rashomon Recall (2612.34986, wrong
+answers of conversational memories split into not found, not kept and
+misread, the split already cited from 2611.30243 and 2612.02456; all the
+needed text was in the prompt for 64% of one memory's wrong answers, and
+in a preregistered ablation only the reranker moved accuracy), MARGENT
+(2612.33775, commit or delegate to a sub-agent, scored on MMLU-Pro and
+AQuA-RAT, not retrieval), evidence-gated memory for multimodal agents
+(2612.32088), a one-query budget across two-step questions (2612.34841)
+and 20 others read and left out.
+
+- 2026, Reinforcing Memory-Based Search Agents via Retained-State Credit
+  Assignment (arXiv 2612.34425). A search agent that writes a compact
+  memory after every search and starts the next turn from the question
+  and that memory alone (the MemSearcher setup). Each memory write is
+  rewarded by the change in answerability: the length-normalized
+  log-likelihood of the gold answer under a frozen copy of the same model,
+  given the question and the new memory, minus the same given the old
+  one. Seven QA sets, Qwen2.5-3B and 7B, at most 20 turns. Average EM
+  45.41 against 43.44 at 3B and 48.89 against 47.86 at 7B (table figures;
+  the text quotes the baseline as 43.8 and 48.9). At 7B the multi-hop sets
+  do not move: HotpotQA 49.49 against 49.56, MuSiQue 24.49 against 24.41,
+  2Wiki 49.13 against 48.52. On 1,152 HotpotQA, 2Wiki and MuSiQue
+  questions the share of writes that raise answerability goes from 46.4%
+  to 51.4%, so about half the writes are still neutral or harmful after
+  training. No seeds, no intervals, and the corpus and passages per search
+  are not named. Their example of a bad write keeps The Eagle (2011) in
+  place of The Mountain Eagle (1926), a nearby entity substituted at write
+  time. For this work: the memory write is my keep step, and their failure
+  is the dropped cell (retrieved and not kept, 62 questions for the main
+  agent before any change, EM 0.048 on them). Their measure needs no
+  training and could be computed from my traces with the 7B model alone:
+  for each lookup, the gold likelihood given the question and the notebook
+  before and after its keep, which would count per lookup what the string
+  tests in From the traces count by place (the lookup at which the
+  notebook stops getting closer to the answer, and whether a wrong earlier
+  answer pasted in by #k or a keep that skipped the right sentence came
+  first). It reads the gold, so it is a diagnostic and never an arm.
+  Training the write directly against this signal leaves a 7B model level
+  on HotpotQA and MuSiQue, which lowers what a prompt change to the keep
+  step should be expected to buy. Cite beside 2612.25581 and 2612.28085 in
+  the paragraph on what the final read is given.
+
 ## 2026-12-21
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 341 distinct ids
