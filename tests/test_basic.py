@@ -1683,6 +1683,56 @@ def test_agent_hop_plans():
     assert {(r["qtype"], r["depth"]): r["n"] for r in by_depth}[("3hop1", "level")] == 1
 
 
+def test_agent_compare():
+    """agent_compare: the read that answered, and what a wrong compare reply wrote."""
+    from src.eval import agent_compare as C
+
+    reply = "Keith Bostic: born 1961\nJerry Glanville: born 1941\n1941 is earlier, so Jerry Glanville is older.\nAnswer: Jerry Glanville"
+    assert C.compare_parts(reply) == (["Keith Bostic: born 1961", "Jerry Glanville: born 1941"],
+                                      "1941 is earlier, so Jerry Glanville is older.")
+    assert C.compare_parts("no lines") == ([], "no lines")
+    assert C.compare_kind("Jerry Glanville", ["Keith Bostic"], reply) == ("other_side", False, True)
+    tie = "Xanthoceras: about 50 species\nEhretia: about 50 species\nBoth contain the same number.\n\nAnswer: Xanthoceras"
+    assert C.compare_kind("Xanthoceras", ["Ehretia"], tie) == ("other_side", True, False)
+    flip = "A: from Germany\nB: from Italy\nGermany and Italy are different countries.\nAnswer: no"
+    assert C.compare_kind("no", ["yes"], flip)[0] == "yesno_flip"
+    assert C.compare_kind("Bank of China Tower", ["yes"], flip)[0] == "other"
+    form = "Virginia Woolf: born 1882\nEmma Bull: born 1954\n1882 is earlier.\nAnswer: Virginia Woolf"
+    assert C.compare_kind("Virginia Woolf", ["Adeline Virginia Woolf"], form)[0] == "gold_form"
+    unwritten = "Selle v. Gibb: 7th Circuit\nReynolds v. Sims: decided in 1964\nSo.\nAnswer: Reynolds v. Sims"
+    assert C.compare_kind("Reynolds v. Sims", ["Hong Kong"], unwritten)[0] == "gold_unwritten"
+
+    def trace(stop, guards=(), raw=("x",), subs=()):
+        steps = [{"role": "subagent", "sub_answer": a} for a in subs]
+        return {"stop_reason": stop, "guards": list(guards), "raw_outputs": list(raw), "steps": steps,
+                "hops": [{"retrieved": ["T::0"]}], "notebook": ["T::0"]}
+    assert C.read_source(trace("subs=2+compare", [{"where": "final"}])) == "compare"
+    assert C.read_source(trace("subs=2", [{"where": "final"}])) == "guard"
+    assert C.read_source(trace("subs=1+replan", [{"where": "sub"}])) == "plain"
+    assert C.replanned(trace("subs=1+replan")) and not C.replanned(trace("subs=2+compare"))
+    assert C.compare_reply(trace("subs=2+compare", raw=("a", reply))) == reply
+    assert C.compare_reply(trace("subs=2", raw=("a", reply))) == ""
+
+    rows = {"q1": {"em": "0.0", "answer_pred": "no", "answer_gold": "yes", "qtype": "comparison"},
+            "q2": {"em": "1.0", "answer_pred": "Ehretia", "answer_gold": "Ehretia", "qtype": "comparison"},
+            "q3": {"em": "0.0", "answer_pred": "Lyon", "answer_gold": "Paris", "qtype": "bridge"}}
+    traces = {"q1": trace("subs=2+compare", raw=(flip,)), "q2": trace("subs=2+compare", raw=(tie,)),
+              "q3": trace("subs=1")}
+    row = C.compare_table("r", rows, traces)
+    assert (row["n"], row["right"], row["wrong"], row["yesno_flip"], row["yesno_flip_to_no"]) == (2, 1, 1, 1, 1)
+
+    # the read table: q3 read with the gold there and another answer, wrong in the control too
+    gold = {i: (["Paris"], {"T::0": "Paris and Lyon are cities."}) for i in rows}
+    titles = {i: {"T"} for i in rows}
+    questions = {i: "Which city?" for i in rows}
+    rows3 = {"q3": dict(rows["q3"], em="0.0"), "q4": dict(rows["q3"], answer_pred="Paris", em="1.0")}
+    traces3 = {"q3": trace("subs=1", subs=("Paris",)), "q4": trace("subs=1")}
+    t = C.reads_table(rows3, traces3, gold, titles, questions, control=(rows3, traces3))
+    total = [r for r in t if r["source"] == "all" and r["kind"] == "all"][0]
+    assert (total["n"], total["last_lookup_gold"], total["wrong_in_control"]) == (1, 1, 1)
+    assert [r for r in t if r["source"] == "plain" and r["kind"] == "same_sentence"][0]["n"] == 1
+
+
 if __name__ == "__main__":
     test_map_facts()
     test_build_record()
@@ -1729,4 +1779,5 @@ if __name__ == "__main__":
     test_agent_hop_misses()
     test_agent_hop_drops()
     test_agent_hop_plans()
+    test_agent_compare()
     print("all good")

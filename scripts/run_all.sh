@@ -597,6 +597,12 @@ if stage analyses cpu; then
   # the plan's #k graph against musique's gold graph, by question type, both N1 runs (17 Dec)
   $PY -m src.eval.agent_hop_plans --results "$RES" --data-file $MUSIQUE --out agent_hop_plans_musique_explore \
       --run ${KT}_musique_explore --base hybrid_ircot_guard_titles_unsup_musique_explore
+  # the read losses of the agent with B10 and B11 by the read that answered, and what the
+  # compare reads wrote where wrong, hotpot and 2wiki (the compare table reads qa.csv only) (22 Dec)
+  $PY -m src.eval.agent_compare --results "$RES" --out agent_compare_explore \
+      --run ${KT}_replan_compare$E --control $KT$E \
+      --compare-runs ${KT}_replan_compare$E hybrid_ircot_guard_titles_unsup_compare$E \
+      ${KT}_replan_compare_2wiki_explore hybrid_ircot_guard_titles_unsup_compare_2wiki_explore
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py

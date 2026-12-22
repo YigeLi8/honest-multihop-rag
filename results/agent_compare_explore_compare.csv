@@ -1,0 +1,5 @@
+run,n,right,em,comparison,wrong,yesno_flip,gold_form,other_side,gold_unwritten,other,other_side_tie,other_side_line_named,yesno_flip_to_no,facts_not_two
+orchestrator_guard_wide_unsup_keepans_thin_replan_compare_hotpot_explore,81,63,0.7778,73,18,1,6,8,3,0,1,3,0,1
+hybrid_ircot_guard_titles_unsup_compare_hotpot_explore,94,64,0.6809,80,30,2,11,11,5,1,1,6,2,6
+orchestrator_guard_wide_unsup_keepans_thin_replan_compare_2wiki_explore,218,192,0.8807,98,26,11,1,10,4,0,0,2,10,1
+hybrid_ircot_guard_titles_unsup_compare_2wiki_explore,216,178,0.8241,99,38,13,1,22,2,0,0,6,12,0

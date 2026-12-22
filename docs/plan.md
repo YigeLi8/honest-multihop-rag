@@ -4289,6 +4289,94 @@ can merge two hops and another split one); the 3hop2, 4hop2 and 4hop3 graphs
 are MuSiQue's; the subgroups are post hoc and their p uncorrected; and this
 is the exploration fold, so none of it is a confirmed difference.
 
+22 Dec, the read with the string there on the agent with B10 and B11
+(explore only). The newest hotpot losses table (`results/agent_dev6_hotpot_
+explore_losses.csv`) puts 152 of the 205 wrong answers of the agent with
+both kept changes in the read, 32 dropped and 20 never retrieved; every
+count of the read so far was of an agent before round 5 (17 Nov, 22 Nov, 11
+Dec). `python -m src.eval.agent_compare` (`test_agent_compare`; the call is
+in `scripts/run_all.sh`) sorts the 152 by the read that gave the answer
+(the compare read stood, the guard's second read, the plain read) and by
+`agent_reads`' class of the reply, and, for every run with B11, takes the
+compare reads that stood and sorts the wrong ones by what the reply wrote:
+a yes/no flip, the gold under another form, the gold written as one side
+and the other side taken, the gold nowhere in the reply. It writes
+`results/agent_compare_explore_{reads,compare}.csv`. The compare table reads
+the gold from the runs' qa.csv, so it needs no data file and covers
+2wiki_explore too; nothing else of 2wiki can be counted here. Gold read only
+to score.
+
+- The 152 were mostly lost before (`_reads.csv`): 142 are wrong with the
+  string read in the frozen agent's run on the same ids. By the read that
+  answered: plain 107, the guard's second read 29, the compare read 16. A
+  B10 lookup was added on 20, and the last lookup's answer was the gold on
+  24 (6 of them under the guard's second read).
+- What the reply was: the gold under another form on 74 (a span inside it
+  42, around it 23, the same words otherwise 9; "Virginia Woolf" for
+  Adeline Virginia Woolf, "3,677" for "3,677 seated", "Fairfax" for Fairfax
+  County), a gold paragraph's title 16, another span of a sentence holding
+  the gold 16, another sentence read 22, the other of two things the
+  question names 11 (10 comparisons), another retrieved title 4, the rest
+  9. So about half the read loss on this agent is EM's form and not a
+  wrong entity, as on 17 Nov (8 of 15 by hand then).
+- The compare reads (`_compare.csv`), stood / right / wrong, and the wrong
+  ones as flip / form / other side / unwritten / other:
+
+| run, explore           | stood | EM    | wrong | yes/no flip | gold form | other side | gold unwritten | other |
+|------------------------|-------|-------|-------|-------------|-----------|------------|----------------|-------|
+| agent, hotpot          | 81    | 0.778 | 18    | 1           | 6         | 8          | 3              | 0     |
+| ircot with B11, hotpot | 94    | 0.681 | 30    | 2           | 11        | 11         | 5              | 1     |
+| agent, 2wiki           | 218   | 0.881 | 26    | 11          | 1         | 10         | 4              | 0     |
+| ircot with B11, 2wiki  | 216   | 0.824 | 38    | 13          | 1         | 22         | 2              | 0     |
+
+- On 2wiki the largest group is a yes gold answered no: 10 of the agent's
+  11 flips and 12 of ircot's 13. Read by eye, all 11 of the agent's: 6 write
+  one nationality as a part or a hyphenated form of the other ("English and
+  British are not the same", French against French-American, Puerto Rico and
+  Hawaii against the United States) and answer no; 3 write two different
+  countries where the gold says the same; 1 is a gold no answered yes; 1
+  lists three directors on one side. The prompt asks for "the fact that
+  matters" and the read compares the strings it wrote.
+- Taking the other side, read by eye, the agent's 10 on 2wiki: an earlier
+  birth called younger 3 ("1916 is before 1925, so Richard Fleischer is
+  younger"), the right fact and the question's direction reversed 4, two
+  facts that do not compare (a death year against no year, a birth year
+  against a release year) 3. On hotpot its 8: the direction or the sum
+  wrong 5 ("62 is greater than 81"), a tie written and one side named 1,
+  and 2 where the question asks for a property (where, which year) and the
+  reply names the side that has it ("Bank of China Tower" for Hong Kong,
+  "Reynolds v. Sims" for 1964), an answer-type error the read's last line
+  makes.
+- The comparing line names the reply on 3 of the agent's 8 hotpot
+  other-side answers and 2 of its 10 on 2wiki, so mostly the reply is not
+  what its own comparing line says, or the line names neither side. Of the
+  "gold unwritten", 5 of the agent's 7 are the gold under another spelling
+  the string test misses ("712 Fifth Avenue", "Ibn Arabi", "Naturlich Die
+  Nelli", "Week- End with Father", "Toen't licht verdween").
+
+What this suggests for the next change, not decided here: the read loss of
+the agent as it stands is not where B10 and B11 acted (142 of 152 were lost
+the same way before them), and half of it is the gold under another form,
+which nothing should chase; what is left is the wrong span or a bridge title
+taken from a read that holds the gold, which earlier counts already found
+on hotpot and musique, in ircot about as often. Inside the compare read the
+remaining errors are few on hotpot (18 of 81) and, on 2wiki, two kinds a
+change could aim at: a yes/no comparison that treats a nationality and its
+part or hyphenated form as different (10 of 26), and a date compared in the
+wrong direction or turned into the wrong age (7 of 10 by eye). Both are
+about how the read compares what it wrote, not what it was given; a check
+that the reply is the side its comparing line names would act on at most
+the 13 other-side answers whose line does not name the reply. What the
+count cannot show: the classes are string tests after the answer
+normalization, so a gold spelled otherwise counts as unwritten and "gold
+form" also takes a reply that is only part of a longer gold; the compare
+table uses qa.csv's gold without aliases; "other side" means the gold is in
+a fact line, which also takes a property written beside a side (the two
+answer-type errors); the by-eye groups are one reading of 29; the 2wiki
+folds are development folds with no data file here, so its read losses
+outside the compare reads are not counted; and this is the exploration
+fold.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve
