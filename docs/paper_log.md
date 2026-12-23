@@ -3,6 +3,69 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-23
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 362 distinct ids
+without replacements, none already logged); every title screened, 27
+abstracts read, three bodies (HTML). Repeated errors in chat histories
+(2612.35787, synthetic key lookups; Qwen2.5-7B follows two or three
+agreeing wrong answers, and unlike the larger models follows them as
+statements too, but a lookup chain here does not repeat an answer), LLM-free
+entity walks with title anchors (2612.36692, Qwen2.5-7B reader on the
+three sets, +6.40 EM, but over pooled corpora of 6k-12k passages, not one
+question's pool; the title-link graph in the plan sits in the closed memory
+stages), MAG (2612.37124, a reranker given the hop's query and not only the
+question, the named-bridge result already logged from 2612.06892), a second
+relevant passage lowering a reader's odds (2612.36181, single-hop) and 22
+others read and left out.
+
+- 2026, Are We Done with Multi-Hop RAG? An Evidence-Ladder Audit of Five
+  QA Benchmarks (arXiv 2612.35738, ECIR 2027). The reader is held fixed
+  and only its five passages vary: none, dense top-5 (NV-Embed-v2),
+  HippoRAG 2, the strongest pipeline they could build (graph walk plus
+  LLM-written queries, then a listwise pick of five from 35) and gold
+  alone. The HippoRAG 2 cohorts of 1,000 questions over 6k-12k passage
+  corpora, Qwen3.6-27B and Phi-4 readers (4-bit, greedy), strict and
+  judge-verified F1, paired bootstrap, rules timestamped before the runs
+  and one predeclared prediction reported as failed. On HotpotQA the best
+  pipeline beats dense top-5 by 3.5 verified F1 [2.0, 5.0] (dense top-5
+  already holds 94.4% of gold passages); on MuSiQue and 2Wiki by 18.9 and
+  17.0. The split is by what the question leaves unnamed (gold passages
+  whose title is not in the question): on the 1,495 of 5,000 questions
+  that name all their evidence no set shows a gain, 2Wiki's comparison
+  questions none against +33.3 on its compositional ones. Recall is 12.3
+  points lower at middle hops than at either end of a chain [8.5, 16.3]
+  (called exploratory), and a
+  complete chain is retrieved about as often as the product of per-hop
+  recalls predicts (within 2.7 points). Of the best pipeline's strict-F1
+  loss, answer form and doubtful references take 17.6 to 36.7 points per
+  set against 0 to 7.6 for reader error (30 labelled cases a set,
+  descriptive); 26% to 37% of questions are
+  missed by every rung, gold included. Excluding questions whose
+  reference a judge rejected after seeing an answer drawn from one
+  pipeline's context shrank a gold gap from 9.6 to 3.1 F1; their audit
+  shows the judges only the question, references and gold passages.
+  For this work: the unnamed count is a model-free column I can add to
+  every per-question row from the pool titles, and it says where each
+  change should act. Re-planning and the DONE/NEXT step should gain
+  only where a hop is unnamed; the comparison read should gain on
+  questions that name both sides, where retrieval has nothing left to
+  give. A planner change that gains on fully named questions is acting
+  through the read, not the plan. The product test measures errors
+  carried down a chain, which I do not count yet: for the main agent, how
+  often a lookup and the #k lookup filled from it both hit, against the
+  product of their hop-aligned recalls, and the #k lookup's hit rate after
+  a miss on the one it fills from, counted from the traces with no model.
+  And the read place (gold string read, wrong answer) needs their split
+  before it is called a reading failure: some of it is answer form EM does
+  not credit, and any filter on doubtful references must be the
+  prediction-independent kind, never one that saw the agent's answers.
+  Their corpora are pooled, not per-question distractor pools, and their
+  readers are 14B and 27B, so the sizes do not carry over; the
+  stratification and the two audits do. Cite in the measurement study
+  beside the shortcut bucket, and in the agent write-up where gains are
+  broken down by question type.
+
 ## 2026-12-22
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 735 distinct ids
