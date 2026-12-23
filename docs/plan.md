@@ -4377,6 +4377,74 @@ folds are development folds with no data file here, so its read losses
 outside the compare reads are not counted; and this is the exploration
 fold.
 
+23 Dec, the dropped on the agent with B10 and B11 (explore only). After the
+read (22 Dec) the next place in `results/agent_dev6_hotpot_explore_
+losses.csv` is dropped, 32 of the 205 wrong (29 bridge, 3 comparison), and
+the last count of it was the round 4 agent's (24 Nov). `python -m src.eval.
+agent_drops --run <agent>_replan_compare_hotpot_explore --control <agent>_
+hotpot_explore --out agent_drops_dev6_hotpot_explore` (the call is in
+`scripts/run_all.sh`) writes 24 Nov's three tables for it and, with
+`--control`, two more (`replan_table`, `moves_table`, `test_agent_drops`):
+every question and the dropped ones by plan shape and by what the planner's
+follow-up did, and each question's outcome in the frozen agent's run
+against this one where either is dropped. An added lookup counts as an echo
+when it has no question word and holds an earlier answer, a word test. Gold
+read only to place.
+
+- The same questions as before (`_moves.csv`): 30 of the 32 were dropped in
+  the frozen agent's run too, 29 of them with the same reply; the follow-up
+  added no lookup to any of the 30. Of the frozen agent's 32, 2 are now
+  right (both one-lookup plans where a lookup was added, YouTube Rewind's
+  co-creator and the MIAL soprano's birthplace), and 2 are new, both
+  one-lookup plans run to three lookups (one was read before, one never
+  retrieved). So 24 Nov's tests come out nearly as they did (`_asked.csv`,
+  24 Nov in brackets): the deciding lookup is the last on 25 (27), asked
+  about something else on 23 (23), the answer's paragraph has the gold for
+  its title on 5 (5), kept only other paragraphs on 20 (19); first breaks
+  off path 9, no chain 15, intact 8, none of them the cap or a non-answer
+  pasted on (`first_break` reads the plan, so an added lookup is not in it).
+- By plan shape and follow-up (`_replan.csv`): 131 one-lookup plans, the
+  follow-up said DONE at once on 80 (EM 0.600, 4 dropped), named nothing new
+  on 4, and added lookups on 47 (EM 0.511, 2 dropped); 23 of the 47 went to
+  three lookups, and 15 of the 70 added lookups are echoes. Plans of two
+  lookups or more, which it never asks about, hold 26 of the 32: chains 14
+  of 175, parallel 12 of 194 (9 of the 102 parallel bridge plans).
+- Read by eye, all 32, in 24 Nov's groups: 13 plans that never ask the last
+  hop, 8 a wrong entity upstream pasted on, 7 the gold under another form or
+  not an answer, 4 the right lookup answered wrong from what it was shown,
+  as on 24 Nov with the two new ones in place of the two won. Where the 13
+  sit has moved: 7 are parallel bridge plans (the festival's month asked
+  before the festival, the town on the river never found, the empire that
+  succeeded the Sassanids asked in the wrong direction, "that building" and
+  "this island" without #k, and two lookups that restate the question), 1 a
+  chain that asks who Benvolio is, 3 lone lookups that restate the question
+  and got DONE (Randall Cunningham's high school, the Cocoa Krispies
+  sponsor, the Waterloo Vase's residence named where its owner is asked)
+  and 2 lone lookups with added ones that stopped at the cap: Kirton End
+  asked as a bare name, then its city, and the city's population is the
+  fourth lookup; the Jeep's third lookup the echo "1983 to 2001", answered
+  "yes".
+- Beside it, deciding nothing (shapes chosen by the model on different
+  questions, so not a comparison): EM on bridge questions by plan shape is
+  0.583 for one lookup (127), 0.529 parallel (102), 0.560 chain (175).
+
+What this suggests for the next change, not decided here: B10 left the
+dropped answers almost where they were (it won 2, made 2), and the planner
+failure 24 Nov found under them now sits mostly in parallel bridge plans,
+which the follow-up never sees by design: a parallel bridge plan asks its
+lookups side by side, so its last hop is asked before the entity it hangs
+on is known. A follow-up after a parallel bridge plan as well, with the
+same prompt, would aim at the 9 dropped and 8 never retrieved there: +0.034
+on this fold if all 17 were won, about +0.014 by the 7 read by eye as plan
+failures, before the keep step and the read take their share, with the 54
+right answers of those plans to lose. On the one-lookup side
+the residue is 3 DONEs after a lookup that restates the question and 2 runs
+cut by the cap of three, one of them spent on an echo: too few to aim at.
+What the count cannot show: the 30 carried-over questions are the ones 24
+Nov read, so this is not a fresh reading; the echo and the ASKED tests are
+word tests; the groups are one reading of 32; and the fold is the one B10
+and B11 were chosen on.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

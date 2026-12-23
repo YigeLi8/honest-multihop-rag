@@ -603,6 +603,10 @@ if stage analyses cpu; then
       --run ${KT}_replan_compare$E --control $KT$E \
       --compare-runs ${KT}_replan_compare$E hybrid_ircot_guard_titles_unsup_compare$E \
       ${KT}_replan_compare_2wiki_explore hybrid_ircot_guard_titles_unsup_compare_2wiki_explore
+  # the dropped of the agent with B10 and B11, with the planner's follow-up and the
+  # moves against the frozen agent on the same ids (23 Dec)
+  $PY -m src.eval.agent_drops --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
+      --out agent_drops_dev6_hotpot_explore
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py

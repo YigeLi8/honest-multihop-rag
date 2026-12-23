@@ -56,6 +56,26 @@ pipeline.keep_answer_sentence), kept (a sentence it kept), shown (a sentence
 its searches retrieved and it did not keep), nowhere (in none of them, or yes,
 no or empty).
 
+With --control RUN (the same questions run without pipeline.replan, B10),
+two tables more, read beside the ones above and not changing them:
+
+  results/<out>_replan.csv  every question and the dropped ones by plan shape
+                            and what the planner's follow-up did (REPLAN):
+                            EM, wrong by place, and for the dropped whether the
+                            deciding lookup was one it added and whether an
+                            added lookup only repeats an earlier answer
+  results/<out>_moves.csv   each question's outcome in the control against the
+                            run (right, or the place of the wrong answer),
+                            counted where either is dropped, with how many of
+                            them the follow-up touched
+
+REPLAN: planned (two lookups or more planned, never asked), off (one lookup
+and no follow-up step, a run without B10), done (DONE at once), refused (a
+reply that named no new lookup: one already asked, or unreadable), added (at
+least one lookup added). An added lookup is an echo when it has no question
+word and holds an earlier lookup's answer or is held by it ("David Spade"),
+a word test: it says the planner pasted a found name back, not what it meant.
+
 "names" is a word test and the title is gold-derived for the gold paragraphs
 (read here only to place): a lookup that names the entity by another form
 ("JFK") counts as not naming it, and a lookup whose words happen to cover a
@@ -69,11 +89,14 @@ from pathlib import Path
 
 from src.eval.agent_losses import PLACES, holds, load_gold, load_run, place_of, write
 from src.eval.agent_misses import names
-from src.eval.agent_traces import _REF, first_break, holders, load_titles, lookups, plan_shape, plan_step, title_of
+from src.eval.agent_traces import (_REF, _WH, first_break, holders, load_titles, lookups, plan_shape,
+                                   plan_step, title_of)
 from src.eval.answer_metrics import normalize
 
 ASKED = ("title_answer", "answer_para", "question_only", "other")
 KEPT = ("holder_para", "other", "nothing")
+REPLAN = ("planned", "off", "done", "refused", "added")
+OUTCOMES = ("right",) + PLACES
 FROM = ("added", "kept", "shown", "nowhere")
 
 _BACK = re.compile(
@@ -156,6 +179,85 @@ def holder_place(trace, k, seen, gold_titles):
     return bool(gold), first.rsplit("::", 1)[1] == "0", pos
 
 
+def follow_ups(trace):
+    return [s for s in trace.get("steps", []) if s.get("role") == "replanner"]
+
+
+def replan_kind(trace):
+    """One of REPLAN for a question's plan and the planner's follow-up."""
+    plan, subs, asks = plan_step(trace)["plan"], lookups(trace), follow_ups(trace)
+    if len(plan) >= 2:
+        return "planned"
+    if len(subs) > max(len(plan), 1):
+        return "added"
+    if not asks:
+        return "off"
+    return "done" if normalize(asks[0].get("reply", "")).startswith("done") else "refused"
+
+
+def added_lookups(trace):
+    """[(index, lookup as asked, earlier answers)] for the lookups the
+    follow-up added, after the planned ones."""
+    plan, subs = plan_step(trace)["plan"], lookups(trace)
+    n = max(len(plan), 1)
+    return [(k, subs[k]["sub_question"], [s["sub_answer"] for s in subs[:k]]) for k in range(n, len(subs))]
+
+
+def is_echo(lookup, answers):
+    """An added lookup that only repeats an earlier answer: no question word,
+    and it holds that answer or is held by it."""
+    if _WH.search(lookup):
+        return False
+    return any(normalize(a) and (holds(lookup, a) or holds(a, lookup)) for a in answers)
+
+
+def outcome(row, trace, gold):
+    """right, or the place of the wrong answer (one of OUTCOMES)."""
+    return "right" if float(row["em"]) else place_of(trace, *gold)
+
+
+def replan_table(rows, traces, gold):
+    """Every question and the dropped ones by plan shape and REPLAN."""
+    out = []
+    keys = [(plan_shape(plan_step(traces[i])["plan"]), replan_kind(traces[i])) for i in rows]
+    groups = sorted(set(keys)) + [("all", "all")]
+    for shape, kind in groups:
+        qs = [i for i, k in zip(rows, keys) if (shape, kind) == ("all", "all") or k == (shape, kind)]
+        place = {i: outcome(rows[i], traces[i], gold[i]) for i in qs}
+        drop = [i for i in qs if place[i] == "dropped"]
+        k_dec = [deciding(traces[i], holders(traces[i], *gold[i]))[0] for i in drop]
+        n_plan = [max(len(plan_step(traces[i])["plan"]), 1) for i in drop]
+        row = {"shape": shape, "replan": kind, "n": len(qs),
+               "em": round(sum(p == "right" for p in place.values()) / len(qs), 4)}
+        for p in PLACES:
+            row[f"wrong_{p}"] = sum(v == p for v in place.values())
+        row["added_lookups"] = sum(len(added_lookups(traces[i])) for i in qs)
+        row["added_echo"] = sum(is_echo(a, ans) for i in qs for _, a, ans in added_lookups(traces[i]))
+        row["dropped_deciding_added"] = sum(k is not None and k >= n for k, n in zip(k_dec, n_plan))
+        row["dropped_with_echo"] = sum(any(is_echo(a, ans) for _, a, ans in added_lookups(traces[i]))
+                                       for i in drop)
+        out.append(row)
+    return out
+
+
+def moves_table(rows, traces, base_rows, base_traces, gold):
+    """Control outcome against run outcome, where either is dropped."""
+    cells = {}
+    for i in rows:
+        a = outcome(base_rows[i], base_traces[i], gold[i])
+        b = outcome(rows[i], traces[i], gold[i])
+        if "dropped" not in (a, b):
+            continue
+        c = cells.setdefault((a, b), {"control": a, "run": b, "n": 0, "one_lookup_plan": 0, "added": 0,
+                                      "same_answer": 0})
+        c["n"] += 1
+        c["one_lookup_plan"] += len(plan_step(traces[i])["plan"]) <= 1
+        c["added"] += replan_kind(traces[i]) == "added"
+        c["same_answer"] += normalize(rows[i]["answer_pred"]) == normalize(base_rows[i]["answer_pred"])
+    order = {o: k for k, o in enumerate(OUTCOMES)}
+    return sorted(cells.values(), key=lambda r: (order[r["control"]], order[r["run"]]))
+
+
 def tables(rows, traces, gold, titles):
     ids = list(rows)
     dropped = [i for i in ids if not float(rows[i]["em"])
@@ -228,12 +330,19 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--data", nargs="+", default=["data/processed/hotpotqa_dev.jsonl"])
     ap.add_argument("--results", default="results")
+    ap.add_argument("--control", help="the same questions without the planner's follow-up")
     args = ap.parse_args(argv)
     rows, traces = load_run(args.results, args.run)
     gold = load_gold(args.data, rows)
     titles = load_titles(args.data, rows)
     out = Path(args.results) / args.out
-    for name, t in zip(("rows", "asked", "dangling"), tables(rows, traces, gold, titles)):
+    named = list(zip(("rows", "asked", "dangling"), tables(rows, traces, gold, titles)))
+    if args.control:
+        base_rows, base_traces = load_run(args.results, args.control)
+        assert set(base_rows) == set(rows), "the control must have the same questions"
+        named += [("replan", replan_table(rows, traces, gold)),
+                  ("moves", moves_table(rows, traces, base_rows, base_traces, gold))]
+    for name, t in named:
         write(f"{out}_{name}.csv", t)
         print(f"== {name}")
         w = csv.DictWriter(sys.stdout, fieldnames=list(t[0]))

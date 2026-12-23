@@ -1,0 +1,5 @@
+control,run,n,one_lookup_plan,added,same_answer
+in_context,dropped,1,1,1,0
+dropped,right,2,2,2,0
+dropped,dropped,30,4,0,29
+not_retrieved,dropped,1,1,1,1

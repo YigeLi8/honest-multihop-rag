@@ -2993,6 +2993,41 @@ def test_agent_drops():
     assert d[("parallel", 1)]["n"] == 1 and d[("parallel", 1)]["em"] == 1.0
     assert d[("all", 0)]["wrong_dropped"] == 2
 
+    # the planner's follow-up (B10): what it did, the lookups it added, echoes
+    def follow(t, replies):
+        return dict(t, steps=t["steps"] + [{"role": "replanner", "after": k, "reply": r,
+                                             "next": None if r.startswith("DONE") else r[6:]}
+                                            for k, r in enumerate(replies)])
+    one = trace([("Who directed Film X?", "Bob")], [["Ann::0", "Bob::1"]], [["Ann::0"]])
+    assert ad.replan_kind(one) == "off" and ad.replan_kind(follow(one, ["DONE"])) == "done"
+    assert ad.replan_kind(follow(one, ["NEXT: Who directed Film X?"])) == "refused"
+    assert ad.replan_kind(t) == "planned" and ad.replan_kind(follow(t, ["DONE"])) == "planned"
+    grown = follow(trace([("Who directed Film X?", "Bob"), ("Bob", "yes"), ("Where was Bob born?", "Paris")],
+                         [["Ann::0"], ["Bob::0"], ["Bob::1"]], [["Ann::0"], ["Bob::0"], []],
+                         plan=["Who directed Film X?"]), ["NEXT: Bob", "NEXT: Where was Bob born?"])
+    assert ad.replan_kind(grown) == "added"
+    assert ad.added_lookups(grown) == [(1, "Bob", ["Bob"]), (2, "Where was Bob born?", ["Bob", "yes"])]
+    assert ad.is_echo("Bob", ["Bob"]) and ad.is_echo("Bob Smith", ["Bob"])
+    assert not ad.is_echo("Where was Bob born?", ["Bob"]) and not ad.is_echo("Carl", ["Bob", ""])
+
+    # the follow-up tables: q1 dropped on a two-lookup plan in both runs, q4 dropped
+    # after lookups were added (read in the control), q3 right in both
+    rows4 = dict(rows, q4={"qtype": "bridge", "em": "0.0", "answer_pred": "yes"})
+    traces4 = {"q1": t, "q2": t2, "q3": t3, "q4": grown}
+    gold4 = {i: (["Paris"], texts) for i in rows4}
+    rt = {(r["shape"], r["replan"]): r for r in ad.replan_table(rows4, traces4, gold4)}
+    assert rt[("one", "added")]["n"] == 1 and rt[("one", "added")]["wrong_dropped"] == 1
+    assert rt[("one", "added")]["added_lookups"] == 2 and rt[("one", "added")]["added_echo"] == 1
+    assert rt[("one", "added")]["dropped_deciding_added"] == 1 and rt[("one", "added")]["dropped_with_echo"] == 1
+    assert rt[("all", "all")]["n"] == 4 and rt[("all", "all")]["em"] == 0.25
+    base4 = dict(rows4, q4=dict(rows4["q4"], answer_pred="Paris, France"))
+    btraces4 = dict(traces4, q4=dict(one, notebook=["Bob::1"]))
+    mv = {(r["control"], r["run"]): r for r in ad.moves_table(rows4, traces4, base4, btraces4, gold4)}
+    assert mv[("dropped", "dropped")]["n"] == 2 and mv[("dropped", "dropped")]["same_answer"] == 2
+    assert mv[("in_context", "dropped")] == {"control": "in_context", "run": "dropped", "n": 1,
+                                             "one_lookup_plan": 1, "added": 1, "same_answer": 0}
+    assert ("right", "right") not in mv
+
 
 def test_agent_plans():
     from src.eval import agent_plans as ap
