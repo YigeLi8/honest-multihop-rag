@@ -607,6 +607,10 @@ if stage analyses cpu; then
   # moves against the frozen agent on the same ids (23 Dec)
   $PY -m src.eval.agent_drops --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
       --out agent_drops_dev6_hotpot_explore
+  # the never retrieved of the agent with B10 and B11, what each lookup's later search
+  # asked, and the moves against the frozen agent on the same ids (24 Dec)
+  $PY -m src.eval.agent_never --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
+      --out agent_never_dev6_hotpot_explore
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py

@@ -957,6 +957,79 @@ def test_replan():
         assert [r[:2] for r in score_steps(ex, res)] == [("planner", "planner"), ("subagent", 0), ("subagent", 1)]
 
 
+def test_agent_never():
+    """agent_never: what a lookup's later search asked, and the never retrieved one by one."""
+    from src.eval import agent_never as N
+
+    # possessives and the words of the lookup do not count as new
+    assert N.new_names("Who was Assistant Secretary under Roger O. Egeberg?",
+                       "Who was Roger O. Egeberg's Assistant Secretary?") == set()
+    assert N.new_names("When was Ava DuVernay born?", "Ava DuVernay birth date") == set()
+    assert N.new_names("Who was the 40th President?", "Who was the 39th President?") == {"39th"}
+    texts = {"Kiss::0": "Kiss and Tell stars Shirley Temple.", "Temple::0": "Shirley Temple was an actress.",
+             "Temple::1": "She served as Chief of Protocol.", "Other::0": "Lyon is a city."}
+    lk, q = "What position was held by Shirley Temple?", "What position was held by the star of Kiss and Tell?"
+    one = [(lk, ["Temple::0"])]
+    assert N.second_kind(lk, q, one, texts) == "none"
+    assert N.second_kind(lk, q, one + [("positions held by Shirley Temple", [])], texts) == "restates"
+    assert N.second_kind(lk, q, one + [("Shirley Temple Kiss and Tell", [])], texts) == "question"
+    assert N.second_kind("Who starred in it?", q, [("Who starred in it?", ["Kiss::0"]),
+                                                   ("Shirley Temple roles", [])], texts) == "shown"
+    assert N.second_kind(lk, q, one + [("Shirley Temple Ghana ambassador", [])], texts) == "own"
+    assert N.new_title("Who starred in Kiss?", "Temple career", {"Kiss", "Temple", "Other"})
+    assert not N.new_title("Who starred in Kiss?", "Kiss cast", {"Kiss", "Temple", "Other"})
+
+    def trace(plan, subs, answers, replan=()):
+        steps = [{"role": "planner", "question": q, "plan": plan}]
+        hops = []
+        for k, (asked, searched) in enumerate(subs):
+            for query, shown in searched:
+                steps.append({"role": "subagent", "sub": k, "sub_question": asked, "query": query,
+                              "shown": shown, "kept": shown[:1]})
+                hops.append({"query": query, "retrieved": shown})
+            steps.append({"role": "subagent", "sub": k, "sub_question": asked, "planned": asked,
+                          "sub_answer": answers[k], "kept": searched[0][1][:1]})
+        steps += [{"role": "replanner", "reply": r} for r in replan]
+        return {"steps": steps, "hops": hops, "notebook": [s for _, sh in subs[0][1] for s in sh[:1]],
+                "stop_reason": f"subs={len(subs)}"}
+
+    # q1: the right paragraph found, its answer sentence not: never retrieved, para_partly
+    t1 = trace(["Who starred in Kiss and Tell?", "What position was held by #1?"],
+               [("Who starred in Kiss and Tell?", [("Who starred in Kiss and Tell?", ["Kiss::0"])]),
+                (lk, [(lk, ["Temple::0"]), ("Shirley Temple positions", ["Temple::0", "Other::0"])])],
+               ["Shirley Temple", "actress"])
+    # q2: right; q3: read (the string in the notebook)
+    t2 = trace(["x"], [("x", [("x", ["Temple::1"])])], ["Chief of Protocol"])
+    t3 = trace(["x"], [("x", [("x", ["Temple::1"]), ("x Lyon", ["Other::0"])])], ["Lyon"], ["DONE"])
+    rows = {"q1": {"em": "0.0", "qtype": "bridge", "answer_pred": "actress"},
+            "q2": {"em": "1.0", "qtype": "bridge", "answer_pred": "Chief of Protocol"},
+            "q3": {"em": "0.0", "qtype": "bridge", "answer_pred": "Lyon"}}
+    traces = {"q1": t1, "q2": t2, "q3": t3}
+    gold = {i: (["Chief of Protocol"], texts) for i in rows}
+    titles = {i: ["Kiss", "Temple"] for i in rows}
+    per = N.never_rows(rows, traces, gold, titles)
+    assert [r["id"] for r in per] == ["q1"]
+    r = per[0]
+    assert (r["shape"], r["replan"], r["miss"], r["named"]) == ("chain", "planned", "para_partly", "lookup")
+    assert (r["touched_by"], r["touched_second"], r["touched_second_names"]) == (2, "restates", 1)
+    assert r["neighbour_retrieved"] == 1 and r["seconds"] == "none | restates" and r["any_second_names"] == 1
+    assert "Chief" not in r["lookups_asked"] and r["lookups_asked"].endswith("Shirley Temple positions = actress")
+    s = {x["miss"]: x for x in N.summary(per)}
+    assert s["all"]["n"] == 1 and s["para_partly"]["touched_restates"] == 1 and "title" not in s
+    sec = {x["outcome"]: x for x in N.second_table(rows, traces, gold)}
+    assert sec["not_retrieved"]["lookups"] == 2 and sec["not_retrieved"]["later_search"] == 1
+    assert sec["right"]["none"] == 1 and sec["in_context"]["question"] == 0 and sec["in_context"]["own"] == 1
+    assert sec["all"]["lookups"] == 4 and sec["not_retrieved"]["new_title"] == 0
+
+    # moves: the control had q2 never retrieved; the run has it right
+    base = dict(traces, q2=trace(["x"], [("x", [("x", ["Other::0"])])], ["Lyon"]))
+    base_rows = dict(rows, q2={"em": "0.0", "qtype": "bridge", "answer_pred": "Lyon"})
+    mv = {(m["control"], m["run"]): m for m in N.moves_table(rows, traces, base_rows, base, gold)}
+    assert set(mv) == {("not_retrieved", "right"), ("not_retrieved", "not_retrieved")}
+    assert mv[("not_retrieved", "not_retrieved")]["same_answer"] == 1
+    assert mv[("not_retrieved", "right")]["one_lookup_plan"] == 1
+
+
 def test_score_row():
     from src.eval.run_qa import answer_type, score_row
     from src.types import Chunk, Example, HopTrace, PipelineResult, RetrievedChunk
@@ -1780,4 +1853,5 @@ if __name__ == "__main__":
     test_agent_hop_drops()
     test_agent_hop_plans()
     test_agent_compare()
+    test_agent_never()
     print("all good")

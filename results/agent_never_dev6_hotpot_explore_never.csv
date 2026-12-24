@@ -1,0 +1,5 @@
+miss,n,plan_one,plan_parallel,plan_chain,named_question,named_lookup,named_query,named_answer_only,named_never,touched,touched_none,touched_restates,touched_question,touched_shown,touched_own,touched_second_names,any_second_names,neighbour_retrieved,replan_added
+title,4,1,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+para_partly,14,3,5,6,3,1,2,1,7,14,0,3,1,5,5,5,6,12,1
+para_unseen,2,0,1,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+all,20,4,8,8,3,1,2,1,9,14,0,3,1,5,5,5,6,12,1

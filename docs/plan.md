@@ -4445,6 +4445,78 @@ Nov read, so this is not a fresh reading; the echo and the ASKED tests are
 word tests; the groups are one reading of 32; and the fold is the one B10
 and B11 were chosen on.
 
+24 Dec, the never retrieved on the agent with B10 and B11 (explore only).
+After the read (22 Dec) and the dropped (23 Dec) the next place in
+`results/agent_dev6_hotpot_explore_losses.csv` is never retrieved, 20 of
+the 205 wrong, all bridge; the last count of it was the round 4 agent's (28,
+20 Nov). `python -m src.eval.agent_never --run <agent>_replan_compare_
+hotpot_explore --control <agent>_hotpot_explore --out agent_never_dev6_
+hotpot_explore` (the call is in `scripts/run_all.sh`, `test_agent_never`)
+writes `results/agent_never_dev6_hotpot_explore_{second,never,rows,moves}.
+csv`: what each lookup's later search asked (SECOND, a word test on the
+capitalized and numeric words the query adds to the lookup as asked:
+nothing new, words of the question, words of a sentence its first search
+showed, words of its own), the 20 one by one with 20 Nov's MISS and NAMED
+and the lookup whose searches touched the answer paragraph, and the moves
+against the frozen agent. Gold read only to place.
+
+- The same questions as before (`_moves.csv`): all 20 were never retrieved
+  in the frozen agent's run too, 19 with the same reply. Of the frozen
+  agent's 28, B10 moved 8 (2 now right, 5 read, 1 dropped), every one a
+  one-lookup plan with a lookup added; it made none.
+- What they are (`_never.csv`): 4 a retrieved paragraph's title, 14 an
+  answer paragraph retrieved without its answer sentence, 2 a paragraph
+  never retrieved. On the 14 a lookup's searches touched the paragraph on
+  all 14, a sentence next to the answer sentence was retrieved on 12, and
+  the title was named nowhere on 7. Plans: 4 one lookup, 8 parallel, 8
+  chain.
+- What the second search asked (`_second.csv`). 870 of the 976 lookups
+  search twice. The later query adds no name to the lookup on 498 (0.57),
+  a name from what the first search showed on 309, one from the question on
+  20, one of its own on 43, and names a pool paragraph the lookup did not on
+  220. By the question's outcome it hardly moves: adds nothing on 0.60 of
+  the later searches of right answers (504), 0.56 of read (262), 0.39 of
+  dropped (61), 0.54 of never retrieved (41); a new title on 0.25, 0.23,
+  0.34 and 0.29. On the 14 partly retrieved the lookup that touched the
+  answer paragraph searched again on all 14 (3 adding nothing, 1 from the
+  question, 5 from what it was shown, 5 its own) and that search named the
+  answer paragraph on 5, which still brought back other sentences of it.
+- Read by eye, all 20 (one reading): the gold under another form or the
+  right thing at another granularity 5 (1969-1974, Sir Frank P. Lowy,
+  Donald John Trump Jr., Shusett, a town in Coahuila for Coahuila, Mexico);
+  the right entity found and its answer sentence, which does not name it, not
+  retrieved 4 ("She served as Chief of Protocol", "It was written by Max
+  Martin, ..."; two of the four replies are the wrong type, a character name
+  for a kind of dinosaur and a genre for a class of instrument); a wrong
+  entity upstream 6 (Alonzo Mourning for Muggsy Bogues, Tariq Khan for
+  Farooq Sheikh, a genre pasted into the animator's lookup, Lea Thompson
+  where Lucas Grabeel was already in the first answer); the last hop never
+  asked 3 (Hibbing's county and the founded company's city, both parallel
+  bridge plans, and Wytheville's population, a chain of three lookups that
+  ran out at the town); a missed title 2 (Compliance, after a lone lookup
+  that restates the question and DONE; "We'll Burn That Bridge", after a
+  first lookup answered "It was released in May 1993.").
+
+What this suggests for the next change, not decided here: B10 has taken
+what it was aimed at out of this place (8 of 28, none made) and the 20 left
+were all there before it. The second search is not where they differ: what
+it asks looks the same for right answers and never retrieved ones, and
+where it named the answer's paragraph the sentence that answers, which
+does not name its subject, still did not come back. That is 20 Nov's
+reading again: the residue that a change could reach is the answer sentence
+next to a retrieved one (12 of 14 by the count, 3 of the 4 read by eye as
+the right entity found), which sits in what a search returns, not in the
+agent's steps. For 23 Dec's follow-up after parallel bridge plans this
+lowers the bound: of the 8 never retrieved in parallel plans, 2 read as a
+missing last hop, not 8, so with the 7 dropped it aims at about 9 on this
+fold. What the count cannot show: SECOND is a word test on capitalized
+words, so a query that adds a lower-case attribute ("birth date") counts
+as adding nothing and a capitalized word read elsewhere counts as shown
+only when the first search showed it; "touched" is any sentence of the
+paragraph in what a lookup was shown; the 20 are among the 28 that 20 Nov
+counted, so this is not a fresh sample; the groups are one reading; and
+this is the fold B10 and B11 were chosen on.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve
