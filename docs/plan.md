@@ -5109,3 +5109,11 @@ this is the fold B10 and B11 were chosen on.
       gold recall 0.762 with titles against 0.655 without, so titles in
       the index. The committed table stays the Mac's and is credited by
       name, not observed.
+      24 Dec, the three trace commands added to `run_all.sh` since 20 Dec
+      (`agent_compare` 22 Dec, `agent_drops --control` 23 Dec, `agent_never`
+      24 Dec) were in the script and in no row of the manifest: no naming
+      rule, and not recorded. Run here exactly as `--dry-run` lists them,
+      all eleven of their tables come out byte-identical and are now
+      observed rows. Manifest (`--keep-observed`): 797 committed files, 359
+      rows observed (348 before), 507 by name, 45 written by no command, as
+      on 20 Dec; only rows were added.
