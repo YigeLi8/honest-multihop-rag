@@ -611,6 +611,12 @@ if stage analyses cpu; then
   # asked, and the moves against the frozen agent on the same ids (24 Dec)
   $PY -m src.eval.agent_never --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
       --out agent_never_dev6_hotpot_explore
+  # the plan of the agent with B10 and B11: shape by question type paired with the frozen
+  # agent on the same plans, and how its lookups ended (the cap, the follow-up) (25 Dec)
+  $PY -m src.eval.agent_plans --results "$RES" --run ${KT}_replan_compare$E --base $KT$E \
+      --out agent_plans_dev6_hotpot_explore
+  $PY -m src.eval.agent_ends --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
+      --out agent_ends_dev6_hotpot_explore
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py

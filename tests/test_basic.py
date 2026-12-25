@@ -1030,6 +1030,72 @@ def test_agent_never():
     assert mv[("not_retrieved", "right")]["one_lookup_plan"] == 1
 
 
+def test_agent_ends():
+    """agent_ends: how a question's lookups ended (the cap, the follow-up) against the outcome."""
+    from src.eval import agent_ends as E
+
+    q = "In what city was the director of Night Orchard born?"
+    texts = {"Film::0": "Night Orchard was directed by Ann Lee.", "Lee::0": "Ann Lee was born in Paris.",
+             "Lee::1": "She lives in Lyon."}
+
+    def trace(plan, subs, replies=(), reply=None, notebook=("Film::0", "Lee::0")):
+        steps = [{"role": "planner", "question": q, "plan": plan,
+                  "reply": reply if reply is not None else "\n".join(f"{k}. {p}" for k, p in enumerate(plan, 1))}]
+        for k, (asked, ans) in enumerate(subs):
+            steps.append({"role": "subagent", "sub": k, "sub_question": asked, "planned": asked,
+                          "sub_answer": ans, "kept": []})
+            if k < len(replies):
+                steps.append({"role": "replanner", "after": k, "reply": replies[k], "next": None})
+        return {"steps": steps, "hops": [{"retrieved": ["Film::0", "Lee::0", "Lee::1"]}],
+                "notebook": list(notebook), "stop_reason": f"subs={len(subs)}"}
+
+    who, born = ("Who directed Night Orchard?", "Ann Lee"), ("Where was Ann Lee born?", "Paris")
+    four = "1. a\n2. b\n3. c\n4. d"
+    t = {"cut": trace(["a", "b", "c"], [who, born, ("c", "x")], reply=four),
+         "planned": trace([who[0], "Where was #1 born?"], [who, born]),
+         "off": trace([q], [(q, "Paris")]),
+         "done": trace([q], [(q, "Paris")], ["DONE"]),
+         "refused": trace([q], [(q, "Lyon")], [f"NEXT: {q}"]),
+         "added_done": trace([who[0]], [who, born], [f"NEXT: {born[0]}", "DONE"]),
+         "added_refused": trace([who[0]], [who, ("Ann Lee", "not specified")], ["NEXT: Ann Lee", "NEXT: Ann Lee"]),
+         "added_cap": trace([who[0]], [who, born, ("Paris", "yes")], [f"NEXT: {born[0]}", "NEXT: Paris"])}
+    assert [E.end_of(t[k]) for k in E.ENDS] == list(E.ENDS)
+    # a plan that lists exactly the cap is not cut, and three lookups that stopped on DONE are not the cap's
+    assert E.end_of(trace(["a", "b", "c"], [who, born, ("c", "x")])) == "planned"
+    assert E.end_of(trace([who[0]], [who, born, ("c", "x")], ["NEXT: b", "NEXT: c", "DONE"])) == "added_done"
+
+    gold = (["Paris"], texts)
+    assert not E.plan_gold(t["added_cap"], gold[0]) and E.added_gold(t["added_cap"], gold[0])
+    assert E.plan_gold(trace(["Was Ann Lee born in Paris?"], [who]), gold[0])
+    assert not E.plan_gold(trace(["x"], [who]), ["yes"])
+    assert not E.gold_in("Paris is big", "Was she born in Paris?", ["Paris"])     # the question holds it
+
+    ids = list(E.ENDS)
+    rows = {k: {"qtype": "bridge", "em": "1.0" if k in ("planned", "done", "added_cap") else "0.0",
+                "answer_pred": "Paris" if k in ("planned", "done", "added_cap") else "Lyon"} for k in ids}
+    rows["cut"]["qtype"] = "comparison"
+    base_rows = {k: dict(r, em="1.0" if k in ("done", "refused") else "0.0") for k, r in rows.items()}
+    traces = {k: t[k] for k in ids}
+    # the notebook holds no gold for added_refused: the string was retrieved, so dropped
+    traces["added_refused"] = dict(t["added_refused"], notebook=["Lee::1"])
+    f = E.facts(rows, traces, {k: gold for k in ids}, base_rows, traces)
+    assert f["added_refused"]["run"] == "dropped" and f["refused"]["run"] == "in_context"
+    assert f["added_cap"]["added"] == 2 and f["added_cap"]["added_echo"] == 1
+    assert f["added_refused"]["last_non_answer"] and not f["added_done"]["last_non_answer"]
+    assert f["done"]["restate"] == "whole" and f["planned"]["restate"] == "part"
+    tab = {(r["qtype"], r["end"]): r for r in E.ends_table(f)}
+    a = tab[("all", "all")]
+    assert a["n"] == 8 and a["right"] == 3 and (a["won"], a["lost"]) == (2, 1)
+    assert tab[("bridge", "refused")]["lost"] == 1 and tab[("bridge", "added_cap")]["won"] == 1
+    assert tab[("comparison", "cut")]["n"] == 1 and ("comparison", "done") not in tab
+    assert a["with_echo"] == 2 and a["with_echo_right"] == 1 and a["added_gold"] == 1
+    assert a["wrong_dropped"] == 1 and a["final_last_right"] == 2    # added_cap answers an earlier lookup
+    cap = E.cap_rows(rows, traces, f)
+    assert [r["id"] for r in cap] == ["cut", "added_cap"]
+    assert cap[1]["follow_ups"] == "NEXT: Where was Ann Lee born? | NEXT: Paris"
+    assert cap[1]["lookups_asked"].startswith("Who directed Night Orchard? = Ann Lee | ")
+
+
 def test_score_row():
     from src.eval.run_qa import answer_type, score_row
     from src.types import Chunk, Example, HopTrace, PipelineResult, RetrievedChunk
@@ -1854,4 +1920,5 @@ if __name__ == "__main__":
     test_agent_hop_plans()
     test_agent_compare()
     test_agent_never()
+    test_agent_ends()
     print("all good")

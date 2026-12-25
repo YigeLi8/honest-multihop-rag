@@ -4517,6 +4517,92 @@ paragraph in what a lookup was shown; the 20 are among the 28 that 20 Nov
 counted, so this is not a fresh sample; the groups are one reading; and
 this is the fold B10 and B11 were chosen on.
 
+25 Dec, the plan on the agent with B10 and B11 (explore only). After the
+read, the dropped and the never retrieved (22 to 24 Dec) the plan item of
+Next is the one place of `results/agent_dev6_hotpot_explore_losses.csv`'s
+agent not yet counted: the cap of three cutting the last lookup off, and
+lookups that restate the question; the last count of the plan was the round
+4 agent's (25 Nov). Two calls, both in `scripts/run_all.sh`: `python -m
+src.eval.agent_plans --run <agent>_replan_compare_hotpot_explore --base
+<agent>_hotpot_explore --out agent_plans_dev6_hotpot_explore` (25 Nov's
+three tables, with the frozen agent as the base; the planner's first reply
+is the same in both runs on all 500, which the script checks), and `python
+-m src.eval.agent_ends` with the same pair (`test_agent_ends`), which sorts
+each question by how its lookups ended (END: the plan listed more than three
+and was cut, two or more planned and run, and for one-lookup plans the
+follow-up's DONE at once, nothing new at once, lookups added then DONE,
+added then nothing new, added up to the cap with no question after) and
+writes `results/agent_ends_dev6_hotpot_explore_{ends,cap}.csv`. Within a
+shape or an END the run and the frozen agent are paired on identical
+questions and plans; across them they are not a comparison. Gold read only
+to score and place.
+
+- By shape (`agent_plans_dev6_hotpot_explore_shape.csv`, frozen agent in
+  brackets, won / lost): bridge one lookup 127, EM 0.583 (0.567, 4 / 2);
+  parallel 102, 0.529 (0.510, 2 / 0); chain 175, 0.560 (0.554, 1 / 0);
+  comparison parallel 92, 0.728 (0.696, 6 / 3); comparison planned as one
+  lookup 4, 0.500 (0.750, 0 / 1). All 500: 0.590 (0.576), 13 / 6. Who gave
+  the bridge answer (`_source.csv`): the last lookup's answer on 208 (EM
+  0.678), an earlier one's on 76 (0.592), no lookup's on 118 (0.339), yes or
+  no 2; on 25 Nov 216, 53 and 131. The earlier ones grew where a lookup was
+  added: 22 one-lookup plans now end on an earlier lookup's answer after
+  another was asked (0.545).
+- By END (`_ends.csv`, frozen agent on the same ids in brackets, won /
+  lost): cut 8, 5 right (5, 0 / 0); planned 361, 0.593 (0.576, 9 / 3, all
+  from B11's read: 6 / 3 on comparisons, 3 / 0 on bridge questions worded
+  as one); DONE at once 80, 0.600 (0.600); nothing new at once 4, all right;
+  added then DONE 11, 6 right (6, 1 / 1); added then nothing new 13, 5
+  right (6, 1 / 2); added to the cap 23, 13 right (11, 2 / 0). The 23 Dec
+  counts come out the same way (80 / 4 / 47, 23 at three lookups, 70 added
+  lookups, 15 echoes).
+- The cap. Read by eye, all 31 that met it (`_cap.csv`): the cut lookup was
+  the last hop on 1 of the 8 cut plans (Wytheville's population, the
+  fourth of four, after a third lookup answered "not specified"; 24 Dec's
+  never retrieved), and the other 7 cut a check ("Has #2 served as Minister
+  for Defence?", "Was Frank McDonald the director of #3?") or a title list.
+  Of the 23 run to the cap, a fourth lookup was missing on 1 (Kirton End's
+  population, 23 Dec). So the cap cuts a needed hop on 2 of 500. What the
+  cap does hold is echoes: 8 of the 23 spent the third lookup on a bare
+  found name or a sentence ("Hlín = yes", "1983 to 2001 = yes"), and 2 of
+  those 8 are right against 11 of the other 15.
+- Echoes. The 15 questions with an echo added (8 at the cap, 7 ended by a
+  reply that named nothing new) are 4 right against 5 in the frozen agent;
+  the 32 with lookups added and no echo are 20 against 18. On 14 an added
+  lookup names a gold string the question does not hold, an earlier
+  lookup's answer pasted on: the follow-up asked past an answer it had.
+  10 of the 14 are right, as in the frozen agent.
+- Restating lookups. The follow-up said DONE at once on 80 lone lookups,
+  61 of them restating the question by the word test (36 right, 0.590)
+  and 19 not (12, 0.632), both as in the frozen agent since nothing was
+  added. Of the 47 where it added lookups, the last lookup restates on 6 (5
+  right).
+- What the plan already knows. The planner's first reply, written before
+  anything is read, holds a gold string that the question does not on 0
+  of the 467 questions with a span gold (`plan_gold`). On this agent a
+  lookup does not carry the answer into its own search (paper log, 25 Dec,
+  2612.40000).
+
+What this suggests for the next change, not decided here: the plan item's
+two named suspects are small on this agent. The cap cuts a needed hop on 2
+of 500, and a lone lookup that restates the question and is told DONE is
+no worse than the rest (0.590 against 0.632 on 19). What costs is the third
+slot spent on an echo: the planner's follow-up pastes a found name back as
+a lookup, the subagent answers "yes", and those questions go 4 right of 15,
+one fewer than without B10. A follow-up that turns down an echo (the word
+test already in `agent_drops.is_echo`) would act on 15 questions and could
+at most restore the frozen agent's 5, so it aims at a point or less on this
+fold; with 23 Dec's follow-up after parallel bridge plans (about 9) it is
+the same order, and both are within what one exploration run cannot
+resolve. The 9 / 3 of B11's read on planned questions is the largest move
+in these tables and was already counted (22 Dec). What the count cannot
+show: ENDs are chosen by the planner and the follow-up on different
+questions, so EM across them says nothing about what another end would
+have done; an echo is a word test and may be a symptom of a hard question
+rather than its cause; the by-eye reading of the 31 is one reading; the
+restate test is wording only; `plan_gold` is a string test after
+normalization, so a gold under another form in the plan is missed; and this
+is the fold B10 and B11 were chosen on.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve
