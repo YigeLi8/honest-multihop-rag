@@ -3,6 +3,84 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-25
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 321 distinct ids
+without replacements, none already logged); every title screened, 13
+abstracts read, one body (HTML). Left out: clarification timing under a
+fixed search budget (2612.41080, no model, ambiguous questions), a dual
+triplet index in the same search engine (2612.40121; no end-to-end gain on
+HotpotQA, where retrieval is near saturated, which N4's small expected
+effect already assumes), local models on an M4 Pro Mac (2612.39960, short
+tasks only), and 6 others.
+
+- 2026, A Good Hunch: Search Agents Write Part of the Answer Before They
+  See a Result (arXiv 2612.40000). 1,499 recorded sessions of four models
+  on 75 everyday questions with a live search tool. The first queries,
+  written before any result, hold a number from the gold answer in 34% to
+  61% of sessions (chance 5% to 10%); the search hands back 99% of those
+  and 92% of the numbers that are not in the gold, in all five forms the
+  results were shown in, and 90% of the gold numbers an agent brought
+  reach its answer. A number on over half the pages shown is gold 88% of
+  the time, on a quarter or fewer 51%. Numbers only, everyday questions,
+  live web. For this work: the main agent's plan is written before
+  anything is read, and its lookups carry whatever the planner already
+  believes into every search; a lookup that names the answer gets it
+  handed back and its sentence kept, and the read and dropped places then
+  credit retrieval with what the plan brought. That is the illusion cell's
+  question asked one step earlier, and it is countable from the committed
+  traces with no model: how often the planner's reply (and a B10
+  follow-up) already holds the gold string, EM there against elsewhere,
+  and for ircot the same test on its first query. Until that is counted,
+  "the lookup found it" in Stage 6b means the lookup's searches returned
+  it, not that the agent did not know it.
+
+- 2026, State in Plain Words: How Language Reshapes Work Across LLM Agent
+  Handoffs (arXiv 2612.40097). 360 tasks from six corpora; a stage writes
+  a natural-language handoff and the next acts on it. Unwarranted shifts
+  in a claim's status (a requirement to a suggestion, an open question to
+  a conclusion) in 16.8% of single-step handoffs, and with every queried
+  topic still recoverable, readers reverse 32.7% of the decisions they
+  make from the full record. With the handoff text fixed, a plan written
+  as a commitment is followed more often and accuracy barely moves. For
+  this work: a subagent's one-line answer is the handoff, and the next
+  lookup reads it through #k without the sentences behind it; the 23 Dec
+  count (a wrong entity upstream pasted on, 8 of 32 dropped; 6 of 20 never
+  retrieved on 24 Dec) is this effect measured as outcomes. It argues
+  against B1-style notes as the fix (the final read was given the lookups
+  and did not improve, round 1) and for counting, per pasted answer,
+  whether its own lookup kept a sentence that holds it: a pasted answer
+  with no kept sentence behind it is a status shift of the kind they
+  count, and the traces hold both sides.
+
+- 2026, Loop or Ask? Where Decision Models Should Spend Extra Compute
+  (arXiv 2612.40766). Released looped decision models on three synthetic
+  families with exact answers (priority rules, chains of links,
+  FrozenLake) and ALFWorld. More loops mostly improve reading single
+  facts; combining saturates. A decomposition that does the combining in
+  code and leaves the model only lookups solves the rule task; sub-questions
+  that themselves combine facts fail. Not retrieval and not multi-hop QA.
+  For this work: the same line as Stage 6b's restating lookups (a lone
+  lookup that asks the whole question, 79 of 131 one-lookup plans on 25
+  Nov), from the other side: a lookup that still combines two facts is
+  where a decomposition stops helping. It is a reason to read the restate
+  test against the outcome per follow-up kind, not a result about this
+  agent.
+
+- 2026, GeoTENET: When Plans Meet Evidence in Geospatial Agentic
+  Reasoning (arXiv 2612.39907). Planner, executor and a frozen reviewer
+  that reads the plan, the selected tool results and the final answer and
+  sends an error back either to re-execution (an action went wrong) or to
+  replanning (the workflow was wrong); trained roles on 14,538 paired
+  examples, review +7.10 points in their ablation. Geospatial tools, not
+  text retrieval. For this work: B10's follow-up is a replanner that
+  sees answers only and is asked only after one-lookup plans; their
+  reviewer sees results and the final answer and separates the two kinds
+  of error. The 23 Dec reading of the dropped (13 plans that never ask the
+  last hop against 8 wrong entities upstream) is that same split counted
+  by hand; it is prior art for a follow-up after any plan, which the plan
+  treats as open, not evidence that it would pay at 7B with no training.
+
 ## 2026-12-23
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 362 distinct ids
