@@ -5203,3 +5203,13 @@ is the fold B10 and B11 were chosen on.
       observed rows. Manifest (`--keep-observed`): 797 committed files, 359
       rows observed (348 before), 507 by name, 45 written by no command, as
       on 20 Dec; only rows were added.
+      26 Dec, the same for 25 Dec's two plan commands (`agent_plans --base`
+      on the agent with B10 and B11, and `agent_ends`), which were in the
+      script and in no row of the manifest, not even as written by no
+      command. Run here exactly as `--dry-run` lists them, all five tables
+      (`agent_plans_dev6_hotpot_explore_{shape,source,restate}.csv`,
+      `agent_ends_dev6_hotpot_explore_{ends,cap}.csv`) come out
+      byte-identical and are now observed rows. Manifest
+      (`--keep-observed`): 802 committed files, 364 rows observed (359
+      before), 507 by name, 45 written by no command; only rows were added.
+      `scripts/readme_draft.py` regenerates the draft byte-identical.
