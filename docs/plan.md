@@ -5275,3 +5275,11 @@ were chosen on.
       (`--keep-observed`): 802 committed files, 364 rows observed (359
       before), 507 by name, 45 written by no command; only rows were added.
       `scripts/readme_draft.py` regenerates the draft byte-identical.
+      27 Dec, the handoff command of the same day (`agent_handoffs` on the
+      agent with B10 and B11 against the frozen agent), run here exactly as
+      `--dry-run` lists it: its three tables (`agent_handoffs_dev6_hotpot_
+      explore_{rows,back,questions}.csv`) come out byte-identical to the
+      ones committed with it and are observed rows. Manifest
+      (`--keep-observed`): 805 committed files, 367 rows observed (364
+      before), 507 by name, 45 written by no command; only rows were added.
+      `scripts/readme_draft.py` regenerates the draft byte-identical.
