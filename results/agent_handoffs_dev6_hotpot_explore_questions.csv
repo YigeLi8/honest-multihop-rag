@@ -1,0 +1,13 @@
+run,split,n,em,em_other,won,lost,on_path_all
+run,backed,191,0.534,0.5288,4,3,128
+run,unbacked,20,0.6,0.55,1,0,7
+run,on_path,135,0.6074,0.5926,2,0,135
+run,off_path,76,0.4211,0.4211,3,3,0
+run,backed_off_path,63,0.381,0.3968,2,3,0
+run,all,211,0.5403,0.5308,5,3,135
+control,backed,158,0.5443,0.5506,0,1,113
+control,unbacked,17,0.6471,0.6471,0,0,7
+control,on_path,120,0.6167,0.625,0,1,120
+control,off_path,55,0.4182,0.4182,0,0,0
+control,backed_off_path,45,0.3556,0.3556,0,0,0
+control,all,175,0.5543,0.56,0,1,120

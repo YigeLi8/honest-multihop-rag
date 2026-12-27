@@ -1096,6 +1096,79 @@ def test_agent_ends():
     assert cap[1]["lookups_asked"].startswith("Who directed Night Orchard? = Ann Lee | ")
 
 
+def test_agent_handoffs():
+    """agent_handoffs: what each answer pasted into a later lookup had behind it."""
+    from src.eval import agent_handoffs as H
+
+    q = "In what city was the director of Night Orchard born?"
+    texts = {"Film::0": "Night Orchard was directed by Ann Lee.", "Lee::0": "Ann Lee was born in Paris.",
+             "Lee::1": "She lives in Lyon.", "Bo::0": "Bo Ray wrote Night Orchard."}
+
+    def trace(plan, subs, notebook=("Film::0", "Lee::0")):
+        steps = [{"role": "planner", "question": q, "plan": plan}]
+        for k, (planned, asked, ans, shown, kept, added) in enumerate(subs):
+            steps.append({"role": "subagent", "sub": k, "sub_question": asked, "query": asked,
+                          "shown": shown, "kept": kept})
+            steps.append({"role": "subagent", "sub": k, "sub_question": asked, "planned": planned,
+                          "sub_answer": ans, "kept": kept, "added": added})
+        return {"steps": steps, "hops": [{"retrieved": ["Film::0", "Lee::0", "Lee::1", "Bo::0"]}],
+                "notebook": list(notebook), "stop_reason": f"subs={len(subs)}"}
+
+    who, born = "Who directed Night Orchard?", "Where was #1 born?"
+    film, all4 = ["Film::0"], ["Film::0", "Bo::0", "Lee::0", "Lee::1"]
+    t = {"kept": trace([who, born], [(who, who, "Ann Lee", film, film, []),
+                                     (born, "Where was Ann Lee born?", "Paris", all4, ["Lee::0"], [])]),
+         "added": trace([who, born], [(who, who, "Ann Lee", film, [], film),
+                                      (born, "Where was Ann Lee born?", "Paris", all4, [], ["Lee::0"])]),
+         "shown": trace([who, born], [(who, who, "Ann Lee", film, [], []),
+                                      (born, "Where was Ann Lee born?", "Lyon", all4, [], [])]),
+         "nowhere": trace([who, born], [(who, who, "Annie Lee", film, film, []),
+                                        (born, "Where was Annie Lee born?", "Lyon", all4, [], [])]),
+         "non_answer": trace([who, born], [(who, who, "not specified", film, [], []),
+                                           (born, "Where was not specified born?", "Lyon", all4, [], [])]),
+         "off": trace([who, born], [(who, who, "Bo Ray", ["Bo::0"], ["Bo::0"], []),
+                                    (born, "Where was Bo Ray born?", "Lyon", all4, [], [])]),
+         # one lookup planned, two added by the follow-up: the second holds the first's answer,
+         # the third holds no earlier answer and is no handoff
+         "replan": trace([who], [(who, who, "Ann Lee", film, film, []),
+                                 ("", "Ann Lee birthplace", "Paris", all4, ["Lee::0"], []),
+                                 ("", "Where is it?", "France", all4, [], [])])}
+    assert [H.back_of(t[k], 0, texts) for k in ("kept", "added", "shown", "nowhere", "non_answer", "off")] \
+        == ["kept", "added", "shown", "nowhere", "non_answer", "kept"]
+    assert H.handoffs(t["kept"]) == [(0, 1, "ref")] and H.handoffs(t["replan"]) == [(0, 1, "added")]
+    assert H.handoffs(trace([who], [(who, who, "Ann Lee", film, film, [])])) == []
+    # #k as planned, not as asked; a reference to itself or a later lookup is no handoff
+    assert H.handoffs(trace(["a #2", "b #1 #2"], [("a #2", "a", "x", [], [], []),
+                                                 ("b #1 #2", "b x", "y", [], [], [])])) == [(0, 1, "ref")]
+
+    ids = list(t)
+    right = {"kept", "added", "nowhere", "replan"}
+    rows = {k: {"qtype": "bridge", "em": "1.0" if k in right else "0.0",
+                "answer_pred": "Paris" if k in right else "Lyon"} for k in ids}
+    gold = {k: (["Paris"], texts) for k in ids}
+    titles = {k: ["Night Orchard", "Ann Lee"] for k in ids}
+    hs = H.handoff_rows(rows, t, gold, titles)
+    by = {h["id"]: h for h in hs}
+    assert len(hs) == len(ids) and by["off"]["on_path"] == 0 and by["kept"]["on_path"] == 1
+    assert by["non_answer"]["on_path"] == 0 and by["shown"]["outcome"] == "in_context"
+    assert (by["replan"]["k"], by["replan"]["j"], by["replan"]["via"]) == (1, 2, "added")
+    assert by["kept"]["answer"] == "Ann Lee" and "Paris" not in by["kept"].values()
+
+    tab = {(r["run"], r["via"], r["back"]): r for r in H.back_table([("run", hs)])}
+    a = tab[("run", "all", "all")]
+    assert a["handoffs"] == 7 and a["questions"] == 7 and a["right"] == 4 and a["on_path"] == 5
+    assert tab[("run", "ref", "kept")]["handoffs"] == 2 and tab[("run", "ref", "kept")]["em"] == 0.5
+    assert tab[("run", "added", "kept")]["handoffs"] == 1 and ("run", "added", "shown") not in tab
+    assert tab[("run", "ref", "shown")]["wrong_in_context"] == 1
+
+    other = {k: k in ("kept", "shown") for k in ids}
+    qt = {r["split"]: r for r in H.questions_table([("run", hs, {k: k in right for k in ids}, other)])}
+    assert qt["backed"]["n"] == 4 and qt["unbacked"]["n"] == 3 and qt["all"]["n"] == 7
+    assert qt["off_path"]["n"] == 2 and qt["backed_off_path"]["n"] == 1
+    assert (qt["all"]["won"], qt["all"]["lost"]) == (3, 1) and qt["unbacked"]["em"] == round(1 / 3, 4)
+    assert qt["on_path"]["on_path_all"] == 5
+
+
 def test_score_row():
     from src.eval.run_qa import answer_type, score_row
     from src.types import Chunk, Example, HopTrace, PipelineResult, RetrievedChunk
@@ -1921,4 +1994,5 @@ if __name__ == "__main__":
     test_agent_compare()
     test_agent_never()
     test_agent_ends()
+    test_agent_handoffs()
     print("all good")

@@ -4603,6 +4603,68 @@ restate test is wording only; `plan_gold` is a string test after
 normalization, so a gold under another form in the plan is missed; and this
 is the fold B10 and B11 were chosen on.
 
+27 Dec, what stands behind each answer handed to a later lookup, on the
+agent with B10 and B11 (explore only). The four places of `results/agent_
+dev6_hotpot_explore_losses.csv` are counted (22 to 25 Dec) and no new run
+has landed, so this is the one trace count the paper log asked for and no
+day had made (25 Dec, 2612.40097: a claim whose status shifts at a
+handoff). A lookup's answer reaches the next lookup through #k as a few
+words, without the sentences behind it; the dropped and never-retrieved
+counts found a wrong entity pasted on behind 8 of 32 and 6 of 20, but only
+among wrong answers. `python -m src.eval.agent_handoffs --run <agent>_
+replan_compare_hotpot_explore --control <agent>_hotpot_explore --out
+agent_handoffs_dev6_hotpot_explore` (the call is in `scripts/run_all.sh`,
+`test_agent_handoffs`) takes every handoff, right answers included: a
+planned lookup naming #k (ref), or a lookup the follow-up added that holds an
+earlier answer (added). For each, what its own lookup had behind the answer
+(BACK: not an answer; the sentence B8 added holds it; a kept sentence holds
+it; only a sentence it was shown; none), whether the answer shares a word
+with a gold paragraph's title the question lacks (`on_path`, gold read only
+for this and the outcome), and the question's outcome. It writes
+`results/agent_handoffs_dev6_hotpot_explore_{rows,back,questions}.csv`.
+
+- The planned handoffs are the same in both runs: 187 in the 175 chain
+  plans (163 with one, 12 with two), every one with the same answer and
+  BACK in the frozen agent's run. B10 adds 51 more in 36 one-lookup plans.
+- What stood behind the 187 (`_back.csv`): a kept sentence 149, only the
+  sentence B8 added 21, no sentence shown 11, not an answer 6, only shown
+  0 (B8 adds a sentence for every answer a lookup was shown and did not
+  keep). 8 of the 187 hand on eight words or more, mostly a sentence. The
+  51 added: kept 44, B8's 4, shown 2, nowhere 1.
+- Backed or not (`_questions.csv`, questions with a handoff, frozen agent on
+  the same ids in brackets): every handoff backed 191, EM 0.534 (0.529);
+  some not 20, 0.600 (0.550). So an answer handed on with nothing kept
+  behind it is rare on this agent and no worse than the rest.
+- On the gold path or not: every handed-on answer on path 135, EM 0.607
+  (0.593); some off path 76, 0.421 (0.421); of these, every handoff backed
+  63, 0.381 (0.397). Of the 50 planned handoffs that are backed and off
+  path, 30 are in wrong answers (16 read, 8 dropped, 6 never retrieved).
+  The test misses some, read from the rows: an acronym ("IBF" for the
+  International Boxing Federation), another inflection ("cranberries"), a
+  bridge entity whose paragraph is not gold ("George Harrison" between two
+  song paragraphs), a name the question already holds ("Kris Marshall");
+  and some are a wrong entity with a sentence for it: Alonzo Mourning for
+  Muggsy Bogues (24 Dec), "Australia" for who presented the Australian
+  bid. How many of each was not counted.
+
+What this suggests for the next change, not decided here: the handoff fails
+on this agent not by losing its support but by carrying the wrong thing with
+support. A check at the handoff that the answer is held by a kept sentence
+would act on 20 questions, which are not the worse ones, and B8 already
+backs the 21 that would otherwise be shown only; what separates outcomes is
+whether the handed-on answer is the entity the next hop needs (0.607 against
+0.421), and there the lookup kept a sentence that holds its answer on 63 of
+the 76. A change aimed there would have to judge the answer against the
+lookup (its type, the entity asked about), not its support. What the count
+cannot show: `on_path` is a word test on gold titles, so it misses acronyms
+and inflections and passes a wrong entity that shares a word; "backed" means
+a kept sentence holds the string, not that it answers the lookup; the splits
+are chosen by the lookups on different questions, so EM across them is no
+comparison and an off-path answer may mark a hard question rather than cause
+the loss; the 63 are not split by hand into the test's misses and wrong
+entities, so 0.381 is a mix of both; and this is the fold B10 and B11
+were chosen on.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

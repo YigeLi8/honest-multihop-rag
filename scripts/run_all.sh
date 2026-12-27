@@ -617,6 +617,10 @@ if stage analyses cpu; then
       --out agent_plans_dev6_hotpot_explore
   $PY -m src.eval.agent_ends --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
       --out agent_ends_dev6_hotpot_explore
+  # what each answer the agent with B10 and B11 pasted into a later lookup had behind it
+  # (kept, added by B8, only shown, nowhere), beside the frozen agent on the same plans (27 Dec)
+  $PY -m src.eval.agent_handoffs --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
+      --out agent_handoffs_dev6_hotpot_explore
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py
