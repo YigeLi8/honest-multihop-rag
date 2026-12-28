@@ -5283,3 +5283,23 @@ were chosen on.
       (`--keep-observed`): 805 committed files, 367 rows observed (364
       before), 507 by name, 45 written by no command; only rows were added.
       `scripts/readme_draft.py` regenerates the draft byte-identical.
+      28 Dec, the readme draft gets the agent as it stands on hotpot. Its
+      development tables stopped at round 4, while the agent section's
+      later counts are all on the agent with B10 and B11. "How it was
+      chosen" now carries rounds 5 and 6 pooled over explore and train_hard,
+      read by `scripts/readme_draft.py` from `agent_dev6_hotpot_pooled_
+      paired.csv` and `ircot_dev6_hotpot_pooled_paired.csv` (60 files read,
+      56 before): B11 alone over the round 4 agent +0.010 [+0.001, +0.020]
+      (7 / 17, p 0.064), B10 and B11 +0.017 [+0.005, +0.029] (10 / 27, p
+      0.008, 7.8 -> 8.5 calls); ircot with B11 against without -0.006
+      [-0.016, +0.004]; the agent with B10 and B11 against ircot G+titles+B6
+      +0.046 [+0.019, +0.073] and against ircot with B11 +0.052 [+0.024,
+      +0.080]. The losses table gets the agent with B10 and B11 beside round
+      4 on both folds (`agent_dev6_hotpot_{explore,train_hard}_losses.csv`:
+      205 and 222 wrong, never retrieved 28 -> 20 and 28 -> 23). The prose
+      says these are on the folds both changes were chosen on and that the
+      agent with B10 and B11 has no confirmation run; checks stop the
+      script if B11 moves ircot off level, if B10 and B11 stop clearing
+      zero over round 4 or reach three points, or if the agent stops
+      clearing zero against either ircot (`test_readme_draft`). The rest of
+      the draft regenerates byte-identical; README.md is untouched.

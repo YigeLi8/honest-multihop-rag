@@ -1471,6 +1471,23 @@ def test_readme_draft():
         pass
     assert m.table(["a", "b"], [[1, 2]]).splitlines() == ["| a | b |", "|---|---|", "| 1 | 2 |"]
     assert (m.sd("0.0291"), m.ci("-0.0001", "0.056"), m.pv("0.0")) == ("+0.029", "[-0.000, +0.056]", "< 1e-4")
+    # rounds 5 and 6 on hotpot: one row per pooled pair, and B11 moving
+    # ircot off level stops the script
+    with tempfile.TemporaryDirectory() as d:
+        both = lambda run: f"{run}_explore+{run}_train_hard"  # noqa: E731
+        head = "base,arm,n,em_base,em_arm,d_em,d_em_lo,d_em_hi,lost,won,p,gen_calls_base,gen_calls_arm\n"
+        row = lambda b, a, lo, hi: f"{both(b)},{both(a)},1000,0.5,0.52,0.02,{lo},{hi},5,25,0.01,3,8\n"  # noqa: E731
+        (Path(d) / "agent_dev6_hotpot_pooled_paired.csv").write_text(
+            head + row(m.A4, m.A5, 0.001, 0.02) + row(m.A4, m.A6, 0.005, 0.03))
+        for ircot_lo in (-0.01, 0.002):
+            (Path(d) / "ircot_dev6_hotpot_pooled_paired.csv").write_text(
+                head + row(m.IT_, m.ITC, ircot_lo, 0.01) + row(m.IT_, m.A6, 0.02, 0.07)
+                + row(m.ITC, m.A6, 0.02, 0.08))
+            try:
+                rows = m.dev6_rows(m.Results(d))
+                assert ircot_lo < 0 and len(rows) == 5 and rows[1][4] == "+0.020 [+0.005, +0.030]"
+            except SystemExit:
+                assert ircot_lo > 0
     # the confirmation's runs are pooled over both folds by id, and an id
     # in both folds stops the script
     with tempfile.TemporaryDirectory() as d:

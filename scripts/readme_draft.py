@@ -304,18 +304,49 @@ def agent_tables(R):
                      f"{f3(rr['em_base'])} -> {f3(rr['em_arm'])}", f"{sd(rr['d_em'])} {ci(rr['d_em_lo'], rr['d_em_hi'])}",
                      f"{rr['lost']} / {rr['won']}", pv(rr["p"]),
                      f"{float(rr['gen_calls_base']):.1f} -> {float(rr['gen_calls_arm']):.1f}", f"`{name}`"])
+    rows += dev6_rows(R)
     paired = table(["comparison", "folds", "n", "EM", "diff [95% CI]", "lost / won", "p", "calls", "file"], rows)
     lrows = []
     for fold in ("explore", "train_hard"):
-        name = f"agent_dev4_both_hotpot_{fold}_losses.csv"
-        r = R.row(name, run=f"orchestrator_guard_wide_unsup_keepans_thin_hotpot_{fold}")
-        parts = [int(r[c]) for c in ("in_context", "dropped", "not_retrieved", "yesno_gold")]
-        check(sum(parts) == int(r["wrong"]), f"{name}: the places add up to the wrong answers")
-        lrows.append([fold, r["n"], f3(r["em"]), r["wrong"], *parts, f"{float(r['gen_calls']):.1f}",
-                      f"`{name}`"])
-    losses = table(["fold", "n", "EM", "wrong", "string read", "retrieved, not kept", "never retrieved",
+        for agent, name, run in (
+                ("round 4", f"agent_dev4_both_hotpot_{fold}_losses.csv", f"{A4}_{fold}"),
+                ("with B10 and B11", f"agent_dev6_hotpot_{fold}_losses.csv", f"{A6}_{fold}")):
+            r = R.row(name, run=run)
+            parts = [int(r[c]) for c in ("in_context", "dropped", "not_retrieved", "yesno_gold")]
+            check(sum(parts) == int(r["wrong"]), f"{name}: the places add up to the wrong answers")
+            lrows.append([agent, fold, r["n"], f3(r["em"]), r["wrong"], *parts, f"{float(r['gen_calls']):.1f}",
+                          f"`{name}`"])
+    losses = table(["agent", "fold", "n", "EM", "wrong", "string read", "retrieved, not kept", "never retrieved",
                     "yes/no gold", "calls", "file"], lrows)
     return paired, losses
+
+
+def dev6_rows(R):
+    """Rounds 5 and 6 on hotpot (B11 alone, then B10 with B11), pooled over
+    explore and train_hard, against the round 4 agent and against ircot with
+    and without B11; each pair as its file has it."""
+    both = lambda run: f"{run}_explore+{run}_train_hard"  # noqa: E731
+    rows = []
+    name = "agent_dev6_hotpot_pooled_paired.csv"
+    for what, arm in (("agent with B11 vs round 4 agent", A5), ("agent with B10 and B11 vs round 4 agent", A6)):
+        r = R.row(name, base=both(A4), arm=both(arm))
+        rows.append((what, r, name))
+    name = "ircot_dev6_hotpot_pooled_paired.csv"
+    for what, base, arm in (("ircot with B11 vs ircot G+titles+B6", IT_, ITC),
+                            ("agent with B10 and B11 vs ircot G+titles+B6", IT_, A6),
+                            ("agent with B10 and B11 vs ircot with B11", ITC, A6)):
+        r = R.row(name, base=both(base), arm=both(arm))
+        rows.append((what, r, name))
+    d = {what: r for what, r, _ in rows}
+    r = d["ircot with B11 vs ircot G+titles+B6"]
+    check(float(r["d_em_lo"]) <= 0 <= float(r["d_em_hi"]), "hotpot: B11 leaves ircot level")
+    r = d["agent with B10 and B11 vs round 4 agent"]
+    check(0 < float(r["d_em_lo"]) and float(r["d_em"]) < 0.03, "hotpot: B10 and B11 add under three points")
+    for what in ("agent with B10 and B11 vs ircot G+titles+B6", "agent with B10 and B11 vs ircot with B11"):
+        check(float(d[what]["d_em_lo"]) > 0, f"hotpot: {what} clears zero")
+    return [[what, "explore + train_hard", r["n"], f"{f3(r['em_base'])} -> {f3(r['em_arm'])}",
+             f"{sd(r['d_em'])} {ci(r['d_em_lo'], r['d_em_hi'])}", f"{r['lost']} / {r['won']}", pv(r["p"]),
+             calls(r), f"`{name}`"] for what, r, name in rows]
 
 
 # The runs of preregistration 3, by its names.
@@ -326,6 +357,11 @@ IB6 = "hybrid_ircot_guard_unsup_hotpot"
 IG = "hybrid_ircot_guard_hotpot"
 I = "hybrid_ircot_hotpot"
 CONFIRM_FOLDS = ("confirm", "confirm2")
+# Rounds 5 and 6 (exploration only): B11 alone, B10 with B11, ircot with B11.
+A5 = "orchestrator_guard_wide_unsup_keepans_thin_compare_hotpot"
+A6 = "orchestrator_guard_wide_unsup_keepans_thin_replan_compare_hotpot"
+IT_ = "hybrid_ircot_guard_titles_unsup_hotpot"
+ITC = "hybrid_ircot_guard_titles_unsup_compare_hotpot"
 
 
 def pooled(run):
@@ -955,6 +991,12 @@ dev, and train_hard; every number here was chosen on the folds it is
 measured on, so these are not results):
 
 {agent_paired}
+
+The last five rows are rounds 5 and 6 (B10 and B11, described below), the
+agent as it stands: a point or two over the round 4 agent on the folds both
+changes were chosen on, and ahead of ircot with or without B11, which leaves
+ircot itself level on hotpot. The agent with B10 and B11 has no confirmation
+run; preregistration 4 tested the round 4 agent.
 
 {agent_losses}
 
