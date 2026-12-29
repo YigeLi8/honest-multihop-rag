@@ -3,6 +3,88 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-29
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 631 distinct ids
+without replacements, none already logged); every title screened, 13
+abstracts read, two bodies (HTML). Left out: a capability-modular agent for
+multi-document analytical QA (2612.44313, relative gains over its own
+baselines, no matched control), agentic against vanilla RAG on Turkish tax
+rulings (2612.42876, abstention, not multi-hop), what a retry should be
+shown (2612.44839; B2's second read is shown neither the first reply nor
+any reasoning, which is what it recommends), where a search agent should
+search next (2612.42089, trained), and 9 others.
+
+- 2026, Don't Summarize, Tether: Breaking Epistemic Decoupling in
+  Long-Horizon Search Agents (arXiv 2612.44278). Reading trajectories of
+  existing search agents, the authors find answers right without their
+  supporting evidence and the right documents retrieved with a wrong
+  answer, and name it epistemic decoupling. Two causes: summaries that
+  drop qualifiers and bridge entities when passages are evicted (evidence
+  evaporation), and judgments about a rejected candidate carried into the
+  next one (hypothesis contamination). The fix keeps pointers to verbatim
+  spans and resets verification state on a candidate switch; +20.35
+  support F1 on MuSiQue-Ans and +32.99 accuracy on BrowseComp-Plus over
+  the strongest baseline on one backbone. The decoupled cell is named and
+  shown by example, not counted, and the comparisons are against
+  baselines without matched budgets. For this work: the first half is the
+  illusion cell of Part A under another name, and it should be cited
+  beside it; Part A measures how large the cell is and what it is made of,
+  which this paper does not. For Stage 6b: the main agent's notebook
+  already keeps verbatim sentences rather than summaries, so evaporation
+  in its sense is the dropped place (retrieved, not kept), and
+  contamination is what the 27 Dec handoff count saw as a wrong entity
+  handed on with a kept sentence behind it (63 of the 76 off-path
+  handoffs). Their reset is on a candidate switch inside one context; the
+  agent's subagents start fresh, so what crosses is only the #k answer.
+
+- 2026, Noted, Not Checked: A Colleague's Answer Can End an LLM Agent's
+  Search for Evidence (arXiv 2612.43858). When a colleague's note already
+  states a result and the data sit behind a request, a false note cuts
+  checking from 97% to 27% of runs (51% without permission to quote
+  archived results), across seven models; runs that skip the data repeat
+  the error almost always, runs that check rarely do (15 of 603). It is the
+  result in the note that stops the search, not its framing; more
+  reasoning effort helps some models only. Data analysis, not QA. For this
+  work: a lookup that names #k is a subagent handed a colleague's answer,
+  and the paper predicts it is searched about rather than questioned. That
+  matches the traces (a wrong first answer is followed, not revisited) and
+  argues that a handoff check would have to be a separate step that looks
+  at the earlier lookup's evidence, not a line in the next lookup's
+  prompt. It is also a caution for B10's follow-up, which reads the
+  lookups' answers and decides DONE: the same note effect would make it
+  stop on a wrong answer as readily as on a right one.
+
+- 2026, Auditing RAG and Agent-Memory Evaluations with Measured Error
+  Rates (arXiv 2612.43880). An audit with three tests run on a team's own
+  questions: accuracy without documents, a panel of judges against the
+  answer key, and the system against flat retrieval at equal tokens, each
+  with its error rate measured on planted differences (with 200 questions
+  a 10-point gain found in 97% to 100% of replicates). On Mem0 over 400
+  LoCoMo questions, memory leads flat retrieval by 14 to 16 points at
+  equal evidence tokens and trails it by 6 to 7 once flat retrieval also
+  gets the tokens the memory spent being built. For this work: the closed
+  book row and the paired tests already cover the first two; the third is
+  the one this repo reports only as calls per question (main agent 7.2
+  against 2.8 for ircot). A README sentence on the agent's margin should
+  say it is not at equal cost, and ircot at a larger budget (more hops or
+  sentences) is the equal-cost control a reviewer will ask for. It also
+  backs reporting the memory gates as closed: a memory gain that vanishes
+  at equal tokens is the same shape of result.
+
+- 2026, Past Success Can Make Language Agents Overlook Relevant Memories
+  (arXiv 2612.44139). On MultiWOZ, agents choose which of four past
+  requests apply to a new one; relabelling an irrelevant request from
+  failure to success, while it is still rejected, makes two model families
+  drop an unchanged relevant request ten times as often as they add one,
+  and moving a success label halves valid recommendations (72 to 36 of
+  78). Showing outcomes only after selection restores 33 of 36. For this
+  work: another negative result on outcome-labelled experience, for the
+  related work of the memory study's five closed gates; the memories here
+  carried outcomes into retrieval decisions, and this is a mechanism by
+  which a label hurts even when the labelled item is rightly rejected.
+  Nothing to run.
+
 ## 2026-12-25
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 321 distinct ids
