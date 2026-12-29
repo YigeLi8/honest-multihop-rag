@@ -1,0 +1,239 @@
+id,qtype,shape,k,j,via,back,long,on_path,outcome,lookup,answer,expected,form,check
+5a8c7595554299585d9e36b6,bridge,chain,1,2,ref,added,0,1,not_retrieved,Who portrayed Corliss Archer in the film Kiss and Tell?,Shirley Temple,person,words,pass
+5a8e3ea95542995a26add48d,bridge,chain,1,2,ref,kept,0,1,in_context,"Who directed the romantic comedy ""Big Stone Gap""?",Adriana Trigiani,person,words,pass
+5abd94525542992ac4f382d2,bridge,chain,1,2,ref,kept,0,1,right,"Who is the South Korean boy group that debuted with the album ""2014 S/S""?",WINNER,person,words,pass
+5a85b2d95542997b5ce40028,bridge,chain,1,2,ref,kept,0,1,right,Who was known by the stage name Aladin?,Eenasul Fateh,person,words,pass
+5a87ab905542996e4f3088c1,bridge,chain,1,2,ref,kept,0,1,in_context,What is the name of the arena where the Lewiston Maineiacs played their home games?,Androscoggin Bank Colisée,place,words,pass
+5a7166395542994082a3e814,bridge,chain,1,2,ref,kept,0,0,in_context,"What is the name of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",University of Kansas,person,words,pass
+5a877e5d5542993e715abf7d,bridge,chain,1,2,ref,added,0,0,in_context,"Who wrote the screen for the film ""Evolution""?",Nick Vallelonga,person,words,pass
+5ab3b0bf5542992ade7c6e39,bridge,chain,1,2,ref,kept,0,1,right,What movie did Arnold Schwarzenegger star in as a former New York Police detective?,End of Days,other,words,pass
+5ab6d09255429954757d337d,bridge,chain,1,2,ref,kept,0,1,in_context,Who recruited David Beckham?,Sir Alexander Chapman Ferguson,person,words,pass
+5ab3e45655429976abd1bcd4,bridge,chain,1,2,ref,kept,0,1,right,What conference does the Vermont Catamounts men's soccer team currently compete in?,America East Conference,other,words,pass
+5ae0d4c9554299603e418468,bridge,chain,1,2,ref,non_answer,1,0,not_retrieved,Who was Assistant Secretary for Health and Scientific Affairs under Roger O. Egeberg?,"Assistant Secretary for Health and Scientific Affairs in the Department of Health, Education, and Welfare under Roger O. Egeberg is not specified in the given context. The context mentions Roger Olaf Egeberg's roles but does not specify who held the Assistant Secretary for Health and Scientific Affairs role under him.",person,words,pass
+5ae6050f55429929b0807a5e,bridge,chain,1,2,ref,kept,0,0,right,"Who sang the song ""A Rather Blustery Day""?",Winnie the Pooh,person,words,pass
+5adddccd5542997dc7907069,bridge,one,1,2,added,kept,0,1,right,What program was the Apple Remote originally designed to interact with?,Front Row,other,words,pass
+5adddccd5542997dc7907069,bridge,one,2,3,added,kept,0,0,right,What other device can control Front Row?,universal remote,other,words,pass
+5a722b8655429971e9dc9329,bridge,chain,1,2,ref,kept,0,1,in_context,"Who was the writer of the song ""These Boots Are Made for Walkin'""?",Lee Hazlewood,person,words,pass
+5ae0361155429925eb1afc2c,bridge,one,1,2,added,kept,0,1,in_context,Who was the French ace pilot and adventurer that flew L'Oiseau Blanc?,Charles Eugène Jules Marie Nungesser,person,words,pass
+5a8ef2a75542995a26add583,bridge,chain,1,2,ref,kept,0,1,right,Who wrote the book Seven Brief Lessons on Physics?,Carlo Rovelli,person,words,pass
+5a8ef2a75542995a26add583,bridge,chain,1,3,ref,kept,0,1,right,Who wrote the book Seven Brief Lessons on Physics?,Carlo Rovelli,person,words,pass
+5a80721b554299485f5985ef,bridge,chain,1,2,ref,kept,0,1,right,Which war does the Livesey Hal War Memorial commemorate?,World War I and World War II,other,words,pass
+5a74106b55429979e288289e,bridge,chain,1,2,ref,kept,0,1,right,What company did Sachin Warrier work for as a software engineer?,Tata Consultancy Services,other,words,pass
+5ab2d3df554299194fa9352c,bridge,chain,1,2,ref,kept,0,0,in_context,What battle did Giuseppe Arimondi lose his life in?,Second Battle of Agordat,other,words,pass
+5add61d65542995b365fab21,bridge,one,1,2,added,kept,0,1,in_context,Who was a former Soviet statesman that initiated a forum?,Mikhail Gorbachev,person,words,pass
+5a8e1027554299653c1aa15f,bridge,chain,1,2,ref,nowhere,0,0,right,In which NCAA Division did the Colorado Buffaloes play?,Iowa State,other,words,pass
+5a8e1027554299653c1aa15f,bridge,chain,2,3,ref,added,0,1,right,What was the conference for the division in Iowa State?,Big 12 Conference,other,mixed,pass
+5ab84bf555429916710eb01f,bridge,chain,1,2,ref,kept,0,1,right,"In 1991, which chain bought Euromarché?",Carrefour,other,words,pass
+5a77724455429972597f153e,bridge,chain,1,2,ref,added,0,1,right,What race track hosts a 500 mile race every May?,Indianapolis Motor Speedway,other,words,pass
+5a87c13f5542996e4f30890c,bridge,chain,1,2,ref,kept,0,1,right,"Who is considered the ""Prince of tenors""?",Franco Corelli,person,words,pass
+5a8a43eb5542996c9b8d5e82,bridge,chain,1,2,ref,kept,0,1,in_context,Which Australian city was founded in 1838?,Marion,other,words,pass
+5a8a43eb5542996c9b8d5e82,bridge,chain,1,3,ref,kept,0,1,in_context,Which Australian city was founded in 1838?,Marion,other,words,pass
+5ae32e125542991a06ce9946,bridge,one,2,3,added,kept,0,0,dropped,Kirton End,hamlet,yesno,words,type_mismatch
+5a8b20335542996c9b8d5fb3,bridge,chain,1,3,ref,added,0,0,not_retrieved,Who was a member of the Charlotte Hornets during their 1992-93 season?,Alonzo Mourning,person,words,pass
+5a85fb085542994775f606de,bridge,one,2,3,added,kept,0,0,not_retrieved,What is the name of the film that has a score composed by Jerry Goldsmith?,L.A. Confidential,other,words,pass
+5a77152355429966f1a36c2e,bridge,one,1,2,added,added,0,1,right,"What was the nursery rhyme inspiring the song ""What Are Little Girls Made Of""?","""What Are Little Boys Made Of?""",other,words,pass
+5a8f4c8d554299458435d5a3,bridge,chain,1,2,ref,kept,0,1,in_context,Who is Scott Parkin a vocal critic of besides Exxonmobil?,Halliburton,person,words,pass
+5a8361b65542992ef85e22a0,bridge,chain,1,2,ref,kept,0,0,right,What organization recognized Vince Phillips' junior welterweight title?,IBF,other,words,pass
+5ac2acff55429921a00ab02b,bridge,chain,1,2,ref,kept,1,1,in_context,Who are the episode guest stars of The Hard Easy?,Brian Doyle-Murray as Prince Huge and Jonathan Katz as the Mudscamp elder,person,words,pass
+5ae5aba0554299546bf82f17,bridge,chain,1,2,ref,nowhere,1,1,right,What are Tara Strong's major voice roles in animated series?,"Rugrats, The Powerpuff Girls, The Fairly OddParents, Drawn Together, Teen Titans, Teen Titans Go!",other,words,pass
+5ae1f4cb554299234fd0436d,bridge,chain,1,2,ref,kept,0,1,in_context,In what city was the 122nd SS-Standarte formed in 2014?,Strasbourg,place,words,pass
+5a8979f4554299669944a52e,bridge,chain,1,2,ref,kept,0,1,right,Who plays Bobbi Bacha in Suburban Madness?,Sela Ward,person,words,pass
+5a713ea95542994082a3e6e4,bridge,chain,1,2,ref,kept,1,0,dropped,What diplomatic mission did Alvaro Mexia have?,to the native populations living south of St. Augustine and in the Cape Canaveral area,other,words,pass
+5ae2dd2055429928c423950d,bridge,chain,1,2,ref,kept,0,1,right,"What county is East Lempster, New Hampshire located in?",Sullivan,place,words,pass
+5ae5736e5542990ba0bbb2b3,bridge,chain,1,2,ref,nowhere,0,1,right,"Who was a senior member of the presidential campaign of Donald Trump and was an American lawyer, lobbyist, and political consultant?",Paul Manafort Jr.,person,words,pass
+5ae005b555429942ec259bec,bridge,chain,1,2,ref,kept,0,1,right,"What novel did Lourenço Mutarelli base ""Nina"" on?",Crime and Punishment,other,words,pass
+5abfb3425542990832d3a1c0,bridge,chain,1,2,ref,kept,0,0,right,Who did Andrew Jaspan co-found a not-for-profit media outlet with?,The academic and research community,person,words,pass
+5ae53b545542990ba0bbb23c,bridge,chain,1,2,ref,non_answer,1,0,in_context,Where was Bill Cosby's third album recorded?,The context does not specify where Bill Cosby's third album was recorded.,place,words,pass
+5a8e0a005542995085b373a1,bridge,chain,1,2,ref,added,0,1,right,What company was Bordan Tkachuk the CEO of?,Viglen,other,words,pass
+5ac1b8ee5542994d76dccedc,comparison,one,1,2,added,kept,0,0,in_context,"Who was known for animation, Lev Yilmaz or Pamela B. Green?",Levni Yilmaz,person,words,pass
+5adccd795542990d50227d2c,bridge,chain,1,2,ref,added,0,1,in_context,Who is the ambassador of the Rabat-Salé-Kénitra administrative region to China?,Moroccan ambassador,person,words,pass
+5a85eed75542996432c5713b,bridge,chain,1,2,ref,kept,0,1,not_retrieved,Which group of black Indians are associated with the Seminole people?,Black Seminoles,other,words,pass
+5a774e9c55429972597f14f3,bridge,chain,1,2,ref,kept,1,1,right,Who has worked with David Huntsinger?,"Sandi Patti, Steve Green, Kathy Troccoli, Michael Crawford, Glen Campbell, Carman, Larnelle Harris, Johnny Cash, and Dolly Parton.",person,words,pass
+5ae738f75542991bbc9761c4,bridge,chain,1,2,ref,kept,0,0,dropped,In what year was the first round draft pick by the Washington Redskins drafted?,2007,date,date_number,pass
+5ac32b565542995ef918c154,bridge,chain,1,2,ref,kept,0,0,in_context,Where did the 1964 Georgia Tech Yellow Jackets football team play their home games?,"Grant Field in Atlanta, Georgia",place,words,pass
+5abc8d75554299700f9d7900,bridge,chain,2,3,ref,kept,0,1,in_context,Who is the current Leader of Fine Gael?,Leo Eric Varadkar,person,words,pass
+5a8bb29b554299240d9c2089,bridge,one,1,2,added,added,0,0,right,Who starred in the 1945 film Johnny Angel?,Clary,person,words,pass
+5a8bb29b554299240d9c2089,bridge,one,2,3,added,shown,0,0,right,Who is Clary?,Johnny Angel,person,words,in_question
+5ab659e355429954757d324e,bridge,chain,1,2,ref,kept,0,1,right,"Who is the playwright of the play ""Three Men on a Horse""?",George Abbott,person,words,pass
+5ae7eaf65542994a481bbe1d,bridge,chain,1,2,ref,kept,0,1,right,Who made their ODI debut during the 2000 ICC KnockOut Trophy for India?,Zaheer Khan,person,words,pass
+5a8c4c625542995e66a475a1,bridge,chain,1,2,ref,added,0,1,right,What base is named after the 514th Flight Test Squadron?,Edwards Air Force Base,other,words,pass
+5ae63dad55429929b0807afe,bridge,chain,1,2,ref,kept,0,1,right,"Who wrote the novel on which ""Here We Go Round the Mulberry Bush"" was based?",Hunter Davies,person,words,pass
+5a887bc0554299206df2b2b6,bridge,chain,1,2,ref,added,0,0,dropped,Who is the current Argentine PGA Championship record holder?,Eduardo Romero,person,words,pass
+5a83880e554299123d8c214e,bridge,one,1,3,added,kept,0,0,right,What brand's comic character is featured in a song from Suicide's 1977 album?,Marvel Comics,other,words,pass
+5a879adb5542996e4f30887f,bridge,chain,1,2,ref,kept,0,1,dropped,Who introduced the DISCLOSE Act?,Chris Van Hollen,person,words,pass
+5a89f5815542993b751ca9c5,bridge,one,1,2,added,kept,0,0,right,What roles did Caroline Carver play in Hallmark Entertainment made-for-TV movies released in 1999?,Princess Jessica,other,words,pass
+5a89f5815542993b751ca9c5,bridge,one,1,3,added,kept,0,0,right,What roles did Caroline Carver play in Hallmark Entertainment made-for-TV movies released in 1999?,Princess Jessica,other,words,pass
+5a89f5815542993b751ca9c5,bridge,one,2,3,added,kept,0,0,right,In which role did Caroline Carver play as Princess Jessica in a 1999 Hallmark Entertainment made-for-TV fantasy movie?,Princess Jessica,other,words,in_lookup
+5ab7c1a955429928e1fe38c8,bridge,chain,1,2,ref,added,0,1,in_context,Who is the youngest daughter of Lady Mary-Gaye Curzon?,Cressida Curzon Bonas,person,words,pass
+5ab69c25554299110f219a39,bridge,chain,1,2,ref,kept,0,1,right,Who was the American audio engineer and clandestine chemist who was a key figure in the San Francisco Bay Area hippie movement during the 1960s?,Owsley Stanley,person,words,pass
+5a8574945542997b5ce3fffb,comparison,one,1,2,added,kept,0,0,right,"Which film was Oscar nominated, LaLee's Kin: The Legacy of Cotton or Gimme Shelter, the 1970 Rolling Stones documentary?",LaLee's Kin: The Legacy of Cotton,other,words,in_lookup
+5ae73c065542991e8301cc18,bridge,chain,1,2,ref,kept,0,1,right,"Which singer released the album ""Unapologetic""?",Rihanna,other,words,pass
+5ac1c6805542994ab5c67e11,bridge,chain,1,2,ref,kept,0,1,in_context,What is the production company for The Year Without a Santa Claus?,"Rankin/Bass Productions, Inc.",other,words,pass
+5a7a230e5542996a35c170ee,bridge,chain,1,2,ref,kept,0,1,dropped,"Who is the composer for ""The Naked Brothers Band""?","Alexander ""Alex"" Draper Wolff",person,words,pass
+5ae4627d5542991a06ce9a4d,bridge,chain,1,2,ref,kept,0,1,in_context,Who is the author of Sexual Politics?,Kate Millett,person,words,pass
+5a8704f8554299211dda2ba4,bridge,chain,1,2,ref,kept,0,1,right,What are the Isles led by Aonghus Mór?,The Kingdom of the Isles,other,words,pass
+5adffe7155429906c02daa9e,bridge,chain,1,2,ref,kept,0,1,right,"Who performed the songs from the soundtrack to ""When Harry Met Sally""?",Harry Connick Jr.,person,words,pass
+5a906a685542990a9849362e,bridge,chain,1,2,ref,kept,0,1,right,In which year did Algeria qualify for the first time into the round of 16 in the World Cup?,2014,date,date_number,pass
+5a74ce9655429974ef308c6c,bridge,chain,1,2,ref,kept,0,1,right,"What retailer is headquartered in Poole, Dorset, United Kingdom?",Lush Ltd.,other,words,pass
+5ab341f755429969a97a8114,bridge,chain,1,2,ref,kept,0,1,right,"In which Disney ride can the song ""Chim Chim Cher-ee"" be heard?",The Great Movie Ride,other,words,pass
+5ab9374b554299131ca422c6,bridge,chain,1,2,ref,kept,0,0,not_retrieved,Who presented the Australia 2022 FIFA World Cup bid?,Australia,person,words,in_lookup
+5ab9374b554299131ca422c6,bridge,chain,1,3,ref,kept,0,0,not_retrieved,Who presented the Australia 2022 FIFA World Cup bid?,Australia,person,words,in_lookup
+5adbfbd555429947ff173893,bridge,chain,1,2,ref,added,0,0,right,Who hosted the 16th Annual Young Hollywood Awards?,Rosie O'Donnell,person,words,pass
+5ab7f0015542992aa3b8c88b,bridge,chain,1,2,ref,non_answer,0,0,right,Who is the bass player in the band Star and Dagger?,She,person,words,pass
+5ac547525542993e66e822a3,bridge,chain,1,2,ref,kept,0,0,in_context,What organization has a Center for Veterinary Medicine and is part of the U.S. Department of Health and Human Services?,FDA,other,words,pass
+5a8b987f5542997f31a41d7a,bridge,chain,1,2,ref,nowhere,0,1,right,"Who is the author of '""Q"" Is for Quarry'?",Sue Grafton,person,words,pass
+5a8739a05542994775f607ab,bridge,chain,1,2,ref,kept,0,1,right,Who represents the first district in the State Senate?,Kenneth P. LaValle,person,words,pass
+5ae67dba55429908198fa5f0,bridge,chain,1,2,ref,kept,0,1,right,In which city are the Memphis Hustle based?,Southaven,place,words,pass
+5ae2dfd155429928c423951b,bridge,chain,1,2,ref,added,0,1,in_context,"What are the cities at the south of Shelly Beach, New South Wales?",Newcastle,other,words,pass
+5ab8854555429934fafe6e0c,bridge,chain,1,2,ref,kept,0,1,right,"What is the name of the museum that houses approximately 65,000 works?",Albertina,other,words,pass
+5a8eea4a5542990e94052bb7,bridge,chain,1,2,ref,kept,0,0,in_context,What is the name of the small settlement situated on the river Leda opposite Leer?,Kloster Muhde,other,words,pass
+5a8eea4a5542990e94052bb7,bridge,chain,2,3,ref,kept,0,1,in_context,From which Western Germanic language does the name of Kloster Muhde derive?,Old Frisian,other,words,pass
+5a7625c7554299109176e668,bridge,chain,1,2,ref,kept,0,0,dropped,Who is the chief executive officer of Nerdist Industries?,Peter Levin,person,words,pass
+5a790d8f554299029c4b5eec,bridge,chain,1,3,ref,kept,0,0,right,"Who is the musician known for the song ""See Yourself""?",George Harrison,person,words,pass
+5a790d8f554299029c4b5eec,bridge,chain,2,3,ref,kept,0,0,right,"Who is the musician known for the song ""Within You Without You""?",George Harrison,person,words,pass
+5ab2c5e255429916697740ba,bridge,one,1,2,added,added,0,0,in_context,"What is the position of the Captain of the National Hockey League All-Star Game ""Away Team"" playing?",Centre,other,words,pass
+5abcfc365542993a06baf9d6,bridge,chain,1,2,ref,kept,0,0,right,"Who is known for his role in ""Rebel Without a Cause""?","Salvatore Mineo, Jr.",person,words,pass
+5abba4855542993f40c73b68,bridge,chain,1,2,ref,added,0,1,right,"Who played Dexter Morgan in the Showtime TV Network series ""Dexter""?",Michael C. Hall,person,words,pass
+5ae0bae555429906c02dab08,bridge,chain,1,2,ref,kept,0,1,right,"Who is the American actor, comedian, and radio host best known as the host of ""The Joe Schmo Show""?",Ralph Garman,person,words,pass
+5add673e5542992ae4cec54d,bridge,chain,1,2,ref,kept,0,0,dropped,For which team did Joe Walker play?,Philadelphia Eagles,other,words,pass
+5ae819ac55429952e35eaa16,bridge,chain,1,2,ref,kept,0,1,dropped,"What series was the episode ""Marry Me a Little, Marry Me a Little More"" from?",Will & Grace,other,words,pass
+5aba65a055429939ce03dcd2,bridge,chain,1,2,ref,nowhere,0,1,in_context,Who did Georges-Henri Bousquet translate the work of?,Al-Ghazali and Ibn Khaldun,person,words,pass
+5a87bada5542994846c1cddc,bridge,chain,1,2,ref,kept,0,1,right,Which American research and scientific development company did Ravi Sethi work for as a computer scientist?,Nokia Bell Labs,other,words,pass
+5adf65555542992d7e9f9334,bridge,chain,1,2,ref,added,0,0,in_context,Who are the Kentucky Writers Hall of Fame authors?,Cronley,person,words,pass
+5ade69e455429975fa854ec5,bridge,chain,1,2,ref,kept,0,0,dropped,Who directed the film starring Rajneesh Duggal and Adah Sharma?,Chandrakant Singh,person,words,pass
+5a75f79555429976ec32bcca,bridge,chain,1,2,ref,kept,0,0,in_context,Which cyclone is considered the strongest recorded tropical cyclone?,Super Cyclonic Storm Gonu,other,words,pass
+5a79ea435542996c55b2dc9e,bridge,chain,1,2,ref,kept,0,1,right,Which battleship provided gunfire support during the Vietnam War?,New Jersey,other,words,pass
+5ab41d855542996a3a969f4b,bridge,chain,1,2,ref,kept,0,1,right,Who is the Pakistan fast bowler who joined the Kent County Cricket Club in June 2011?,Wahab Riaz,person,words,pass
+5a7d19d85542995ed0d165e8,bridge,chain,1,2,ref,kept,0,1,in_context,Which conference does the Tennessee Volunteers football team play in?,Southeastern Conference,other,words,pass
+5ae7ed17554299540e5a56a3,bridge,chain,1,2,ref,kept,0,1,right,Who was Ernest Foot's best friend?,Albert Ball,person,words,pass
+5abaf3195542996cc5e49f2c,bridge,chain,1,2,ref,non_answer,0,0,right,Which country did the Falkland Islands beat in the 2010 Commonwealth Games?,not provided,place,words,pass
+5a791a97554299148911f9f2,bridge,one,1,2,added,kept,0,1,in_context,"Which Netflix series ""Unbreakable"" is Elizabeth Claire Kemper known for playing a character in?",Unbreakable Kimmy Schmidt,other,words,pass
+5adf58f15542993a75d264d2,bridge,chain,1,2,ref,kept,0,1,dropped,"Which actors performed in ""The Young Ones""?","Nigel Planer, Rik Mayall, and Adrian Edmondson",other,words,pass
+5a87ab9b5542996e4f3088c2,bridge,chain,1,2,ref,kept,0,0,in_context,Who was the brother of the Native warrior and chief that led the Tippecanoe order of battle?,"Tenskwatawa ""The Prophet""",person,words,pass
+5a738fe855429908901be2fb,bridge,one,2,3,added,kept,0,1,right,What film was written and directed by Joby Harold with music written by Samuel Sim?,Awake,other,words,pass
+5ae82ae555429952e35eaa71,bridge,chain,1,2,ref,kept,0,1,right,"Who was Martin Patterson ""Pat"" Hingle a close friend of?",Clint Eastwood,person,words,pass
+5a7a5b3a5542996c55b2dd71,bridge,chain,1,2,ref,kept,0,1,in_context,What is the ceremonial meeting place of the Accession Council in the United Kingdom?,St James's Palace,other,words,pass
+5ab8688b55429934fafe6daa,bridge,chain,1,2,ref,kept,0,1,right,"Who is the hairdresser from Yorkshire, England?",Maurice Ward,person,words,pass
+5ab8688b55429934fafe6daa,bridge,chain,1,3,ref,kept,0,1,right,"Who is the hairdresser from Yorkshire, England?",Maurice Ward,person,words,pass
+5a8b63fa55429950cd6afcd7,bridge,chain,1,2,ref,kept,0,1,right,What city is the location of Darling's Waterfront Pavilion?,Bangor,place,words,pass
+5ae4c49a5542995dadf24400,bridge,chain,1,2,ref,kept,0,0,in_context,What food is Henry Hall known for cultivating?,cranberries,other,words,pass
+5a73a7c755429978a71e9068,bridge,chain,1,2,ref,nowhere,0,1,in_context,"Who recorded the song ""Something There"" from Beauty and the Beast?",Paige O'Hara and Robby Benson,person,words,pass
+5abe239355429976d4830a7d,bridge,chain,1,2,ref,kept,0,1,right,In which movie is Jamie Harris best known for playing The Hook-Handed Man?,Lemony Snicket's A Series of Unfortunate Events,other,words,pass
+5a7b46e55542995eb53be8e5,bridge,one,1,2,added,kept,1,1,in_context,"Which subsidiary of Inner Mongolia, China manufactures Spaceware Sky Division II?","Ordos City China Science Flying Universe Science and Technology Co., Ltd.",other,words,pass
+5a7b46e55542995eb53be8e5,bridge,one,2,3,added,kept,0,1,in_context,"Which subdivision of Inner Mongolia, China is Ordos City China Science Flying Universe Science and Technology Co., Ltd.?",Ordos,other,words,in_lookup
+5ae4563e5542996836b02c7f,bridge,chain,1,2,ref,kept,0,1,in_context,"In 1999, which mall retailer purchased Spirit Halloween LLC?",Spencer Gifts LLC,other,words,pass
+5a7a46605542994f819ef1ad,bridge,chain,1,2,ref,kept,0,0,right,In which film did Roy Rogers star with his third wife?,Don't Fence Me In,other,words,pass
+5a7a46605542994f819ef1ad,bridge,chain,1,3,ref,kept,0,0,right,In which film did Roy Rogers star with his third wife?,Don't Fence Me In,other,words,pass
+5a86769c5542994775f60776,bridge,chain,1,2,ref,kept,0,1,right,Who is the author of the book Armageddon in Retrospect?,Kurt Vonnegut Jr.,person,words,pass
+5ab7da6f55429928e1fe3928,bridge,one,1,2,added,kept,0,1,in_context,From which province in Ireland are Patrick Kennedy's collections of Irish folktales?,Leinster,place,words,pass
+5ae6f2a7554299572ea5464a,bridge,chain,1,2,ref,kept,0,1,dropped,In which Shakespeare tragedy does a protagonist who secretly loves and marries a member of the rival house appear?,Romeo and Juliet,person,words,pass
+5adea9ea55429939a52fe934,bridge,chain,1,2,ref,kept,0,0,right,"Who was the bassist of the Sex Pistols when he was in the band ""The Flowers of Romance""?",Viv Albertine,person,words,pass
+5ae3ff575542995dadf242aa,bridge,chain,1,2,ref,kept,0,1,right,In which city is the National Archives and Library of Ethiopia located?,Addis Ababa,place,words,pass
+5a9068a95542990a98493621,bridge,chain,1,2,ref,kept,0,1,in_context,"Where was ""First Knight"" being filmed on 16 January 1995?",Pinewood Studios,place,words,pass
+5adf9dc3554299025d62a2e6,bridge,chain,1,2,ref,kept,0,1,right,"Who received a Drama Desk award and was part of the cast album for the 2007 Broadway production of the hit musical, ""Grease""?",Laura Ann Osnes,person,words,pass
+5ae628f55542995703ce8b32,bridge,chain,1,2,ref,kept,0,1,right,Who composed a set of sonatas titled Op. 5?,Antonio Vivaldi,person,words,pass
+5abd1529554299114383a1e3,bridge,one,1,2,added,kept,0,1,right,What magazine is Eugene Habecker the chairman of?,Christianity Today,other,words,pass
+5ab9debb55429955dce3ed97,bridge,chain,1,2,ref,kept,0,0,in_context,Who is the English actor Kris Marshall?,Kris Marshall,person,words,in_lookup
+5ae791ef55429952e35ea979,bridge,chain,1,2,ref,kept,0,1,right,Who was the relief officer of the flight that crashed on its way to Cairo with a stop in New York?,Gameel Al-Batouti,person,words,pass
+5ac119335542992a796dede4,bridge,one,1,2,added,kept,0,0,in_context,"In what Alberta city was the band that released the single ""I'd Come for You"" formed?",Calgary,other,words,pass
+5a8dd5f955429917b4a5bcc7,bridge,chain,1,2,ref,added,0,0,in_context,Who was the champion of the 1998 Toyota Grand Prix?,Sébastien Bourdais,person,words,pass
+5a88e605554299206df2b39c,bridge,chain,2,3,ref,kept,0,0,not_retrieved,Which is the longest Interstate highway within the borders of Virginia?,I-81,other,mixed,pass
+5a8463545542990548d0b2a3,bridge,chain,1,2,ref,kept,0,1,right,Who was the King of the Polish-Lithuanian Commonwealth from 1573 to 1575?,Henry III,person,words,pass
+5a74684655429929fddd8410,bridge,chain,1,2,ref,kept,0,1,in_context,"Who appeared as a guest in the Will & Grace episode called ""Back Up, Dancer""?","Will Arnett, Bobby Cannavale, and Janet Jackson",person,words,pass
+5a835c9f5542992ef85e228a,bridge,chain,2,3,ref,kept,0,1,right,What was the name of the person the ship München was named after?,General von Steuben,other,words,pass
+5adfbca255429942ec259b2c,bridge,chain,1,2,ref,kept,0,1,right,"What rock band sang the song ""All Join Hands""?",Slade,other,words,pass
+5ae24abc5542994d89d5b3c3,bridge,chain,1,2,ref,kept,0,1,in_context,Which company owns the thanKing Horse pub restaurant chain?,Greene King Brewery,other,words,pass
+5adfa3da554299025d62a317,bridge,chain,1,2,ref,kept,0,1,in_context,"Who played the Duchess in ""The Revengers Tragedy""?",Diana Quick,person,words,pass
+5a76e88555429972597f13f4,bridge,chain,1,2,ref,added,0,0,right,Which film stars Patrick Tatten?,Can't Buy Me Love,other,words,pass
+5a76e88555429972597f13f4,bridge,chain,2,3,ref,added,0,0,right,What book is Can't Buy Me Love based on?,True Love,other,words,pass
+5ae4c39f5542995dadf243fb,bridge,chain,1,2,ref,kept,0,0,in_context,What is the location of Rivington Hall Barn?,"Rivington, Lancashire",other,words,pass
+5a79c6a55542994bb9457091,bridge,chain,1,2,ref,kept,0,1,in_context,Who was a prolific English engineer that died on 15 December 1857?,Sir George Cayley,person,words,pass
+5ae68fcb5542992ae0d1635b,bridge,chain,1,2,ref,kept,0,1,in_context,"Who is the television host of the song ""Ew!""?",Jimmy Fallon,person,words,pass
+5a7133565542994082a3e65c,bridge,chain,1,2,ref,kept,0,1,right,"What Kentucky county has a population of 60,316?",Oldham County,other,words,pass
+5a85ab905542994c784ddb35,bridge,one,1,2,added,kept,0,1,right,"Which British-Irish girl group based in London, England, filled two positions in The Voice of Ireland?",The Saturdays,other,words,pass
+5a7c6bcc55429935c91b519c,bridge,chain,1,2,ref,kept,0,1,right,Who is the author of the collection of short stories Rock Springs?,Richard Ford,person,words,pass
+5a825bb455429940e5e1a874,bridge,one,1,2,added,kept,0,0,in_context,In which city was the American rock band that released the studio album Folie à Deux formed?,Chicago,place,words,pass
+5a72a0be5542992359bc3143,bridge,one,1,2,added,kept,0,1,right,What is the title of the work of literature that is known by its Greek title Oedipus Tyrannus?,Oedipus Rex,other,words,pass
+5a72a0be5542992359bc3143,bridge,one,1,3,added,kept,0,1,right,What is the title of the work of literature that is known by its Greek title Oedipus Tyrannus?,Oedipus Rex,other,words,pass
+5a77cb5e55429967ab1052a7,bridge,chain,1,2,ref,added,0,1,in_context,Who is the voice of Homer Simpson?,Dan Castellaneta,person,words,pass
+5a8b770f5542995d1e6f13a7,bridge,one,1,2,added,kept,0,1,right,"Who sings the song ""B Boy""?",Meek Mill,person,words,pass
+5a7cf29255429909bec768b8,bridge,chain,1,2,ref,kept,0,0,in_context,Which character in a book inspired the name Ingerophrynus gollum?,Gollum,other,words,in_lookup
+5ade24e35542992fa25da6e6,bridge,chain,1,2,ref,kept,0,1,right,On which TV series did Mamie Gummer play the role of Nancy Crozier?,The Good Wife,other,words,pass
+5ae5072e55429960a22e0246,bridge,chain,1,2,ref,nowhere,0,1,in_context,"Who did the song ""What Lovers Do""?",Maroon 5 featuring Sza,person,mixed,pass
+5ac01bca5542992a796dec8d,bridge,one,1,2,added,kept,0,0,right,Who directed the 2017 American slasher film starring Jessica Rothe?,Christopher B. Landon,person,words,in_question
+5ac01bca5542992a796dec8d,bridge,one,1,3,added,kept,0,0,right,Who directed the 2017 American slasher film starring Jessica Rothe?,Christopher B. Landon,person,words,in_question
+5ac01bca5542992a796dec8d,bridge,one,2,3,added,kept,0,1,right,What is the title of the 2017 Christopher B. Landon directed American slasher film starring Jessica Rothe?,Happy Death Day,other,words,pass
+5a8085705542992bc0c4a74b,bridge,chain,1,2,ref,kept,0,1,in_context,What defence force has a naval branch?,Royal Australian Navy,other,words,pass
+5ae5e1345542996de7b71a50,bridge,chain,1,2,ref,kept,0,1,right,What fictional character was created by Tom Clancy?,"Dr. John Patrick ""Jack"" Ryan Sr.",other,words,pass
+5a80ad7c5542992097ad3018,bridge,chain,1,2,ref,nowhere,0,0,right,What is the title of the biographical-comedy-crime film directed by Steven Soderbergh about the highest-level corporate executive whistleblower?,Erin Brockovich,other,words,pass
+5ae7385d5542992ae0d163da,bridge,chain,1,2,ref,kept,0,0,in_context,Who built Bartlett's Bridge?,Charles A. Allen,person,words,pass
+5ae7385d5542992ae0d163da,bridge,chain,2,3,ref,kept,0,1,in_context,Which county seat does the engineer from Charles A. Allen work for?,Worcester County,place,words,pass
+5ac497025542997ea680ca8d,bridge,chain,1,2,ref,kept,0,0,right,Who directed the feature film for which Chris McKay made his directorial debut?,Chris McKay,person,words,in_lookup
+5a7b65ab5542997c3ec97144,bridge,chain,1,2,ref,kept,0,0,dropped,Who is the architect of the Governor's House located in Knutsford?,E. J. Donahue,person,words,pass
+5a80aeff5542996402f6a5eb,bridge,chain,1,2,ref,kept,0,1,in_context,Who is Ivory Lee Brown's nephew?,Adrian Peterson,person,words,pass
+5ae74890554299572ea547af,bridge,chain,1,2,ref,kept,0,0,right,In which year was the novel that made Haruki Murakami unexpectedly famous published?,1987,date,date_number,pass
+5ac038db554299294b218f57,bridge,chain,1,2,ref,kept,0,0,right,Which movies had Rich Lee do 3-D previsualizations?,Pirates of the Caribbean,other,words,pass
+5a8324815542990548d0b184,bridge,one,1,2,added,kept,0,0,right,In what city was the Danish band that formed in 2001 for which Dead but Rising was a song formed?,Copenhagen,place,words,pass
+5adf4a275542993a75d26498,bridge,chain,1,2,ref,kept,0,1,in_context,"Which award did the film ""Summer of the Monkeys"" win?",William Allen White Book Award,other,words,pass
+5a81ebee554299676cceb16d,bridge,chain,1,2,ref,kept,0,1,in_context,What kind of movie did F. Javier Gutiérrez direct?,Rings,other,words,pass
+5ab48c325542996a3a969f93,bridge,one,1,2,added,added,0,1,right,Where is King Harold Godwinson buried?,Waltham Abbey,place,words,pass
+5a7a014a5542996c55b2dccf,bridge,chain,1,2,ref,nowhere,0,1,right,"Which battleships were built for Nazi Germany's ""Kriegsmarine""?",Bismarck and Tirpitz,other,words,pass
+5ae32b6755429928c4239644,bridge,one,1,2,added,kept,0,1,right,In which annual production did Wendy Ayche feature in 2016?,YouTube Rewind,other,words,pass
+5ae32b6755429928c4239644,bridge,one,2,3,added,kept,0,0,right,YouTube and which other organization created the annual production YouTube Rewind?,Portal A Interactive,other,words,pass
+5a8d02cc554299441c6b9fb6,bridge,chain,1,2,ref,kept,0,1,in_context,"At which other university was John MacGregor, Baron MacGregor of Pulham Market educated?",King's College London,other,words,pass
+5adc094a55429947ff1738c0,bridge,chain,1,2,ref,added,0,1,right,Who was the drummer in the American Blues?,Frank Lee Beard,person,words,pass
+5a88f9555542995153361214,bridge,one,2,3,added,kept,0,0,dropped,What years was the Jeep Cherokee originally sold as a variant of that model?,1983 to 2001,date,date_number,pass
+5a874ce15542996432c57256,bridge,one,1,2,added,kept,0,0,right,Who was recognized by MIAL and is an American soprano?,Camille Amy Zamora,person,words,pass
+5ab531cc5542990594ba9d23,bridge,chain,1,2,ref,kept,0,1,right,Where does KGOT radio station have its studios?,Dimond Center,place,words,pass
+5a90605d5542995651fb514d,bridge,chain,1,2,ref,kept,0,1,in_context,What is the name of the Detroit-based hip hop duo that has worked with Jason Gilbert?,Bad Meets Evil,other,words,pass
+5a8eb4d65542990e94052b82,bridge,chain,2,3,ref,kept,0,0,not_retrieved,In what style did the movie Delicatessen emulate?,post-apocalyptic black comedy,other,words,pass
+5a8038b55542996402f6a485,bridge,chain,1,2,ref,kept,0,0,right,Who is the actor in the film Fugitive in Trieste?,Jacques Sernas,person,words,in_question
+5ae0d52e554299603e418469,bridge,chain,2,3,ref,kept,0,1,right,Who stars with John Bregar in a 2008 film?,Barbara Niven,person,words,pass
+5a8b452655429971feec468e,bridge,one,1,2,added,kept,0,1,in_context,Who is an American former basketball player with a close friend who was signed to play for the Timberwolves?,Kevin Garnett,person,words,pass
+5a8b452655429971feec468e,bridge,one,2,3,added,kept,0,0,in_context,Who is a close friend of Kevin Garnett who was signed to play for the Timberwolves?,Chauncey Billups,person,words,pass
+5a8d7b1755429941ae14dfc6,bridge,chain,1,2,ref,added,0,1,right,What is the name of the city that is 2.1 miles southwest of Marietta Air Force Station?,Smyrna,other,words,pass
+5ade42b55542992fa25da717,bridge,one,1,2,added,kept,0,1,in_context,What is the series of novels that Shadows in Flight is part of?,Ender's Game series,other,words,pass
+5ade42b55542992fa25da717,bridge,one,1,3,added,kept,0,1,in_context,What is the series of novels that Shadows in Flight is part of?,Ender's Game series,other,words,pass
+5ade42b55542992fa25da717,bridge,one,2,3,added,nowhere,0,0,in_context,How many novels are there in the Ender's Game series?,15,number,date_number,pass
+5ae4c2b95542995dadf243ef,bridge,chain,1,3,ref,non_answer,1,0,right,Who are the current coaches of Southern Methodist University?,"The context provided does not contain information about the current coaches of Southern Methodist University. Therefore, I cannot provide a name, date, number, or short phrase as an answer based on the given information.",person,words,pass
+5ae4c2b95542995dadf243ef,bridge,chain,2,3,ref,kept,0,0,right,Who are the current coaches of Arizona State Sun Devils?,Todd Graham,person,words,pass
+5abf10b75542997719eab659,bridge,chain,1,2,ref,kept,0,1,right,Who won the 2015 AFL Rising Star award?,Jesse Hogan,person,words,pass
+5add564a5542990dbb2f7e38,bridge,chain,1,2,ref,added,0,0,right,Which hotel is located south of the Las Vegas Festival Grounds?,Trump International Hotel Las Vegas,other,words,pass
+5a811152554299260e20a22e,bridge,chain,1,2,ref,kept,0,1,in_context,Who is the House of Commons representative for Congleton?,Fiona Bruce,person,words,pass
+5adddd075542992200553b71,bridge,one,1,2,added,kept,0,0,in_context,Who directed the first episode of Season 2 of Rick and Morty?,Dominic Polcino,person,words,pass
+5ade9545554299728e26c740,bridge,chain,1,2,ref,kept,0,1,right,Who received the 2007 Brownlow Medal?,Jimmy Bartel,person,words,pass
+5ade0fb95542997545bbbe39,bridge,one,1,2,added,kept,0,1,in_context,To which river is Frenchmans Creek a tributary?,Darling River,other,words,pass
+5ade0fb95542997545bbbe39,bridge,one,1,3,added,kept,0,1,in_context,To which river is Frenchmans Creek a tributary?,Darling River,other,words,pass
+5ab78edc5542995dae37e95c,bridge,one,1,2,added,kept,0,0,in_context,Where did Tyler Kalinoski go to school?,Davidson Wildcats,place,words,pass
+5ab78edc5542995dae37e95c,bridge,one,2,3,added,shown,0,0,in_context,Where is Davidson Wildcats located?,Davidson,place,words,in_lookup
+5aba9e2455429939ce03dd3a,bridge,chain,1,2,ref,kept,0,1,right,Who invented and promoted Rejuvelac?,Ann Wigmore,person,words,pass
+5a90b43455429916514e7523,bridge,chain,1,2,ref,kept,0,1,right,What town hosts an annual media finance conference?,Sun Valley,place,words,pass
+5a90b43455429916514e7523,bridge,chain,2,3,ref,kept,0,1,right,Who is the Australian-born American media mogul that has featured at the conference mentioned in Sun Valley?,Rupert Murdoch,person,words,pass
+5adf8fe55542993344016d0f,bridge,chain,1,2,ref,kept,0,1,right,Which fantasy film was released in 1971?,Bedknobs and Broomsticks,other,words,pass
+5a8099935542996402f6a58b,bridge,chain,1,2,ref,non_answer,0,0,right,"Who won one Golden Globe, two Tony Awards, and six Primetime Emmy Awards?",He,person,words,pass
+5a8b78775542997f31a41d3d,bridge,chain,1,2,ref,kept,0,0,in_context,Who was Chimaja Appa's younger brother?,Bajirao Peshwa,person,words,pass
+5ae2ee5e5542991a06ce990a,bridge,chain,1,2,ref,kept,1,1,in_context,Which battle did the 1st Virginia Regiment see action at?,"The Battle of Great Bridge, New York Campaign, Battle of Trenton, Battle of Princeton, Battle of Brandywine, Battle of Germantown, Battle of Monmouth, Battle of Stony Point and the Siege of Charleston.",other,words,pass
+5ac1a3665542994ab5c67daf,bridge,chain,1,2,ref,kept,0,1,right,Who served Prince Andrew from 1990-2001?,Captain Robert Neil Blair CVO RN,person,words,pass
+5adc8977554299438c868de2,bridge,one,1,2,added,kept,0,1,in_context,What goddess is associated with Frigg?,Hlín,other,words,pass
+5adc8977554299438c868de2,bridge,one,1,3,added,kept,0,1,in_context,What goddess is associated with Frigg?,Hlín,other,words,pass
+5a7dc2495542997cc2c4749a,bridge,chain,1,2,ref,kept,0,1,right,"What competition was held in Kathmandu, Nepal?",1984 South Asian Games,other,mixed,pass
+5a8f05b1554299458435d517,bridge,chain,1,2,ref,kept,0,1,right,Who did William Pery serve as Captain of the Yeomen of the Guard under?,Lord Salisbury,person,words,pass
+5a8af28555429951533613b5,bridge,chain,1,2,ref,kept,0,1,right,In what inner suburb of Melbourne is the 1956 Night Series Cup played?,Albert Park,other,words,pass
+5add311b5542994ed6169cc5,bridge,chain,1,2,ref,kept,0,0,not_retrieved,"Who voices the dinosaur in the Pixar film ""The Good Dinosaur""?",Raymond Ochoa,person,words,in_question
+5ae789615542997ec2727695,bridge,chain,1,2,ref,kept,0,1,right,In which film did Kam Heskin play Paige Morgan in 2004?,The Prince and Me,other,words,pass
+5a7757215542993569682d58,bridge,chain,2,3,ref,kept,0,0,dropped,"Who portrayed Vasilisa Dragomir in the film ""Vampire Academy""?",Zoey Deutch,person,words,pass
+5ae4890a5542995ad6573d60,bridge,chain,1,2,ref,kept,0,1,in_context,What firm is Claudio Fernández-Aráoz currently a senior adviser for?,Egon Zehnder,other,words,pass
+5ac52fc35542994611c8b403,bridge,one,1,2,added,kept,0,0,in_context,What groups comprise the population of Ireland?,Catholics,other,words,pass
+5adda7585542997dc790700c,bridge,chain,1,2,ref,nowhere,0,0,right,What telefilm was based on the 1977 Katherine Paterson book?,The Story of Ferdinand,other,words,pass
+5abd6bf055429933744ab7c8,bridge,chain,1,2,ref,kept,0,1,in_context,"Who was fired as the head coach of the college football team on November 24, 2006?",Larry Coker,person,words,pass
+5ac2a399554299218029dada,bridge,chain,1,2,ref,kept,0,0,right,What company is noted for authoring Atari's BASIC?,SMI,other,words,pass
+5adc1ae5554299438c868d5c,bridge,chain,1,2,ref,kept,0,1,right,Who is the band that released the album Hate Them?,Darkthrone,person,words,pass
+5adfeb0555429942ec259b88,bridge,chain,1,2,ref,kept,0,1,right,Who was the politician that created a vacancy in the Detroit mayoral elections of 2009?,Kwame Kilpatrick,person,words,pass
+5ab5499e5542992aa134a295,bridge,chain,1,2,ref,kept,0,1,right,What team does Luke Clark play for?,Curzon Ashton,other,words,pass
+5ae5b301554299546bf82f2d,bridge,one,1,2,added,kept,0,1,in_context,What hormone promotes sodium retention in the distal nephron?,Aldosterone,other,words,pass
+5ab1eac95542993be8fa987f,bridge,chain,1,2,ref,nowhere,0,0,dropped,In which state is Nancy Soderberg filing to run for Congress during the midterm elections?,Florida,place,words,pass
+5ae1f5a15542997f29b3c1b5,bridge,chain,1,2,ref,kept,0,1,right,Who is the actor who appeared on Charlotte's Shorts and Weeds?,Gary Anthony Williams,person,words,pass
+5ade908b55429975fa854f13,bridge,chain,1,2,ref,kept,0,1,in_context,"For which team that is headquartered in Affalterbach, Baden-Württemberg, Germany, did Dario Franchitti compete after his contract?",Mercedes-AMG,other,words,pass
+5ab47cd75542991751b4d78d,bridge,chain,1,2,ref,kept,0,1,right,What is the current name of the division where the Cleveland Browns play?,AFC North,place,words,pass
+5a79b7f6554299029c4b5f6f,bridge,chain,1,2,ref,kept,0,1,right,What is the name of the quick service restaurant chain that Ron Joyce helped found?,Tim Hortons,other,words,pass
+5a84873e5542997175ce1eec,bridge,chain,1,2,ref,kept,0,0,right,In which year was Petra Kvitova a quarterfinalist at the US Open?,2015,date,date_number,pass

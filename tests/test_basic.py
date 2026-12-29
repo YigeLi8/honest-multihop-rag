@@ -1169,6 +1169,60 @@ def test_agent_handoffs():
     assert qt["on_path"]["on_path_all"] == 5
 
 
+def test_agent_handoff_types():
+    """agent_handoff_types: whether a handed-on answer is the kind its lookup asked for."""
+    from src.eval import agent_handoff_types as T
+
+    assert T.expected_type("Who directed Night Orchard?") == "person"
+    assert T.expected_type("Where was #1 born?") == "place"
+    assert T.expected_type("In which country was Ann Lee born?") == "place"
+    assert T.expected_type("When was #1 founded?") == "date"
+    assert T.expected_type("What years was the car sold?") == "date"
+    assert T.expected_type("How many people live in Paris?") == "number"
+    assert T.expected_type("Who was born first, and when?") == "person"  # the earliest cue
+    assert T.expected_type("Was #1 born in Paris?") == "yesno"
+    assert T.expected_type("What Kentucky county has a population of 60,316?") == "other"
+    assert T.expected_type("Which film did #1 direct?") == "other"
+    forms = {"yes": "yesno", "No.": "yesno", "1983": "date_number", "June 3, 1990": "date_number",
+             "about 2,000 people": "date_number", "twelve": "date_number", "the 1990s": "date_number",
+             "1984 South Asian Games": "mixed", "Ann Lee": "words"}
+    assert {a: T.answer_form(a) for a in forms} == forms
+    q = "In what city was the director of Night Orchard born?"
+    assert T.check_of("Who directed Night Orchard?", "Ann Lee", q) == "pass"
+    assert T.check_of("Who is the actor Ann Lee?", "Ann Lee", q) == "in_lookup"
+    assert T.check_of("Who directed the film?", "Night Orchard", q) == "in_question"
+    assert T.check_of("When was #1 founded?", "Paris", q) == "type_mismatch"
+    assert T.check_of("Who directed Night Orchard?", "1983", q) == "type_mismatch"
+    assert T.check_of("Was Ann Lee born in Paris?", "Ann Lee", q) == "in_lookup"
+    assert T.check_of("Was it in France?", "Paris", q) == "type_mismatch"
+    assert T.check_of("When did #1 open?", "the 1984 Games", q) == "pass"  # mixed passes
+
+    traces = {i: {"steps": [{"role": "planner", "question": q, "plan": []}]} for i in "abcd"}
+    hs = [{"id": "a", "lookup": "Who directed Night Orchard?", "answer": "Ann Lee", "on_path": 1, "outcome": "right"},
+          {"id": "a", "lookup": "Where was Ann Lee born?", "answer": "Paris", "on_path": 1, "outcome": "right"},
+          {"id": "b", "lookup": "Who is the actor Ann Lee?", "answer": "Ann Lee", "on_path": 0,
+           "outcome": "in_context"},
+          {"id": "c", "lookup": "When was #1 founded?", "answer": "Lyon", "on_path": 0, "outcome": "dropped"},
+          {"id": "d", "lookup": "Who directed Night Orchard?", "answer": "Bo Ray", "on_path": 0, "outcome": "right"}]
+    ty = T.typed(hs, traces)
+    assert [h["check"] for h in ty] == ["pass", "pass", "in_lookup", "type_mismatch", "pass"]
+    assert ty[3]["expected"] == "date" and ty[3]["form"] == "words" and ty[0]["answer"] == "Ann Lee"
+    tab = {(r["expected"], r["check"]): r for r in T.checks_table([("run", ty)])}
+    a = tab[("all", "all")]
+    assert (a["handoffs"], a["on_path"], a["off_path"], a["questions"], a["right"]) == (5, 2, 3, 4, 2)
+    assert tab[("person", "pass")]["handoffs"] == 2 and tab[("place", "pass")]["questions"] == 1
+    assert tab[("date", "type_mismatch")]["wrong_dropped"] == 1 and ("place", "in_lookup") not in tab
+    assert tab[("all", "pass")]["em"] == 1.0 and tab[("all", "in_lookup")]["wrong_in_context"] == 1
+
+    right = {"a": True, "b": False, "c": False, "d": True}
+    other = {"a": True, "b": True, "c": False, "d": False}
+    qt = {(r["scope"], r["split"]): r for r in T.questions_table([("run", ty, right, other)])}
+    assert qt[("all", "flagged")]["n"] == 2 and qt[("all", "passed")]["n"] == 2
+    assert qt[("all", "flagged")]["lost"] == 1 and qt[("all", "passed")]["won"] == 1
+    assert qt[("off_path", "all")]["n"] == 3 and qt[("off_path", "passed")]["n"] == 1
+    assert qt[("off_path", "passed")]["em"] == 1.0 and qt[("all", "all")]["em_other"] == 0.5
+
+
 def test_score_row():
     from src.eval.run_qa import answer_type, score_row
     from src.types import Chunk, Example, HopTrace, PipelineResult, RetrievedChunk
@@ -2012,4 +2066,5 @@ if __name__ == "__main__":
     test_agent_never()
     test_agent_ends()
     test_agent_handoffs()
+    test_agent_handoff_types()
     print("all good")

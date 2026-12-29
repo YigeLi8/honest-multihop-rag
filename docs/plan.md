@@ -4665,6 +4665,70 @@ the loss; the 63 are not split by hand into the test's misses and wrong
 entities, so 0.381 is a mix of both; and this is the fold B10 and B11
 were chosen on.
 
+29 Dec, whether each handed-on answer is the kind its lookup asked for, on
+the agent with B10 and B11 (explore only). No new run has landed since 22
+Dec. The 27 Dec count ended on a wrong entity handed on with a kept
+sentence behind it (63 of the 76 questions with an off-path handoff) and
+said a check there would have to judge the answer against the lookup; this
+asks how far the cheapest such judgment reaches, one that reads only the
+lookup's wording and the answer's form, with no model (paper log, 29 Dec,
+2612.43858: a colleague's answer is searched about, not questioned).
+`python -m src.eval.agent_handoff_types --run <agent>_replan_compare_
+hotpot_explore --control <agent>_hotpot_explore --out agent_handoff_types_
+dev6_hotpot_explore` (the call is in `scripts/run_all.sh`,
+`test_agent_handoff_types`) takes the handoffs of `agent_handoffs` and gives
+each a CHECK, the first that holds: the lookup already holds the answer's
+string (in_lookup), the question does and the lookup does not
+(in_question), the lookup's expected type against the answer's form
+(type_mismatch: a date or number asked and words handed on, a person, place
+or other asked and a bare date, number or yes/no), else pass. The expected
+type is read from cues ("who", "where", "which country", "when", "what
+year", "how many"; yes/no by the guard's rule); a "what" or "which <noun>"
+lookup is other, and only a bare date, number or yes/no fails it. It writes
+`results/agent_handoff_types_dev6_hotpot_explore_{rows,checks,questions}.csv`.
+
+- What the lookups ask (`_checks.csv`, the 238 handoffs of the run): person
+  106, other 104, place 21, date 5, number 1, yes/no 1. So on 104 the
+  wording names the type only as a noun ("Which film", "What band") that
+  the check does not read.
+- What fails (`_checks.csv`): pass 223, in_lookup 9, in_question 5,
+  type_mismatch 1. Of the 86 off-path handoffs 14 fail and 72 pass; of the
+  152 on path, 1 fails (Ordos, named by its own lookup). The frozen agent's
+  187: in_lookup 5, in_question 2, type_mismatch 0. The one mismatch is a
+  B10 echo ("Kirton End" -> "hamlet", a bare name read as a yes/no lookup,
+  25 Dec). In_lookup holds 27 Dec's misses by eye ("Australia" for who
+  presented the Australian bid, twice; "Kris Marshall"; "Gollum") and
+  answers that are right to repeat (a comparison lookup naming its two
+  sides, a role named in its lookup); in_question is mostly a follow-up
+  pasting the question's own entity back, 3 of its 4 questions right.
+- The 72 off-path handoffs that pass are of the asked type (a person for a
+  "who" lookup): behind them a kept sentence 50, B8's sentence 11, a
+  non-answer 6 (a refusal written as a sentence is words, and `is_non_
+  answer` already catches it), nowhere 5; by their question's outcome
+  right 33, read 24, dropped 10, never retrieved 5.
+- By question (`_questions.csv`, frozen agent on the same ids in brackets):
+  some handoff fails 13, EM 0.462 (0.385), 1 won and 0 lost; none fails
+  198, 0.546 (0.540). Within the 76 questions with an off-path handoff:
+  fails 12, 0.500 (0.417); passes 64, 0.406 (0.422).
+
+What this suggests for the next change, not decided here: a check that
+reads only the lookup and the answer would act on 13 questions, half of
+them right, and passes the questions that cost (64 with an off-path handoff
+at 0.406). The wrong entities are of the right kind, so what separates them
+is whether the entity stands in the lookup's relation (the film's director,
+not another person in the film's paragraph), which needs a read of the
+kept sentence against the lookup, a model call per handoff, and could not
+be tried here. The one wording signal with a clear reading is in_lookup on
+a "who" lookup (a lookup that hands back its own subject), 3 questions on
+this fold, 1 of them right. What the count cannot show: the cues are
+wording only and miss types named by a noun; they were written on this
+fold's rows and one cue was widened after reading a flag ("What years
+..." now reads as a date), so the check is not a held-out rule; on_path drops words the question holds,
+so an in_question answer is off path by construction; a handed-on answer
+that passes can still be wrong in kind (a list, a sentence); the splits are
+chosen by the lookups on different questions, so EM across them is no
+comparison; and this is the fold B10 and B11 were chosen on.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve
