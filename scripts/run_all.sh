@@ -625,6 +625,10 @@ if stage analyses cpu; then
   # its own answer, an entity of the question, a date or number against words (29 Dec)
   $PY -m src.eval.agent_handoff_types --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
       --out agent_handoff_types_dev6_hotpot_explore
+  # how many calls of the agent with B10 and B11 come after its final answer, or the gold,
+  # was already in hand, beside the frozen agent on the same ids (30 Dec)
+  $PY -m src.eval.agent_stops --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
+      --out agent_stops_dev6_hotpot_explore
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py

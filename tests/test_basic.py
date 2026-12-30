@@ -1223,6 +1223,55 @@ def test_agent_handoff_types():
     assert qt[("off_path", "passed")]["em"] == 1.0 and qt[("all", "all")]["em_other"] == 0.5
 
 
+def test_agent_stops():
+    """agent_stops: the calls that come after the answer was already in hand."""
+    from src.eval import agent_stops as S
+
+    texts = {"A::0": "Night Orchard was directed by Ann Lee.", "B::0": "Ann Lee was born in Paris.",
+             "C::0": "Bo Ray was born in Lyon."}
+    plan = {"role": "planner", "question": "Where was the director of Night Orchard born?",
+            "plan": ["Who directed Night Orchard?", "Where was #1 born?"]}
+
+    def trace(answers, kept, final):
+        steps = [plan]
+        for a, k in zip(answers, kept):
+            steps += [{"role": "subagent", "hop": 0, "kept": k},
+                      {"role": "subagent", "sub_answer": a, "kept": k}]
+        return {"answer_pred": final, "steps": steps, "hops": [{"retrieved": list(texts)}],
+                "notebook": sorted({c for k in kept for c in k}), "stop_reason": "subs=2"}
+
+    # stated and answered by lookup 2 (step 5); the gold string kept at step 4
+    t = trace(["Ann Lee", "Paris"], [["A::0"], ["B::0"]], "Paris")
+    at, n, by = S.walk(t, ["Paris"], texts)
+    assert (at, n, by) == ({"stated": 5, "answered": 5, "kept": 4}, 5, 2)
+    # the final answer stated by lookup 1 and repeated; the gold never answered or kept
+    t2 = trace(["Lyon", "Lyon"], [["C::0"], []], "lyon")
+    assert S.walk(t2, ["Paris"], texts) == ({"stated": 3, "answered": None, "kept": None}, 5, 1)
+    # a lookup answered the gold, and the final answer is another
+    t3 = trace(["Paris", "Lyon"], [["B::0"], ["C::0"]], "Bo Ray")
+    assert S.walk(t3, ["Paris"], texts) == ({"stated": None, "answered": 3, "kept": 2}, 5, None)
+
+    rows = {"a": {"qtype": "bridge", "gen_calls": "7", "em": "1"},
+            "b": {"qtype": "bridge", "gen_calls": "6", "em": "0"},
+            "c": {"qtype": "bridge", "gen_calls": "6", "em": "0"}}
+    gold = {i: (["Paris"], texts) for i in rows}
+    rs = {r["id"]: r for r in S.stop_rows(rows, {"a": t, "b": t2, "c": t3}, gold)}
+    assert rs["a"]["after_stated"] == 2 and rs["a"]["after_kept"] == 3 and rs["a"]["final_calls"] == 2
+    assert rs["a"]["stated_by"] == 2 and rs["a"]["shape"] == "chain" and rs["a"]["lookups"] == 2
+    assert rs["b"]["after_answered"] == "" and rs["b"]["outcome"] == "dropped"
+    assert rs["c"]["stated_by"] == "" and rs["c"]["after_answered"] == 3 and rs["c"]["outcome"] == "in_context"
+    tab = {(r["group"], r["outcome"]): r for r in S.stops_table([("run", list(rs.values()))])}
+    a = tab[("all", "all")]
+    assert (a["n"], a["stated"], a["answered"], a["kept"], a["answered_lost"]) == (3, 2, 2, 2, 1)
+    assert a["after_stated"] == 2.5 and a["calls"] == round(19 / 3, 3)
+    assert tab[("shape=chain", "right")]["n"] == 1 and ("all", "not_retrieved") not in tab
+    try:
+        S.stop_rows({"a": dict(rows["a"], gen_calls="5")}, {"a": t}, gold)
+        assert False, "fewer calls than steps and a final read must fail"
+    except AssertionError as e:
+        assert "calls for" in str(e)
+
+
 def test_score_row():
     from src.eval.run_qa import answer_type, score_row
     from src.types import Chunk, Example, HopTrace, PipelineResult, RetrievedChunk
@@ -2067,4 +2116,5 @@ if __name__ == "__main__":
     test_agent_ends()
     test_agent_handoffs()
     test_agent_handoff_types()
+    test_agent_stops()
     print("all good")

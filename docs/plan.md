@@ -4729,6 +4729,68 @@ that passes can still be wrong in kind (a list, a sentence); the splits are
 chosen by the lookups on different questions, so EM across them is no
 comparison; and this is the fold B10 and B11 were chosen on.
 
+30 Dec, how many calls come after the answer was in hand, on the agent with
+B10 and B11 (explore only). No new run has landed since 22 Dec, and the four
+places and the handoffs are counted (22 to 29 Dec). What is not counted on
+this agent is its cost by when it had its answer: it makes 8.50 calls a
+question against the frozen agent's 7.73 on the same ids, and the stop
+audit of Part A was ircot's. `python -m src.eval.agent_stops --run <agent>_
+replan_compare_hotpot_explore --control <agent>_hotpot_explore --out
+agent_stops_dev6_hotpot_explore` (the call is in `scripts/run_all.sh`,
+`test_agent_stops`) walks each trace's steps in order, one call each (the
+plan, each keep step, each lookup's answer, each follow-up), then the final
+reads, and checks that gen_calls holds them all. For each question it finds
+the step where the final answer was first a lookup's answer (stated,
+gold-free), where a lookup first answered a gold answer (answered), and
+after which a kept sentence first held the gold string (kept), and counts
+the calls after each. It writes `results/agent_stops_dev6_hotpot_explore_
+{rows,stops}.csv`, the second for the run and the frozen agent apart by
+question type, plan shape and outcome. Gold read only to score.
+
+- Stated (`_stops.csv`): the final answer was already a lookup's answer on
+  315 of the 500 questions (by the first lookup on 178, the second 131, the
+  third 6), on 284 of the 404 bridge questions and 31 of the 96
+  comparisons, whose answer is seldom any one lookup's. After it came 3.00
+  calls on average, 944 of the run's 4252: 431 final reads and 513 steps.
+  By outcome: right 214 of 295 (2.86 calls after), read 75 of 152 (3.24),
+  dropped 15 of 32 (3.33), never retrieved 10 of 20 (3.60). Chains state it
+  at the last lookup and stop (2.09 after, 118 of 175); parallel plans state
+  it earlier (3.84 after, 94 of 194).
+- Answered and kept: a lookup answered the gold on 240 questions and the
+  final answer is wrong on 26 of them, all read (27 in the frozen agent). The gold string was in a kept sentence on 373, with 5.24 calls
+  after on average, 238 of them right and 135 read.
+- Where B10's calls went (`_rows.csv` against the frozen agent's qa.csv on
+  the same ids). The 131 one-lookup plans cost 8.20 calls against 5.21, 391
+  calls in all, which is the run's whole difference (387). On the 84 where
+  the follow-up added nothing that is one call each and nothing moves. On
+  the 47 where it added lookups: the first lookup had already given the
+  final answer on 19 (0 won, 1 lost, 117 calls more, 11.3 against 5.2 a
+  question, 10 right); the second gave it on 13 (3 won, 0 lost, 81 more)
+  and the third on 2 (1 won, 0 lost, 16 more); on 13 no lookup gave it (0
+  won, 2 lost, 93 more). The 25 Dec echo test holds 6 of the 19, 3 of the
+  13 and 6 of the other 13.
+
+What this suggests for the next change, not decided here: on this agent the
+calls after the answer are mostly the final read and, in parallel plans, the
+lookups planned beside the one that answered; little of it is a search past
+a found answer that a stop rule could cut without cutting the plan (23
+chains state it before their last lookup). The one
+place where calls follow a final answer with nothing gained is B10's follow-
+up after a lone lookup whose answer stood: 19 questions, about 6 calls each,
+0.23 of a call a question on this fold, against the 13 where the added
+lookup gave the answer and won 3. A stop for the follow-up would have to
+tell those two groups apart before the added lookup runs, and the echo test,
+the one gold-free signal already written, holds only 6 of the 19 and 3 of
+the 13; the planner's DONE is the decision being judged. What the count
+cannot show: "stated" is known only once the final answer is, so the calls
+after it are what a stop that already knew the answer would save, and the
+later lookups may be what made the final read trust it; the string tests
+are exact after normalization, so an answer under another form counts as
+not stated; groups by shape are chosen by the planner on different
+questions, so means across them are no comparison; the 47 are the 25 Dec
+questions with lookups added, read again; and this is the fold B10 and B11
+were chosen on.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve
