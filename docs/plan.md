@@ -5429,3 +5429,14 @@ were chosen on.
       zero over round 4 or reach three points, or if the agent stops
       clearing zero against either ircot (`test_readme_draft`). The rest of
       the draft regenerates byte-identical; README.md is untouched.
+      30 Dec, the trace commands of 29 and 30 Dec (`agent_handoff_types`
+      and `agent_stops` on the agent with B10 and B11 against the frozen
+      agent), run here exactly as `--dry-run` lists them. 29 Dec's three
+      tables (`agent_handoff_types_dev6_hotpot_explore_{rows,checks,
+      questions}.csv`) come out byte-identical to the ones committed with
+      it, and with 30 Dec's two (`agent_stops_dev6_hotpot_explore_{rows,
+      stops}.csv`) are observed rows; before this the 29 Dec tables were in
+      no row of the manifest. Manifest (`--keep-observed`): 810 committed
+      files, 372 rows observed (367 before), 507 by name, 45 written by no
+      command; only rows were added. `scripts/readme_draft.py` regenerates
+      the draft byte-identical.
