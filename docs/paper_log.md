@@ -3,6 +3,72 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-30
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 279 distinct ids
+without replacements, none already logged); every title screened, 22
+abstracts read, three bodies (HTML). Left out: hop-aware search in spoken
+QA (2612.46021, a trained policy against untrained baselines, search
+counts reported and not matched), reading back what the reader says it
+still needs (2612.46736, long-context, no compute-matched baseline), a
+stale-state handoff study on reservation actions (2612.45789), a reranker
+that finds more complete MuSiQue chains when asked for "needed" rather
+than "relevant" passages (2612.45640, a side note there), and 18 others.
+
+- 2026, TitleBridge: Recovering Missing Documents for Two-Hop Retrieval
+  with Title Mentions (arXiv 2612.45681). After a hybrid retriever, scan
+  the top three passages for exact page titles, rerank by mentions in both
+  directions and reserve up to two of the ten slots for the linked pages.
+  On 2363 MuSiQue questions over a pooled corpus, complete documents at
+  ten +5.80 points [3.86, 8.07] over an in-pool title reranker, almost all
+  on two-hop questions (39.95% -> 53.21%) and nothing at four hops;
+  HotpotQA 86.38% -> 92.68% on 492 held-out questions. The controls are
+  matched: dense and bm25 expansion adding the same number of pages with
+  the same slot rule stay about 5 points behind, a title-permutation
+  placebo falls below the base, and the expansion without reserved slots
+  gains nothing (linked pages enter at median rank 97). Retrieval only,
+  no reader. For this work: it is the "small evidence graph (title links
+  over the pool)" that the plan still lists as open, done as retrieval
+  with the controls the plan asked for, and should be cited there. For
+  Stage 6b it reaches only part of what is left: of the agent's 20
+  never-retrieved answers on explore (24 Dec), 4 are a retrieved
+  paragraph's title and 14 an answer paragraph retrieved without its
+  answer sentence, which a link to the paragraph does not fix; and in
+  N3's corpus, where the agent searches 66,581 paragraphs, its finding
+  that the gain stops after two hops is what a chain of three lookups
+  would meet.
+
+- 2026, Think Long, Read Once: Reasoning Models Still Pay for the Size of
+  Their Input (arXiv 2612.46915). In four open reasoning models (Qwen3
+  8B to 32B, Magistral 24B), adding candidate facts cuts accuracy on
+  templated three-hop chains from 2WikiMultiHopQA by 10.4 to 24.0 points,
+  and controls that match length and the target's position recover 9.4 to
+  15.9 of them: the loss is from the number of distractors, not the
+  length. A cache refresh on the rows mentioned mid-trace repairs most of
+  the misreads. For this work: the length-matched control is the one the
+  reader-context results lack. Stage 6b's agent reads better from a short
+  notebook than ircot from 13 sentences (0.618 against 0.500 where the
+  string is there), and the whole-pool read of 13 Dec was expected to be
+  below the agent because five sentences in six are beside the point; the
+  paper says that is the count of distractors and not the words, which a
+  padded notebook of the same length would separate. One 7B reader here,
+  not a reasoning model, so it is a reason to run that control, not a
+  result to borrow.
+
+- 2026, Real Returns, Misleading Lessons: Experience Mirage in Financial
+  LLM Agents (arXiv 2612.45911). Six memory methods, three LLMs, three
+  market datasets over several years: real experiences mislead both when
+  they are written (a profitable trade remembered as a success though it
+  earned less than doing nothing) and when they are reused (a good lesson
+  lowering the next return, even with the agent checking that the
+  conditions match). Models pick useful experiences when the rule for
+  applying them is clear, and fail to in real markets; more reasoning does
+  not help consistently. Trading, not QA, and the abstract gives no
+  numbers. For this work: a negative result of the same kind as the five
+  closed memory gates, and the same split (formation: an outcome credited
+  without its counterfactual; reuse: applicability judged from the
+  surface). Cite it beside the gates; it says nothing about QA itself.
+
 ## 2026-12-29
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 631 distinct ids
