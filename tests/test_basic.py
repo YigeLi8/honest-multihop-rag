@@ -1272,6 +1272,47 @@ def test_agent_stops():
         assert "calls for" in str(e)
 
 
+def test_agent_known():
+    """agent_known: what the closed-book reader answers, across the agent's outcomes."""
+    from src.eval import agent_known as K
+
+    texts = {"A::0": "Night Orchard was directed by Ann Lee.", "B::0": "Ann Lee was born in Paris."}
+    plan = {"role": "planner", "question": "Where was the director of Night Orchard born?",
+            "plan": ["Who directed Night Orchard?", "Where was #1 born?"]}
+
+    def trace(final, kept):
+        return {"answer_pred": final, "hops": [{"retrieved": list(texts)}], "notebook": kept,
+                "steps": [plan, {"role": "subagent", "sub_answer": "Ann Lee", "kept": kept}]}
+
+    rows = {"a": {"qtype": "bridge", "em": "1", "retrieval_correct": "1"},
+            "b": {"qtype": "bridge", "em": "1", "retrieval_correct": "0"},
+            "c": {"qtype": "bridge", "em": "0", "retrieval_correct": "1"},
+            "d": {"qtype": "comparison", "em": "1", "retrieval_correct": "1"}}
+    traces = {"a": trace("Paris", ["A::0", "B::0"]), "b": trace("Paris", []),
+              "c": trace("Lyon", ["A::0", "B::0"]), "d": trace("yes", ["A::0"])}
+    gold = {i: (["Paris"], texts) for i in "abc"}
+    gold["d"] = (["yes"], texts)
+    closed = {"a": {"answer_type": "span", "em": "1"}, "b": {"answer_type": "span", "em": "1"},
+              "c": {"answer_type": "span", "em": "0"}, "d": {"answer_type": "yesno", "em": "1"}}
+    hand = {"a": [{"on_path": 1}], "c": [{"on_path": 1}, {"on_path": 0}]}
+    control = {"a": {"em": "1"}, "b": {"em": "0"}, "c": {"em": "1"}, "d": {"em": "0"}}
+    rs = {r["id"]: r for r in K.known_rows(rows, traces, gold, closed, hand, control)}
+    assert rs["a"]["handoff"] == "on_path" and rs["c"]["handoff"] == "off_path" and rs["b"]["handoff"] == "none"
+    assert rs["b"]["cell"] == 1 and rs["a"]["cell"] == 0 and rs["c"]["outcome"] == "in_context"
+    assert [rs[i]["move"] for i in "abcd"] == ["both", "won", "lost", "won"]
+    assert rs["a"]["shape"] == "chain"
+    tab = {(r["group"], r["answers"], r["outcome"]): r for r in K.known_table([("run", list(rs.values()))])}
+    assert (tab[("all", "all", "right")]["n"], tab[("all", "all", "right")]["closed"]) == (3, 3)
+    assert tab[("all", "span", "right")]["n"] == 2 and tab[("all", "span", "cell")]["closed_rate"] == 1.0
+    assert tab[("all", "span", "right_complete")]["n"] == 1
+    assert tab[("all", "all", "all")]["closed_rate"] == 0.75
+    assert ("qtype=comparison", "span", "all") not in tab
+    assert tab[("handoff=off_path", "all", "in_context")]["closed"] == 0
+    mv = {(r["answers"], r["move"]): r for r in K.moves_table(list(rs.values()))}
+    assert mv[("all", "won")]["n"] == 2 and mv[("span", "won")]["n"] == 1 and mv[("span", "neither")]["n"] == 0
+    assert mv[("span", "neither")]["closed_rate"] == ""
+
+
 def test_score_row():
     from src.eval.run_qa import answer_type, score_row
     from src.types import Chunk, Example, HopTrace, PipelineResult, RetrievedChunk
@@ -2117,4 +2158,5 @@ if __name__ == "__main__":
     test_agent_handoffs()
     test_agent_handoff_types()
     test_agent_stops()
+    test_agent_known()
     print("all good")

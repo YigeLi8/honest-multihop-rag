@@ -629,6 +629,12 @@ if stage analyses cpu; then
   # was already in hand, beside the frozen agent on the same ids (30 Dec)
   $PY -m src.eval.agent_stops --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
       --out agent_stops_dev6_hotpot_explore
+  # what the reader answers with no retrieval (closed book) across the agent's outcomes,
+  # its cell, its moves against the frozen agent and its handoffs; musique beside it (31 Dec)
+  $PY -m src.eval.agent_known --results "$RES" --run ${KT}_replan_compare$E --control $KT$E \
+      --closed closed_book_hotpot_dev --out agent_known_dev6_hotpot_explore
+  $PY -m src.eval.agent_known --results "$RES" --data $MUSIQUE --run $KT$M \
+      --closed closed_book_musique_dev --out agent_known_frozen_musique_explore
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py

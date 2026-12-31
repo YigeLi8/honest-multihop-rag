@@ -4791,6 +4791,66 @@ questions, so means across them are no comparison; the 47 are the 25 Dec
 questions with lookups added, read again; and this is the fold B10 and B11
 were chosen on.
 
+31 Dec, what the reader answers with no retrieval, across the agent with
+B10 and B11 (explore only). No new run has landed since 22 Dec. The paper
+log (31 Dec, 2612.47719) finds that most of what looks like an agent
+recovering from a wrong value handed down a chain is the model knowing the
+answer, and on hotpot the 7B reader may know some answers; Part A's
+closed-book run (`configs/closed_book.yaml`, the same generator with no
+context, `results/closed_book_hotpot_dev_qa.csv`, all 500 explore ids) has
+not been put beside the agent's traces. `python -m src.eval.agent_known
+--run <agent>_replan_compare_hotpot_explore --control <agent>_hotpot_explore
+--closed closed_book_hotpot_dev --out agent_known_dev6_hotpot_explore` (the
+call is in `scripts/run_all.sh`, `test_agent_known`) gives each question its
+outcome, whether every gold sentence was retrieved, the closed-book em, its
+handoffs (none, all on path, some off path, as `agent_handoffs`) and its move
+against the frozen agent, and writes `results/agent_known_dev6_hotpot_
+explore_{rows,known,moves}.csv`. The closed-book reader says yes or no to
+all 33 yes/no questions and is right on 24, a coin it can call, so the
+reading is on the 467 span answers (all answers in the tables beside).
+
+- Span answers (`_known.csv`, closed-book right of n): all 61 of 467
+  (0.131); the agent's right 51 of 263 (0.194), of them right with every
+  gold sentence retrieved 46 of 243 (0.189) and the agent's own cell (right
+  without it) 5 of 20; wrong 10 of 204 (read 8 of 152, dropped 1 of 32,
+  never retrieved 1 of 20). The frozen agent: right 51 of 258, cell 5 of 23.
+  So the agent's cell is 20 questions on this fold, a quarter of them ones
+  the bare question answers, and 10 questions it gets wrong are ones the
+  bare question gets right.
+- By handoff (span, right ones): none 43 of 149 (0.289); every handed-on
+  answer on path 5 of 82 (0.061); some off path 3 of 32 (0.094). Questions
+  with a handoff are chains and B10's added lookups, and the closed-book
+  reader answers few of them at all (5 of 135 and 4 of 76 over every
+  outcome, against 52 of 256 without one).
+- Moves against the frozen agent (`_moves.csv`, span): won 10, 2 of them
+  closed-book right; lost 5, 2; both right 253, 49; neither 199, 8.
+- Musique beside it, the frozen agent (`results/agent_known_frozen_musique_
+  explore_known.csv`, `closed_book_musique_dev`): closed-book right on 14 of
+  500; the agent's right 8 of 162, its cell 1 of 16. Its handoff split is
+  not read: the on-path title test marks 340 of 500 questions off path
+  there, which says more about musique's titles than its handoffs.
+
+What this suggests for the next change, not decided here: the 2612.47719
+caution does not reach this agent's handoffs. The 32 right answers after an
+off-path handoff are not ones the bare question answers (3 of 32), so if
+they are recoveries they are made from what was read, and more likely many
+of them are the on-path test's misses (acronyms, inflections, 27 Dec)
+rather than recoveries. Where the reader's memory sits is the questions with
+no handoff, parallel and one-lookup plans left alone; the 15 span moves
+against the frozen agent split 4 known and 11 not, which is too few to say
+a move rode on memory. The 10 wrong answers the bare question gets right
+are the one place a closed-book answer beside the final read could act,
+and a rule that took it would have to find those 10 among the questions
+where the two answers differ, which hold the 212 the agent alone gets
+right, so it aims at a point or less on this fold. What the count cannot show: a closed-book right answer is one
+the model can give without evidence, not one the agent gave that way; a
+closed-book miss is one greedy reply to a different prompt, not proof the
+model does not know; yes/no is left out of the reading because the
+closed-book reader calls a coin there; the handoff split is the 27 Dec word
+test on gold titles; groups are chosen by the agent on different questions,
+so rates across them are no comparison; and this is the fold B10 and B11
+were chosen on.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

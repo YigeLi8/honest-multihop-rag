@@ -1,0 +1,9 @@
+answers,move,n,closed,closed_rate
+all,won,13,3,0.2308
+all,lost,6,3,0.5
+all,both,282,71,0.2518
+all,neither,199,8,0.0402
+span,won,10,2,0.2
+span,lost,5,2,0.4
+span,both,253,49,0.1937
+span,neither,199,8,0.0402
