@@ -3,6 +3,134 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2026-12-31
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 285 distinct ids
+without replacements, none already logged); every title screened, 18
+abstracts read, two bodies (HTML). Left out: run-to-run variance of coding
+agents (2612.47484; this agent's runs repeat exactly, so its noise is the
+questions, not the runs), who agents pay to verify in a simulated town
+(2612.47323, the same finding as 2612.43858 on 29 Dec), a GraphRAG
+benchmark for same-name entities (2612.48147, graph construction, which
+nothing here does), and 15 others.
+
+- 2026, LLM Agents Recover from Silent Tool Failures When Told or When
+  They Know Better (arXiv 2612.47719). Fault injection in multi-step tool
+  use: a tool returns a wrong value in its normal format and later tools
+  accept it (the birth year of the wrong film star). On ToolHop, success
+  with a named backup tool and no message is 44.9% on real tasks against
+  5.5% on a copy with invented names (clean 87.6% and 81.5%), so most
+  "recovery" is the model knowing the answer; a flag naming the wrong
+  result wins back most of it on both. The body has a HotpotQA arm: 100
+  bridge questions with their ten paragraphs, the answer in the searched
+  paragraph swapped for a wrong value of the same kind, success 58.6%
+  clean, 19.8% with the failure and no message, 57.4% with a flag. For
+  this work: it is the wrong entity of the right kind handed to the next
+  lookup (27 and 29 Dec), injected, and it says the cost of one is about
+  two thirds of the questions it touches and that being told which answer
+  is wrong recovers nearly all of it. So the check the 29 Dec count asked
+  for is worth building only if it can say which answer, which the
+  wording check could not. It also bears on any "the agent recovered from
+  a wrong lookup" count here: on hotpot the 7B reader may know the
+  answer, and Part A's closed-book control is the number to put beside
+  it.
+
+- 2026, When a Second Look Helps Tool-Using Agents: Timing and
+  Information in Pre-Execution Checks (arXiv 2612.48948). Randomized
+  checks on BFCL and tau-bench with five open models. A look at the call
+  that would be the first error adds 9.5 to 13.5 points, a look after it
+  -1.3 to +0.4. At exactly the wrong calls, a look that adds no
+  information adds 3.0 points [0.7, 5.6] on Qwen3-8B, putting the right
+  call there adds 38.9 [31.0, 47.0]; cues that can be deployed help when
+  the environment would reject the call and not when a wrong call runs
+  cleanly. Their check (a dry run, values found in no message, and a stop
+  check asking whether everything requested was done) takes Qwen3-8B
+  from 18.1% to 39.3%, mostly from the stop check. For this work: a
+  wrong handoff here runs cleanly (the next lookup searches the wrong name
+  and gets an answer), which is the case where none of their cues helped.
+  Their provenance cue is close to B8 and the 27 Dec "backed" count (the
+  answer held by a kept sentence), which on this agent holds for most
+  wrong handoffs too. And their timing result says a check is worth its
+  call at the first lookup of a chain, not after the final read has the
+  wrong entity in front of it.
+
+- 2026, A Stitch in Time: Can Small Models Catch LLM Agent Errors Before
+  They Become Failures? (arXiv 2612.47830). A sub-million-parameter
+  scorer reads the agent's own trace and flags an action before it runs;
+  0.975 AUROC on 12,000 simulated episodes with injected errors and
+  success 64.1% -> 77.6% acting on its alarms, but pretraining on
+  simulated errors does not transfer to real traces, where feature models
+  trained on real folds do better. For this work: the committed traces
+  are real folds with outcomes, so a gold-free scorer of handoffs could
+  be fit on train_hard and read on explore without a model call; their
+  transfer result says the simulated route is not worth it. Not started;
+  the 29 Dec features (in_lookup, in_question, type) are what such a
+  scorer would begin from, and on explore they separate little.
+
+- 2026, DECAF: Cost-based Dynamic Agentic Planning under Budget
+  Constraints (arXiv 2612.47551). One budget over planning, execution and
+  repair; replays 100 AppWorld decisions and finds replanning raises
+  success by 12 points where the controller asks for it and by 1 where it
+  continues. For this work: the same split as B10's follow-up after a
+  lone lookup (30 Dec): 13 questions where the added lookup gave the
+  answer and won 3, 19 where the first answer stood, 117 calls and none
+  won. Their repair trigger is progress short of a prediction, which needs
+  a prediction this agent does not make; it is a reason to cite, not a
+  rule to copy.
+
+- 2026, Can the Confidence of a Small Model Be Trusted? Comparing
+  Confidence Estimators for Closed-Book QA (arXiv 2612.48809). Qwen3.5 at
+  2B, 4B and 9B on 952 TriviaQA questions: verbalized confidence is
+  "95" or "100" on almost everything (AUROC 0.59-0.67), sequence
+  probability and agreement over ten samples reach 0.82-0.89, and
+  whole-word containment matching is as good as NLI matching. For this
+  work: the one gold-free signal for B10's stop (30 Dec: tell the 19 from
+  the 13 before the added lookup runs) that a 7B reader on a Mac can give
+  is the lookup answer's own probability, not a question to the planner;
+  it costs a logprob read, not a call. Cited if that is tried.
+
+- 2026, Learning Robust Long-Context Reasoning from Competitive Evidence
+  (arXiv 2612.48128). Holding question, answer, gold evidence and its
+  position fixed, swapping source distractors for passages that support a
+  plausible wrong path costs 6.4-17.3 points across three models from 8K
+  to 64K. For this work: the read with the string there and another answer
+  is this agent's largest place, and the 29 Dec handoffs that pass are a
+  wrong entity of the asked kind with a sentence behind it, which is what
+  a competitive passage is. HotpotQA's distractors were chosen by bigram
+  tf-idf, not to compete, so the losses counted here are a floor for
+  harder pools; worth a line in Limitations.
+
+- 2026, EviMap: Measured Evidence as Memory for Self-Improving LLM Agent
+  Harnesses (arXiv 2612.48915). Retests 63 apparent harness fixes on
+  OfficeQA: on the 23 where every earlier attempt had failed, the
+  unedited harness still passes 31.9% of six new trials. A shared memory
+  of task histories that judges overall gains apart from single fixes
+  beats a harness-search baseline by 6.3 and 8.6 points. For this work:
+  the argument for Stage 6b's rule (one change, a matched control on the
+  same ids, chosen on explore and confirmed once) made from the other
+  side: a fix read off the cases it was written for is mostly noise.
+  Here greedy runs repeat exactly, so the noise is which questions, and
+  the "by hand, 12" bounds written before each round are the same idea.
+  Cite in the agent section.
+
+- 2026, What Should LLM Agents Learn from Their Peers? Selective
+  Experience Transfer with FLEET (arXiv 2612.48281). Successful peer
+  demonstrations make agents worse than no memory when the peer's policy
+  forbids what the agent may do (63 such errors in 112 Airline trials,
+  16 after masking policy-dependent steps). For this work: one more case
+  of experience that applies on its face and does not (the memory
+  study's question), with a negative control of no memory; it belongs
+  beside the five closed gates as related negative results.
+
+- 2026, Better Pass@k, Worse Decisions: Identifiability and Auditing of
+  Verifier-Guided Selection (arXiv 2612.48338). In fast-to-slow cascades
+  a wrong candidate that passes verification exits early and blocks the
+  fallback, so even an oracle reranker at k=32 can lose to k=1. For this
+  work: B11's compare read is built that way, an answer that stands is
+  final and B6's second look does not follow it. The 22 Dec count of the
+  compare read's wrong answers is where this floor would show; cite it
+  there.
+
 ## 2026-12-30
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 279 distinct ids
