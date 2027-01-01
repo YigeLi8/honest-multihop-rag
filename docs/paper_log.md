@@ -3,6 +3,72 @@
 One entry per paper that changes what this repo should do or cite. Newest
 first. Short: what it does, what it means here.
 
+## 2027-01-01
+
+New and cross listings read (cs.IR, cs.CL and cs.AI, 258 distinct ids
+without replacements, none already logged); every title screened, 20
+abstracts read, one body (HTML). Left out: model notes ignored under their
+original <think> tags (2612.50702; a reasoning-model template effect, and
+the reader here writes no private notes, though it is a reminder that B1's
+notes line was one wording of many), a modular retrieve-expand-decide
+design for conversation memory (2612.51072), a single sentence of earlier
+inter-agent context moving a scorer (2612.51184), state-machine tool plans
+where the 7B model's plans were valid but wrong (2612.49260), and 14
+others.
+
+- 2026, GainRank: Marginal-Gain Reranking for Deep-Research Agents (arXiv
+  2612.49492). Reranks each search by what a candidate adds beyond the
+  documents the agent has already visited, with a small cross-encoder
+  trained on gold-free gain labels from a larger model's relevance and
+  coverage judgments. +7.0 and +8.0 points of answer accuracy on
+  InfoSeek-Eval and BrowseComp-Plus over no reranking, with fewer agent
+  steps, and it surfaces unvisited gold documents earlier, which helps
+  most under small turn budgets. For this work: the never-retrieved count
+  (24 Dec) found the second search asks about the same thing whether the
+  answer ends right or not, and round 1 that the second search adds 0.26
+  gold and 0.75 other sentences. As far as I can read the code, a
+  lookup's second search ranks the pool afresh and the seen ids go only
+  into the memory features, so a marginal-gain reading of it (hold back
+  what the lookup was already shown) is open here and cheap to try on
+  the Mac, without a trained reranker. Their setting is open-web search
+  with long budgets; in a 41-sentence pool the room is smaller, and 12 of
+  the 14 partly retrieved questions already had a neighbour of the
+  answer sentence retrieved.
+
+- 2026, SCOPE: Answer-Space-Guided Information Acquisition for LLM Agents
+  (arXiv 2612.50002). Separates two errors final accuracy hides: answering
+  before the evidence suffices and asking after the answer is clear. A
+  solver keeps the answers still consistent with the evidence and the
+  agent stops when one is left; replacing the model's own stop with that
+  test adds 41 to 61 points of evidence-supported completion on a logic
+  task. For this work: the same two errors are what Part A's stop audit
+  and the 30 Dec count measure on open QA, where no solver can enumerate
+  the answers. It supports reporting "right and supported" beside EM, and
+  says the planner's DONE is the decision to test, which the 30 Dec count
+  reached too; it offers no stop rule that transfers to text.
+
+- 2026, Decision instability beyond retrieval metrics in consolidated agent
+  memory (arXiv 2612.49782). The same experiences stored raw or
+  consolidated give the same Hit@3 (87.06%) and nearly the same accuracy,
+  but decisions change between the two more than between repeats of one
+  (+5.24 points of disagreement), concentrated on a reproducible subset.
+  2612.50504 finds the same in multimodal memory (raw frames +0.6 points
+  of accuracy, 20.8% of answers flipped, 76.5% of the flips cancelling).
+  For this work: the memory gates here were read by paired won / lost on
+  identical ids, which shows this churn where a mean would not, and the
+  closed gates' discordant counts can be cited as the same finding on
+  retrieval memory: a flat mean over many moved answers.
+
+- 2026, Before Declaring a Winner in LLM Evaluation: The Power Limits of
+  Two Aggregate Scores (arXiv 2612.50984). Bounds the power of any test
+  that uses only the two success totals and shows exact McNemar on the
+  paired disagreements beats the bound in three archives; on SWE-bench
+  Verified pairs the totals need 287 tasks to match a paired test on 160.
+  They recommend reporting one disagreement count per planned pair. For
+  this work: a citation for the ground rule (McNemar on identical ids,
+  won / lost reported with every difference), which every table here
+  already follows.
+
 ## 2026-12-31
 
 New and cross listings read (cs.IR, cs.CL and cs.AI, 285 distinct ids
