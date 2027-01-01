@@ -635,6 +635,15 @@ if stage analyses cpu; then
       --closed closed_book_hotpot_dev --out agent_known_dev6_hotpot_explore
   $PY -m src.eval.agent_known --results "$RES" --data $MUSIQUE --run $KT$M \
       --closed closed_book_musique_dev --out agent_known_frozen_musique_explore
+  # what each lookup's second search repeats of its first, and what a second search that
+  # held the first one's sentences back would show: the pools searched again with the run's
+  # retriever, no model; about 12 minutes on 4 cores, so --smoke skips it (1 Jan)
+  if [ "$SMOKE" = 1 ]; then
+    echo "agent second: searches all 500 pools again, skipped under --smoke"
+  else
+    $PY -m src.eval.agent_second --results "$RES" --config configs/${KT}_replan_compare.yaml \
+        --run ${KT}_replan_compare$E --control $KT$E --out agent_second_dev6_hotpot_explore
+  fi
   # the memory gates A5 and A7 (Stage 6)
   if [ "$SMOKE" = 0 ]; then
     $PY scripts/memory_eval.py

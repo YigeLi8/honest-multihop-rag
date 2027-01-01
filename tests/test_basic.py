@@ -1313,6 +1313,66 @@ def test_agent_known():
     assert mv[("span", "neither")]["closed_rate"] == ""
 
 
+def test_agent_second():
+    """agent_second: what a lookup's second search repeats, and what holding the first back would show."""
+    from src.eval import agent_second as S
+
+    plan = {"role": "planner", "question": "Where was the director of Night Orchard born?",
+            "plan": ["Who directed Night Orchard?", "Where was #1 born?"]}
+    # pool ranking for every query: best first
+    order = {"q1": ["A0", "A1", "X0", "X1"], "q1b": ["A0", "X0", "A1", "G1"],
+             "q2": ["B0", "X1", "A0", "G2"], "q2b": ["B0", "X1", "G2", "G3"]}
+
+    def rank(query, n):
+        return order[query][:n]
+    k = 2
+    steps = [plan,
+             {"role": "subagent", "sub": 0, "hop": 0, "query": "q1", "shown": ["A0", "A1"], "kept": ["A0"]},
+             {"role": "subagent", "sub": 0, "hop": 1, "query": "q1b", "shown": ["X0"], "kept": []},
+             {"role": "subagent", "sub": 0, "sub_answer": "Ann Lee", "kept": ["A0"]},
+             {"role": "subagent", "sub": 1, "hop": 2, "query": "q2", "shown": ["B0", "X1"], "kept": ["X1"]},
+             {"role": "subagent", "sub": 1, "hop": 3, "query": "q2b", "shown": ["B0"], "kept": ["B0"]},
+             {"role": "subagent", "sub": 1, "sub_answer": "Paris", "kept": ["X1", "B0"]}]
+    hops = [{"query": q, "retrieved": rank(q, k)} for q in ("q1", "q1b", "q2", "q2b")]
+    trace = {"steps": steps, "hops": hops, "notebook": ["A0", "X1", "B0"], "answer_pred": "Paris"}
+    assert [s for s, _ in S.lookup_searches(trace)] == [0, 1]
+    assert S.held_back(rank, "q1b", ["A0", "A1"], k) == ["X0", "G1"]
+
+    gold = {"A1", "G1", "G2", "B0"}
+    r1, r2 = S.lookup_rows(trace, gold, rank, k)
+    # lookup 0: A0 repeats (kept before, so not shown again); X0 new; held back: X0, G1
+    assert (r1["repeat"], r1["new"], r1["reshown"], r1["kept_again"]) == (1, 1, 0, 0)
+    assert (r1["gold_new"], r1["held_lookup"], r1["held_lost"]) == (0, 1, 0)
+    # lookup 1: both repeat, B0 shown again and kept the second time (gold)
+    assert (r2["repeat"], r2["new"], r2["reshown"], r2["kept_again"], r2["kept_again_gold"]) == (2, 0, 1, 1, 1)
+    # held back from q2's own first search: G2, G3; from everything seen before: A0 is out too
+    assert (r2["gold_new"], r2["held_lookup"], r2["held_seen"]) == (0, 1, 1)
+    got, swapped = S.question_sets(trace, [r1, r2])
+    assert got == {"A0", "A1", "X0", "B0", "X1"}
+    # the second searches' X0 stays (held back shows it too); G1, G2, G3 come in
+    assert swapped == got | {"G1", "G2", "G3"}
+
+    rows = {"q": {"em": "0", "qtype": "bridge"}}
+    gold_t = {"q": (["Lyon"], {"A0": "Night Orchard was directed by Ann Lee.", "G2": "Ann Lee was born in Lyon.",
+                               "B0": "Ann Lee lived in Paris.", "A1": "", "X0": "", "X1": "", "G1": "", "G3": ""})}
+    lr, qr = S.run_rows(rows, {"q": trace}, gold_t, {"q": sorted(gold)}, lambda i, q, n: rank(q, n), k)
+    assert len(lr) == 2 and qr[0]["outcome"] == "not_retrieved" and qr[0]["twice"] == 2
+    assert (qr[0]["answer_got"], qr[0]["answer_held"], qr[0]["complete_got"], qr[0]["complete_held"]) == (0, 1, 0, 1)
+    assert qr[0]["answer_kept_again"] == 0
+    gold_b = {"q": (["Paris"], gold_t["q"][1])}
+    assert S.run_rows(rows, {"q": trace}, gold_b, {"q": sorted(gold)}, lambda i, q, n: rank(q, n), k)[1][0][
+        "answer_kept_again"] == 1
+    tab = {r["outcome"]: r for r in S.questions_table([("run", lr, qr)])}
+    assert tab["not_retrieved"]["answer_gained"] == 1 and tab["all"]["answer_lost"] == 0
+    _, qbad = S.run_rows(rows, {"q": trace}, gold_t, {"q": sorted(gold)}, lambda i, q, n: rank(q, n), k, bad={"q": 1})
+    assert S.questions_table([("run", lr, qbad)])[-1]["reproduced"] == 0
+    sec = {r["outcome"]: r for r in S.second_table([("run", lr, qr)])}
+    assert sec["all"]["twice"] == 2 and sec["all"]["twice_share"] == 1.0 and sec["all"]["held_lookup"] == 2
+    assert sec["all"]["repeat_mean"] == 1.5 and "right" not in sec
+    assert S.not_reproduced(lambda i, q, n: rank(q, n), {"q": trace}, k) == {}
+    assert S.not_reproduced(lambda i, q, n: rank(q, n)[::-1], {"q": trace}, k) == {"q": 4}
+
+
 def test_score_row():
     from src.eval.run_qa import answer_type, score_row
     from src.types import Chunk, Example, HopTrace, PipelineResult, RetrievedChunk
@@ -2159,4 +2219,5 @@ if __name__ == "__main__":
     test_agent_handoff_types()
     test_agent_stops()
     test_agent_known()
+    test_agent_second()
     print("all good")

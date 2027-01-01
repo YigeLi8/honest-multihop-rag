@@ -4851,6 +4851,72 @@ test on gold titles; groups are chosen by the agent on different questions,
 so rates across them are no comparison; and this is the fold B10 and B11
 were chosen on.
 
+1 Jan, what each lookup's second search repeats, and what a second search
+that held the first one's sentences back would show, on the agent with B10
+and B11 (explore only). No new run has landed since 22 Dec. The paper log (1
+Jan, 2612.49492) reranks each search by what the visited documents lack; a
+lookup's second search here ranks the pool afresh, and its keep step is
+shown everything it returns but what the lookup kept. `python -m
+src.eval.agent_second --config configs/<agent>_replan_compare.yaml --run
+<agent>_replan_compare_hotpot_explore --control <agent>_hotpot_explore
+--out agent_second_dev6_hotpot_explore` (the call is in `scripts/run_all.sh`,
+`test_agent_second`) reads the two retrieved lists of every lookup that
+searched twice from the trace, then indexes each pool again with the run's
+retriever and asks the second query for top_k plus the first search's
+sentences, holds those back and keeps the first top_k of the rest. No model:
+nothing after the search is simulated. Asking for top_k gives back 1810 of
+the run's 1846 retrieved lists exactly; the other 36, in 19 questions, are
+equal scores put in another order on this machine (near-duplicate
+sentences: "Tara Strong" and "Tara Strong filmography"), and those 19 are
+left out of the held-back counts. It writes `results/agent_second_dev6_
+hotpot_explore_{rows,second,questions}.csv`, byte-identical over two runs
+here, the second as `--dry-run` lists it, so the three are observed rows of
+the manifest (818 committed files, 380 observed, 45 written by no command).
+Gold (supporting ids, answer strings) read only to count.
+
+- The repeat (`_second.csv`): 870 of the 976 lookups search twice (0.891),
+  and 7.26 of the second search's 10 sentences are the first search's again
+  (6318; 2375 new). The frozen agent: 803 of 906, 7.24. Of the repeated
+  ones, 5179 were passed over at the first search and shown again; the keep
+  step kept 616 of them the second time, 158 of them gold sentences.
+- What holding back would show (834 lookups on reproduced questions): gold
+  sentences first shown to a lookup by its second search 170 as run, 343
+  held back from the lookup's own first search, 227 held back from
+  everything the question's searches had retrieved before. The wider ask
+  leaves out 4 sentences the second search had newly shown (the hybrid's
+  min-max fusion is over a width tied to the k asked).
+- By question (`_questions.csv`, 481 reproduced, every second search held
+  back, later lookups' queries as they were): the answer string somewhere
+  in what was retrieved 426 as run, 436 held back, 10 gained and none lost,
+  9 of them among the 19 reproduced never retrieved (the frozen agent 13 of
+  27); every gold sentence retrieved 424 and 447, 23 gained, none lost.
+- What the repeat buys: on 81 of the 500 questions (54 right, 27 read) a
+  sentence with the answer string was passed over at a lookup's first
+  search and kept when the second search showed it again; the frozen agent
+  75 (49 right).
+
+What this suggests for the next change, not decided here: the second
+search is mostly the first one again, but the repeat is a second look, and
+the keep step uses it (616 sentences kept the second time, behind the
+answer on 81 questions). A second search that held back what the first
+showed would put the answer sentence in front of a keep step on 9 of the 19
+never retrieved, at most 9 questions on this fold and fewer once the keep
+step and the read have had their say (32 questions already lose an answer
+sentence a keep step was shown), while it would take the second look away
+on the 81. So the straight form of 2612.49492's idea looks likelier to lose
+than to win here. A form that keeps the second look (the held-back search's
+new sentences shown beside the passed-over ones, or holding back only when
+the second query restates the lookup) would be the one to write before a
+run. What the count cannot show: the held-back search is retrieval only, and
+what the keep step, the lookup's answer and every later lookup would have
+done with other sentences is not known; "kept again" says the keep step
+took a sentence at its second showing, not that it would have been lost
+without it (B8 adds the sentence behind a lookup's answer when it was shown
+and not kept, and a later lookup could keep it); gold sentences are the
+supporting ids and the answer test is the exact string of `agent_losses`;
+19 questions are left out of the held-back counts; and this is the fold B10
+and B11 were chosen on.
+
 ### Stage 6-7, only if Stage 5 shows something
 
 - [ ] active probing when applicability is uncertain, on the cost-regret curve

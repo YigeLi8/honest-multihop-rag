@@ -1,0 +1,13 @@
+run,outcome,questions,reproduced,answer_got,answer_held,complete_got,complete_held,answer_kept_again,answer_gained,answer_lost,complete_gained,complete_lost
+run,right,295,281,246,247,259,264,54,1,0,5,0
+run,in_context,152,148,148,148,137,142,27,0,0,5,0
+run,dropped,32,32,32,32,27,31,0,0,0,4,0
+run,not_retrieved,20,19,0,9,1,10,0,9,0,9,0
+run,yesno_gold,1,1,0,0,0,0,0,0,0,0,0
+run,all,500,481,426,436,424,447,81,10,0,23,0
+control,right,288,276,241,242,250,254,49,1,0,4,0
+control,in_context,149,145,145,145,134,139,26,0,0,5,0
+control,dropped,32,32,32,32,27,31,0,0,0,4,0
+control,not_retrieved,28,27,0,13,1,12,0,13,0,11,0
+control,yesno_gold,3,3,0,0,3,3,0,0,0,0,0
+control,all,500,483,418,432,415,439,75,14,0,24,0
