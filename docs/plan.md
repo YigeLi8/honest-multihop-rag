@@ -5500,3 +5500,14 @@ were chosen on.
       files, 372 rows observed (367 before), 507 by name, 45 written by no
       command; only rows were added. `scripts/readme_draft.py` regenerates
       the draft byte-identical.
+      1 Jan, the trace commands of 31 Dec (`agent_known`: the agent with
+      B10 and B11 against the frozen agent beside the hotpot closed-book
+      run, and the frozen agent beside musique's), run here exactly as
+      `--dry-run` lists them. All five tables (`agent_known_dev6_hotpot_
+      explore_{rows,known,moves}.csv`, `agent_known_frozen_musique_explore_
+      {rows,known}.csv`) come out byte-identical to the ones committed with
+      it and are now observed rows; before this they were in no row of the
+      manifest. Manifest (`--keep-observed`): 815 committed files, 377 rows
+      observed (372 before), 507 by name, 45 written by no command; only
+      rows were added. `scripts/readme_draft.py` regenerates the draft
+      byte-identical.
